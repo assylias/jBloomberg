@@ -1,0 +1,7 @@
+jBloomberg
+Copyright 2013-2026 Yann Le Tallec
+
+The source repository also holds, in lib/m2, the Bloomberg Java API (blpapi),
+Copyright 2012 Bloomberg Finance L.P. The Apache License does not cover it: its
+terms are in lib/BLPAPI-LICENSE.txt. jBloomberg's jars do not contain it. It is
+published separately, unmodified, as com.assylias:blpapi.

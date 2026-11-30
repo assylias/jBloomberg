@@ -1,0 +1,5 @@
+* text=auto eol=lf
+# cmd.exe mishandles some batch constructs (labels, multi-line blocks) in files with LF line endings
+gradlew.bat text eol=crlf
+gradle/wrapper/gradle-wrapper.jar binary
+*.jar binary

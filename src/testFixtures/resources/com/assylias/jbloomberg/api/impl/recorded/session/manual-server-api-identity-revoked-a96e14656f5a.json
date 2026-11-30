@@ -1,0 +1,2479 @@
+{
+  "kind": "session",
+  "recordedAt": "2026-11-30T09:49:46.215434500Z",
+  "blpapiVersion": "3.26.10.1",
+  "sanitised": true,
+  "source": "manual",
+  "note": "A Server API user identity, authorised by UUID and IP address, was used for a subscription to IBM US Equity and for a ReferenceDataRequest of PX_LAST every 2 s, every event going to the session's handler, then that user was to be logged out of the Bloomberg terminal by hand. Bloomberg revoked the identity, and the run listened for 30 s more. This was written before the session was stopped. Only the first 10 data messages of the subscription are kept, of 20.",
+  "events": [
+    {
+      "type": "SESSION_STATUS",
+      "messages": [
+        {
+          "messageType": "SessionConnectionUp",
+          "element": {
+            "name": "SessionConnectionUp",
+            "datatype": "SEQUENCE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "server",
+                "datatype": "STRING",
+                "array": false,
+                "null": false,
+                "value": "MACHINE:8194"
+              },
+              {
+                "name": "serverId",
+                "datatype": "STRING",
+                "array": false,
+                "null": false,
+                "value": "SERVER"
+              },
+              {
+                "name": "encryptionStatus",
+                "datatype": "STRING",
+                "array": false,
+                "null": false,
+                "value": "Clear"
+              },
+              {
+                "name": "compressionStatus",
+                "datatype": "STRING",
+                "array": false,
+                "null": false,
+                "value": "Uncompressed"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "SESSION_STATUS",
+      "messages": [
+        {
+          "messageType": "SessionStarted",
+          "element": {
+            "name": "SessionStarted",
+            "datatype": "SEQUENCE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "initialEndpoints",
+                "datatype": "SEQUENCE",
+                "array": true,
+                "null": false,
+                "values": [
+                  {
+                    "name": "initialEndpoints",
+                    "datatype": "SEQUENCE",
+                    "array": false,
+                    "null": false,
+                    "children": [
+                      {
+                        "name": "address",
+                        "datatype": "STRING",
+                        "array": false,
+                        "null": false,
+                        "value": "MACHINE:8194"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "SERVICE_STATUS",
+      "messages": [
+        {
+          "messageType": "ServiceOpened",
+          "correlationSlot": "other-0",
+          "element": {
+            "name": "ServiceOpened",
+            "datatype": "SEQUENCE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "serviceName",
+                "datatype": "STRING",
+                "array": false,
+                "null": false,
+                "value": "//blp/apiauth"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "SERVICE_STATUS",
+      "messages": [
+        {
+          "messageType": "ServiceOpened",
+          "correlationSlot": "other-1",
+          "element": {
+            "name": "ServiceOpened",
+            "datatype": "SEQUENCE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "serviceName",
+                "datatype": "STRING",
+                "array": false,
+                "null": false,
+                "value": "//blp/refdata"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "SERVICE_STATUS",
+      "messages": [
+        {
+          "messageType": "ServiceOpened",
+          "correlationSlot": "other-2",
+          "element": {
+            "name": "ServiceOpened",
+            "datatype": "SEQUENCE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "serviceName",
+                "datatype": "STRING",
+                "array": false,
+                "null": false,
+                "value": "//blp/mktdata"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "RESPONSE",
+      "messages": [
+        {
+          "messageType": "AuthorizationSuccess",
+          "correlationSlot": "authorisation",
+          "element": {
+            "name": "AuthorizationSuccess",
+            "datatype": "SEQUENCE",
+            "array": false,
+            "null": false,
+            "children": []
+          }
+        }
+      ]
+    },
+    {
+      "type": "RESPONSE",
+      "messages": [
+        {
+          "messageType": "UserEntitlementsResponse",
+          "correlationSlot": "entitlements",
+          "element": {
+            "name": "UserEntitlementsResponse",
+            "datatype": "SEQUENCE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "eids",
+                "datatype": "INT32",
+                "array": true,
+                "null": false,
+                "values": [
+                  {
+                    "name": "eids",
+                    "datatype": "INT32",
+                    "array": false,
+                    "null": false,
+                    "value": 1
+                  },
+                  {
+                    "name": "eids",
+                    "datatype": "INT32",
+                    "array": false,
+                    "null": false,
+                    "value": 2
+                  },
+                  {
+                    "name": "eids",
+                    "datatype": "INT32",
+                    "array": false,
+                    "null": false,
+                    "value": 3
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "RESPONSE",
+      "messages": [
+        {
+          "messageType": "ReferenceDataResponse",
+          "correlationSlot": "request-1",
+          "element": {
+            "name": "ReferenceDataResponse",
+            "datatype": "CHOICE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "securityData",
+                "datatype": "SEQUENCE",
+                "array": true,
+                "null": false,
+                "values": [
+                  {
+                    "name": "securityData",
+                    "datatype": "SEQUENCE",
+                    "array": false,
+                    "null": false,
+                    "children": [
+                      {
+                        "name": "security",
+                        "datatype": "STRING",
+                        "array": false,
+                        "null": false,
+                        "value": "IBM US Equity"
+                      },
+                      {
+                        "name": "eidData",
+                        "datatype": "INT32",
+                        "array": true,
+                        "null": false,
+                        "values": []
+                      },
+                      {
+                        "name": "fieldExceptions",
+                        "datatype": "SEQUENCE",
+                        "array": true,
+                        "null": false,
+                        "values": []
+                      },
+                      {
+                        "name": "fieldData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "PX_LAST",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          }
+                        ]
+                      },
+                      {
+                        "name": "sequenceNumber",
+                        "datatype": "INT32",
+                        "array": false,
+                        "null": false,
+                        "value": 0
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "SUBSCRIPTION_STATUS",
+      "messages": [
+        {
+          "messageType": "SubscriptionStarted",
+          "topic": "IBM US Equity",
+          "correlationSlot": "subscription",
+          "element": {
+            "name": "SubscriptionStarted",
+            "datatype": "SEQUENCE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "exceptions",
+                "datatype": "SEQUENCE",
+                "array": true,
+                "null": false,
+                "values": []
+              },
+              {
+                "name": "streamIds",
+                "datatype": "STRING",
+                "array": true,
+                "null": false,
+                "values": [
+                  {
+                    "name": "streamIds",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "1"
+                  }
+                ]
+              },
+              {
+                "name": "receivedFrom",
+                "datatype": "SEQUENCE",
+                "array": false,
+                "null": false,
+                "children": [
+                  {
+                    "name": "address",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "MACHINE:8194"
+                  }
+                ]
+              },
+              {
+                "name": "reason",
+                "datatype": "STRING",
+                "array": false,
+                "null": false,
+                "value": "Subscriber made a subscription"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "SUBSCRIPTION_STATUS",
+      "messages": [
+        {
+          "messageType": "SubscriptionStreamsActivated",
+          "topic": "IBM US Equity",
+          "correlationSlot": "subscription",
+          "element": {
+            "name": "SubscriptionStreamsActivated",
+            "datatype": "SEQUENCE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "streams",
+                "datatype": "SEQUENCE",
+                "array": true,
+                "null": false,
+                "values": [
+                  {
+                    "name": "streams",
+                    "datatype": "SEQUENCE",
+                    "array": false,
+                    "null": false,
+                    "children": [
+                      {
+                        "name": "id",
+                        "datatype": "STRING",
+                        "array": false,
+                        "null": false,
+                        "value": "1"
+                      },
+                      {
+                        "name": "endpoint",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "address",
+                            "datatype": "STRING",
+                            "array": false,
+                            "null": false,
+                            "value": "MACHINE:8194"
+                          },
+                          {
+                            "name": "serverId",
+                            "datatype": "STRING",
+                            "array": false,
+                            "null": false,
+                            "value": "SERVER"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "reason",
+                "datatype": "STRING",
+                "array": false,
+                "null": false,
+                "value": "Subscriber made a subscription"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "SUBSCRIPTION_DATA",
+      "messages": [
+        {
+          "messageType": "MarketDataEvents",
+          "topic": "IBM US Equity?fields=LAST_PRICE,BID,ASK&useGMT",
+          "correlationSlot": "subscription",
+          "element": {
+            "name": "MarketDataEvents",
+            "datatype": "SEQUENCE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "LAST_PRICE",
+                "datatype": "FLOAT64",
+                "array": false,
+                "null": false,
+                "value": 1.1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "SUBSCRIPTION_DATA",
+      "messages": [
+        {
+          "messageType": "MarketDataEvents",
+          "topic": "IBM US Equity?fields=LAST_PRICE,BID,ASK&useGMT",
+          "correlationSlot": "subscription",
+          "element": {
+            "name": "MarketDataEvents",
+            "datatype": "SEQUENCE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "BID",
+                "datatype": "FLOAT64",
+                "array": false,
+                "null": false,
+                "value": 2.1
+              },
+              {
+                "name": "ASK",
+                "datatype": "FLOAT64",
+                "array": false,
+                "null": false,
+                "value": 3.1
+              },
+              {
+                "name": "LAST_PRICE",
+                "datatype": "FLOAT64",
+                "array": false,
+                "null": false,
+                "value": 1.1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "SUBSCRIPTION_DATA",
+      "messages": [
+        {
+          "messageType": "MarketDataEvents",
+          "topic": "IBM US Equity?fields=LAST_PRICE,BID,ASK&useGMT",
+          "correlationSlot": "subscription",
+          "element": {
+            "name": "MarketDataEvents",
+            "datatype": "SEQUENCE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "BID",
+                "datatype": "FLOAT64",
+                "array": false,
+                "null": false,
+                "value": 4.1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "RESPONSE",
+      "messages": [
+        {
+          "messageType": "ReferenceDataResponse",
+          "correlationSlot": "request-2",
+          "element": {
+            "name": "ReferenceDataResponse",
+            "datatype": "CHOICE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "securityData",
+                "datatype": "SEQUENCE",
+                "array": true,
+                "null": false,
+                "values": [
+                  {
+                    "name": "securityData",
+                    "datatype": "SEQUENCE",
+                    "array": false,
+                    "null": false,
+                    "children": [
+                      {
+                        "name": "security",
+                        "datatype": "STRING",
+                        "array": false,
+                        "null": false,
+                        "value": "IBM US Equity"
+                      },
+                      {
+                        "name": "eidData",
+                        "datatype": "INT32",
+                        "array": true,
+                        "null": false,
+                        "values": []
+                      },
+                      {
+                        "name": "fieldExceptions",
+                        "datatype": "SEQUENCE",
+                        "array": true,
+                        "null": false,
+                        "values": []
+                      },
+                      {
+                        "name": "fieldData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "PX_LAST",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          }
+                        ]
+                      },
+                      {
+                        "name": "sequenceNumber",
+                        "datatype": "INT32",
+                        "array": false,
+                        "null": false,
+                        "value": 0
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "SUBSCRIPTION_DATA",
+      "messages": [
+        {
+          "messageType": "MarketDataEvents",
+          "topic": "IBM US Equity?fields=LAST_PRICE,BID,ASK&useGMT",
+          "correlationSlot": "subscription",
+          "element": {
+            "name": "MarketDataEvents",
+            "datatype": "SEQUENCE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "BID",
+                "datatype": "FLOAT64",
+                "array": false,
+                "null": false,
+                "value": 5.1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "RESPONSE",
+      "messages": [
+        {
+          "messageType": "ReferenceDataResponse",
+          "correlationSlot": "request-3",
+          "element": {
+            "name": "ReferenceDataResponse",
+            "datatype": "CHOICE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "securityData",
+                "datatype": "SEQUENCE",
+                "array": true,
+                "null": false,
+                "values": [
+                  {
+                    "name": "securityData",
+                    "datatype": "SEQUENCE",
+                    "array": false,
+                    "null": false,
+                    "children": [
+                      {
+                        "name": "security",
+                        "datatype": "STRING",
+                        "array": false,
+                        "null": false,
+                        "value": "IBM US Equity"
+                      },
+                      {
+                        "name": "eidData",
+                        "datatype": "INT32",
+                        "array": true,
+                        "null": false,
+                        "values": []
+                      },
+                      {
+                        "name": "fieldExceptions",
+                        "datatype": "SEQUENCE",
+                        "array": true,
+                        "null": false,
+                        "values": []
+                      },
+                      {
+                        "name": "fieldData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "PX_LAST",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          }
+                        ]
+                      },
+                      {
+                        "name": "sequenceNumber",
+                        "datatype": "INT32",
+                        "array": false,
+                        "null": false,
+                        "value": 0
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "SUBSCRIPTION_DATA",
+      "messages": [
+        {
+          "messageType": "MarketDataEvents",
+          "topic": "IBM US Equity?fields=LAST_PRICE,BID,ASK&useGMT",
+          "correlationSlot": "subscription",
+          "element": {
+            "name": "MarketDataEvents",
+            "datatype": "SEQUENCE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "BID",
+                "datatype": "FLOAT64",
+                "array": false,
+                "null": false,
+                "value": 4.1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "RESPONSE",
+      "messages": [
+        {
+          "messageType": "ReferenceDataResponse",
+          "correlationSlot": "request-4",
+          "element": {
+            "name": "ReferenceDataResponse",
+            "datatype": "CHOICE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "securityData",
+                "datatype": "SEQUENCE",
+                "array": true,
+                "null": false,
+                "values": [
+                  {
+                    "name": "securityData",
+                    "datatype": "SEQUENCE",
+                    "array": false,
+                    "null": false,
+                    "children": [
+                      {
+                        "name": "security",
+                        "datatype": "STRING",
+                        "array": false,
+                        "null": false,
+                        "value": "IBM US Equity"
+                      },
+                      {
+                        "name": "eidData",
+                        "datatype": "INT32",
+                        "array": true,
+                        "null": false,
+                        "values": []
+                      },
+                      {
+                        "name": "fieldExceptions",
+                        "datatype": "SEQUENCE",
+                        "array": true,
+                        "null": false,
+                        "values": []
+                      },
+                      {
+                        "name": "fieldData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "PX_LAST",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          }
+                        ]
+                      },
+                      {
+                        "name": "sequenceNumber",
+                        "datatype": "INT32",
+                        "array": false,
+                        "null": false,
+                        "value": 0
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "SUBSCRIPTION_DATA",
+      "messages": [
+        {
+          "messageType": "MarketDataEvents",
+          "topic": "IBM US Equity?fields=LAST_PRICE,BID,ASK&useGMT",
+          "correlationSlot": "subscription",
+          "element": {
+            "name": "MarketDataEvents",
+            "datatype": "SEQUENCE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "BID",
+                "datatype": "FLOAT64",
+                "array": false,
+                "null": false,
+                "value": 6.1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "SUBSCRIPTION_DATA",
+      "messages": [
+        {
+          "messageType": "MarketDataEvents",
+          "topic": "IBM US Equity?fields=LAST_PRICE,BID,ASK&useGMT",
+          "correlationSlot": "subscription",
+          "element": {
+            "name": "MarketDataEvents",
+            "datatype": "SEQUENCE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "BID",
+                "datatype": "FLOAT64",
+                "array": false,
+                "null": false,
+                "value": 4.1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "RESPONSE",
+      "messages": [
+        {
+          "messageType": "ReferenceDataResponse",
+          "correlationSlot": "request-5",
+          "element": {
+            "name": "ReferenceDataResponse",
+            "datatype": "CHOICE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "securityData",
+                "datatype": "SEQUENCE",
+                "array": true,
+                "null": false,
+                "values": [
+                  {
+                    "name": "securityData",
+                    "datatype": "SEQUENCE",
+                    "array": false,
+                    "null": false,
+                    "children": [
+                      {
+                        "name": "security",
+                        "datatype": "STRING",
+                        "array": false,
+                        "null": false,
+                        "value": "IBM US Equity"
+                      },
+                      {
+                        "name": "eidData",
+                        "datatype": "INT32",
+                        "array": true,
+                        "null": false,
+                        "values": []
+                      },
+                      {
+                        "name": "fieldExceptions",
+                        "datatype": "SEQUENCE",
+                        "array": true,
+                        "null": false,
+                        "values": []
+                      },
+                      {
+                        "name": "fieldData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "PX_LAST",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          }
+                        ]
+                      },
+                      {
+                        "name": "sequenceNumber",
+                        "datatype": "INT32",
+                        "array": false,
+                        "null": false,
+                        "value": 0
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "SUBSCRIPTION_DATA",
+      "messages": [
+        {
+          "messageType": "MarketDataEvents",
+          "topic": "IBM US Equity?fields=LAST_PRICE,BID,ASK&useGMT",
+          "correlationSlot": "subscription",
+          "element": {
+            "name": "MarketDataEvents",
+            "datatype": "SEQUENCE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "BID",
+                "datatype": "FLOAT64",
+                "array": false,
+                "null": false,
+                "value": 5.1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "SUBSCRIPTION_DATA",
+      "messages": [
+        {
+          "messageType": "MarketDataEvents",
+          "topic": "IBM US Equity?fields=LAST_PRICE,BID,ASK&useGMT",
+          "correlationSlot": "subscription",
+          "element": {
+            "name": "MarketDataEvents",
+            "datatype": "SEQUENCE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "BID",
+                "datatype": "FLOAT64",
+                "array": false,
+                "null": false,
+                "value": 4.1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "SUBSCRIPTION_DATA",
+      "messages": [
+        {
+          "messageType": "MarketDataEvents",
+          "topic": "IBM US Equity?fields=LAST_PRICE,BID,ASK&useGMT",
+          "correlationSlot": "subscription",
+          "element": {
+            "name": "MarketDataEvents",
+            "datatype": "SEQUENCE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "BID",
+                "datatype": "FLOAT64",
+                "array": false,
+                "null": false,
+                "value": 5.1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "RESPONSE",
+      "messages": [
+        {
+          "messageType": "ReferenceDataResponse",
+          "correlationSlot": "request-6",
+          "element": {
+            "name": "ReferenceDataResponse",
+            "datatype": "CHOICE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "securityData",
+                "datatype": "SEQUENCE",
+                "array": true,
+                "null": false,
+                "values": [
+                  {
+                    "name": "securityData",
+                    "datatype": "SEQUENCE",
+                    "array": false,
+                    "null": false,
+                    "children": [
+                      {
+                        "name": "security",
+                        "datatype": "STRING",
+                        "array": false,
+                        "null": false,
+                        "value": "IBM US Equity"
+                      },
+                      {
+                        "name": "eidData",
+                        "datatype": "INT32",
+                        "array": true,
+                        "null": false,
+                        "values": []
+                      },
+                      {
+                        "name": "fieldExceptions",
+                        "datatype": "SEQUENCE",
+                        "array": true,
+                        "null": false,
+                        "values": []
+                      },
+                      {
+                        "name": "fieldData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "PX_LAST",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          }
+                        ]
+                      },
+                      {
+                        "name": "sequenceNumber",
+                        "datatype": "INT32",
+                        "array": false,
+                        "null": false,
+                        "value": 0
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "RESPONSE",
+      "messages": [
+        {
+          "messageType": "ReferenceDataResponse",
+          "correlationSlot": "request-7",
+          "element": {
+            "name": "ReferenceDataResponse",
+            "datatype": "CHOICE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "securityData",
+                "datatype": "SEQUENCE",
+                "array": true,
+                "null": false,
+                "values": [
+                  {
+                    "name": "securityData",
+                    "datatype": "SEQUENCE",
+                    "array": false,
+                    "null": false,
+                    "children": [
+                      {
+                        "name": "security",
+                        "datatype": "STRING",
+                        "array": false,
+                        "null": false,
+                        "value": "IBM US Equity"
+                      },
+                      {
+                        "name": "eidData",
+                        "datatype": "INT32",
+                        "array": true,
+                        "null": false,
+                        "values": []
+                      },
+                      {
+                        "name": "fieldExceptions",
+                        "datatype": "SEQUENCE",
+                        "array": true,
+                        "null": false,
+                        "values": []
+                      },
+                      {
+                        "name": "fieldData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "PX_LAST",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          }
+                        ]
+                      },
+                      {
+                        "name": "sequenceNumber",
+                        "datatype": "INT32",
+                        "array": false,
+                        "null": false,
+                        "value": 0
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "RESPONSE",
+      "messages": [
+        {
+          "messageType": "ReferenceDataResponse",
+          "correlationSlot": "request-8",
+          "element": {
+            "name": "ReferenceDataResponse",
+            "datatype": "CHOICE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "securityData",
+                "datatype": "SEQUENCE",
+                "array": true,
+                "null": false,
+                "values": [
+                  {
+                    "name": "securityData",
+                    "datatype": "SEQUENCE",
+                    "array": false,
+                    "null": false,
+                    "children": [
+                      {
+                        "name": "security",
+                        "datatype": "STRING",
+                        "array": false,
+                        "null": false,
+                        "value": "IBM US Equity"
+                      },
+                      {
+                        "name": "eidData",
+                        "datatype": "INT32",
+                        "array": true,
+                        "null": false,
+                        "values": []
+                      },
+                      {
+                        "name": "fieldExceptions",
+                        "datatype": "SEQUENCE",
+                        "array": true,
+                        "null": false,
+                        "values": []
+                      },
+                      {
+                        "name": "fieldData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "PX_LAST",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          }
+                        ]
+                      },
+                      {
+                        "name": "sequenceNumber",
+                        "datatype": "INT32",
+                        "array": false,
+                        "null": false,
+                        "value": 0
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "RESPONSE",
+      "messages": [
+        {
+          "messageType": "ReferenceDataResponse",
+          "correlationSlot": "request-9",
+          "element": {
+            "name": "ReferenceDataResponse",
+            "datatype": "CHOICE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "securityData",
+                "datatype": "SEQUENCE",
+                "array": true,
+                "null": false,
+                "values": [
+                  {
+                    "name": "securityData",
+                    "datatype": "SEQUENCE",
+                    "array": false,
+                    "null": false,
+                    "children": [
+                      {
+                        "name": "security",
+                        "datatype": "STRING",
+                        "array": false,
+                        "null": false,
+                        "value": "IBM US Equity"
+                      },
+                      {
+                        "name": "eidData",
+                        "datatype": "INT32",
+                        "array": true,
+                        "null": false,
+                        "values": []
+                      },
+                      {
+                        "name": "fieldExceptions",
+                        "datatype": "SEQUENCE",
+                        "array": true,
+                        "null": false,
+                        "values": []
+                      },
+                      {
+                        "name": "fieldData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "PX_LAST",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          }
+                        ]
+                      },
+                      {
+                        "name": "sequenceNumber",
+                        "datatype": "INT32",
+                        "array": false,
+                        "null": false,
+                        "value": 0
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "RESPONSE",
+      "messages": [
+        {
+          "messageType": "ReferenceDataResponse",
+          "correlationSlot": "request-10",
+          "element": {
+            "name": "ReferenceDataResponse",
+            "datatype": "CHOICE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "securityData",
+                "datatype": "SEQUENCE",
+                "array": true,
+                "null": false,
+                "values": [
+                  {
+                    "name": "securityData",
+                    "datatype": "SEQUENCE",
+                    "array": false,
+                    "null": false,
+                    "children": [
+                      {
+                        "name": "security",
+                        "datatype": "STRING",
+                        "array": false,
+                        "null": false,
+                        "value": "IBM US Equity"
+                      },
+                      {
+                        "name": "eidData",
+                        "datatype": "INT32",
+                        "array": true,
+                        "null": false,
+                        "values": []
+                      },
+                      {
+                        "name": "fieldExceptions",
+                        "datatype": "SEQUENCE",
+                        "array": true,
+                        "null": false,
+                        "values": []
+                      },
+                      {
+                        "name": "fieldData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "PX_LAST",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          }
+                        ]
+                      },
+                      {
+                        "name": "sequenceNumber",
+                        "datatype": "INT32",
+                        "array": false,
+                        "null": false,
+                        "value": 0
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "RESPONSE",
+      "messages": [
+        {
+          "messageType": "ReferenceDataResponse",
+          "correlationSlot": "request-11",
+          "element": {
+            "name": "ReferenceDataResponse",
+            "datatype": "CHOICE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "securityData",
+                "datatype": "SEQUENCE",
+                "array": true,
+                "null": false,
+                "values": [
+                  {
+                    "name": "securityData",
+                    "datatype": "SEQUENCE",
+                    "array": false,
+                    "null": false,
+                    "children": [
+                      {
+                        "name": "security",
+                        "datatype": "STRING",
+                        "array": false,
+                        "null": false,
+                        "value": "IBM US Equity"
+                      },
+                      {
+                        "name": "eidData",
+                        "datatype": "INT32",
+                        "array": true,
+                        "null": false,
+                        "values": []
+                      },
+                      {
+                        "name": "fieldExceptions",
+                        "datatype": "SEQUENCE",
+                        "array": true,
+                        "null": false,
+                        "values": []
+                      },
+                      {
+                        "name": "fieldData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "PX_LAST",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          }
+                        ]
+                      },
+                      {
+                        "name": "sequenceNumber",
+                        "datatype": "INT32",
+                        "array": false,
+                        "null": false,
+                        "value": 0
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "AUTHORIZATION_STATUS",
+      "messages": [
+        {
+          "messageType": "AuthorizationRevoked",
+          "correlationSlot": "authorisation",
+          "element": {
+            "name": "AuthorizationRevoked",
+            "datatype": "SEQUENCE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "reason",
+                "datatype": "SEQUENCE",
+                "array": false,
+                "null": false,
+                "children": [
+                  {
+                    "name": "code",
+                    "datatype": "INT32",
+                    "array": false,
+                    "null": false,
+                    "value": 103
+                  },
+                  {
+                    "name": "message",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "Bloomberg Professional Service is not on the specified display"
+                  },
+                  {
+                    "name": "category",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "NO_AUTH"
+                  },
+                  {
+                    "name": "subcategory",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "INVALID_DISPLAY"
+                  },
+                  {
+                    "name": "source",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "SERVICE"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "SUBSCRIPTION_STATUS",
+      "messages": [
+        {
+          "messageType": "SubscriptionTerminated",
+          "topic": "IBM US Equity",
+          "correlationSlot": "subscription",
+          "element": {
+            "name": "SubscriptionTerminated",
+            "datatype": "SEQUENCE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "reason",
+                "datatype": "SEQUENCE",
+                "array": false,
+                "null": false,
+                "children": [
+                  {
+                    "name": "source",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "SubscriptionManager"
+                  },
+                  {
+                    "name": "errorCode",
+                    "datatype": "INT32",
+                    "array": false,
+                    "null": false,
+                    "value": 0
+                  },
+                  {
+                    "name": "category",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "CANCELLED"
+                  },
+                  {
+                    "name": "description",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "Subscription cancelled"
+                  },
+                  {
+                    "name": "subcategory",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": ""
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "REQUEST_STATUS",
+      "messages": [
+        {
+          "messageType": "RequestFailure",
+          "correlationSlot": "request-12",
+          "element": {
+            "name": "RequestFailure",
+            "datatype": "SEQUENCE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "reason",
+                "datatype": "SEQUENCE",
+                "array": false,
+                "null": false,
+                "children": [
+                  {
+                    "name": "source",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "RequestManager"
+                  },
+                  {
+                    "name": "errorCode",
+                    "datatype": "INT32",
+                    "array": false,
+                    "null": false,
+                    "value": -1
+                  },
+                  {
+                    "name": "category",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "CANCELLED"
+                  },
+                  {
+                    "name": "description",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "Request cancelled due to authorization failure"
+                  },
+                  {
+                    "name": "subcategory",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": true
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "RESPONSE",
+      "messages": [
+        {
+          "messageType": "ReferenceDataResponse",
+          "correlationSlot": "request-13",
+          "element": {
+            "name": "ReferenceDataResponse",
+            "datatype": "CHOICE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "responseError",
+                "datatype": "SEQUENCE",
+                "array": false,
+                "null": false,
+                "children": [
+                  {
+                    "name": "source",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "SERVICE"
+                  },
+                  {
+                    "name": "code",
+                    "datatype": "INT32",
+                    "array": false,
+                    "null": false,
+                    "value": 28
+                  },
+                  {
+                    "name": "category",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "NO_AUTH"
+                  },
+                  {
+                    "name": "message",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "Received error response from sescreate (service ID SERVICE) - Failed to load parmcm, due to a service error. Response=[ appCode = 1 message = \"Failed to load parmcm asid SERVER asidSerial SERVER uuid 0 app 0 svc 0 flags 0(allowServerMode 0 emrsInternalReportUsage 0 doNotLoadRealtimeBits 0): Server mode not allowed(Loading context, in createEnterpriseParmcm)(rc = 1217)(rc 1217)\" isTransient = NULL ] [nid:NODE] "
+                  },
+                  {
+                    "name": "subcategory",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "INVALID_USER"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "RESPONSE",
+      "messages": [
+        {
+          "messageType": "ReferenceDataResponse",
+          "correlationSlot": "request-14",
+          "element": {
+            "name": "ReferenceDataResponse",
+            "datatype": "CHOICE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "responseError",
+                "datatype": "SEQUENCE",
+                "array": false,
+                "null": false,
+                "children": [
+                  {
+                    "name": "source",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "SERVICE"
+                  },
+                  {
+                    "name": "code",
+                    "datatype": "INT32",
+                    "array": false,
+                    "null": false,
+                    "value": 28
+                  },
+                  {
+                    "name": "category",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "NO_AUTH"
+                  },
+                  {
+                    "name": "message",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "Received error response from sescreate (service ID SERVICE) - Failed to load parmcm, due to a service error. Response=[ appCode = 1 message = \"Failed to load parmcm asid SERVER asidSerial SERVER uuid 0 app 0 svc 0 flags 0(allowServerMode 0 emrsInternalReportUsage 0 doNotLoadRealtimeBits 0): Server mode not allowed(Loading context, in createEnterpriseParmcm)(rc = 1217)(rc 1217)\" isTransient = NULL ] [nid:NODE] "
+                  },
+                  {
+                    "name": "subcategory",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "INVALID_USER"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "RESPONSE",
+      "messages": [
+        {
+          "messageType": "ReferenceDataResponse",
+          "correlationSlot": "request-15",
+          "element": {
+            "name": "ReferenceDataResponse",
+            "datatype": "CHOICE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "responseError",
+                "datatype": "SEQUENCE",
+                "array": false,
+                "null": false,
+                "children": [
+                  {
+                    "name": "source",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "SERVICE"
+                  },
+                  {
+                    "name": "code",
+                    "datatype": "INT32",
+                    "array": false,
+                    "null": false,
+                    "value": 28
+                  },
+                  {
+                    "name": "category",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "NO_AUTH"
+                  },
+                  {
+                    "name": "message",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "Received error response from sescreate (service ID SERVICE) - Failed to load parmcm, due to a service error. Response=[ appCode = 1 message = \"Failed to load parmcm asid SERVER asidSerial SERVER uuid 0 app 0 svc 0 flags 0(allowServerMode 0 emrsInternalReportUsage 0 doNotLoadRealtimeBits 0): Server mode not allowed(Loading context, in createEnterpriseParmcm)(rc = 1217)(rc 1217)\" isTransient = NULL ] [nid:NODE] "
+                  },
+                  {
+                    "name": "subcategory",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "INVALID_USER"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "RESPONSE",
+      "messages": [
+        {
+          "messageType": "ReferenceDataResponse",
+          "correlationSlot": "request-16",
+          "element": {
+            "name": "ReferenceDataResponse",
+            "datatype": "CHOICE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "responseError",
+                "datatype": "SEQUENCE",
+                "array": false,
+                "null": false,
+                "children": [
+                  {
+                    "name": "source",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "SERVICE"
+                  },
+                  {
+                    "name": "code",
+                    "datatype": "INT32",
+                    "array": false,
+                    "null": false,
+                    "value": 28
+                  },
+                  {
+                    "name": "category",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "NO_AUTH"
+                  },
+                  {
+                    "name": "message",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "Received error response from sescreate (service ID SERVICE) - Failed to load parmcm, due to a service error. Response=[ appCode = 1 message = \"Failed to load parmcm asid SERVER asidSerial SERVER uuid 0 app 0 svc 0 flags 0(allowServerMode 0 emrsInternalReportUsage 0 doNotLoadRealtimeBits 0): Server mode not allowed(Loading context, in createEnterpriseParmcm)(rc = 1217)(rc 1217)\" isTransient = NULL ] [nid:NODE] "
+                  },
+                  {
+                    "name": "subcategory",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "INVALID_USER"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "RESPONSE",
+      "messages": [
+        {
+          "messageType": "ReferenceDataResponse",
+          "correlationSlot": "request-17",
+          "element": {
+            "name": "ReferenceDataResponse",
+            "datatype": "CHOICE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "responseError",
+                "datatype": "SEQUENCE",
+                "array": false,
+                "null": false,
+                "children": [
+                  {
+                    "name": "source",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "SERVICE"
+                  },
+                  {
+                    "name": "code",
+                    "datatype": "INT32",
+                    "array": false,
+                    "null": false,
+                    "value": 28
+                  },
+                  {
+                    "name": "category",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "NO_AUTH"
+                  },
+                  {
+                    "name": "message",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "Received error response from sescreate (service ID SERVICE) - Failed to load parmcm, due to a service error. Response=[ appCode = 1 message = \"Failed to load parmcm asid SERVER asidSerial SERVER uuid 0 app 0 svc 0 flags 0(allowServerMode 0 emrsInternalReportUsage 0 doNotLoadRealtimeBits 0): Server mode not allowed(Loading context, in createEnterpriseParmcm)(rc = 1217)(rc 1217)\" isTransient = NULL ] [nid:NODE] "
+                  },
+                  {
+                    "name": "subcategory",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "INVALID_USER"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "RESPONSE",
+      "messages": [
+        {
+          "messageType": "ReferenceDataResponse",
+          "correlationSlot": "request-18",
+          "element": {
+            "name": "ReferenceDataResponse",
+            "datatype": "CHOICE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "responseError",
+                "datatype": "SEQUENCE",
+                "array": false,
+                "null": false,
+                "children": [
+                  {
+                    "name": "source",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "SERVICE"
+                  },
+                  {
+                    "name": "code",
+                    "datatype": "INT32",
+                    "array": false,
+                    "null": false,
+                    "value": 28
+                  },
+                  {
+                    "name": "category",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "NO_AUTH"
+                  },
+                  {
+                    "name": "message",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "Received error response from sescreate (service ID SERVICE) - Failed to load parmcm, due to a service error. Response=[ appCode = 1 message = \"Failed to load parmcm asid SERVER asidSerial SERVER uuid 0 app 0 svc 0 flags 0(allowServerMode 0 emrsInternalReportUsage 0 doNotLoadRealtimeBits 0): Server mode not allowed(Loading context, in createEnterpriseParmcm)(rc = 1217)(rc 1217)\" isTransient = NULL ] [nid:NODE] "
+                  },
+                  {
+                    "name": "subcategory",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "INVALID_USER"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "RESPONSE",
+      "messages": [
+        {
+          "messageType": "ReferenceDataResponse",
+          "correlationSlot": "request-19",
+          "element": {
+            "name": "ReferenceDataResponse",
+            "datatype": "CHOICE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "responseError",
+                "datatype": "SEQUENCE",
+                "array": false,
+                "null": false,
+                "children": [
+                  {
+                    "name": "source",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "SERVICE"
+                  },
+                  {
+                    "name": "code",
+                    "datatype": "INT32",
+                    "array": false,
+                    "null": false,
+                    "value": 28
+                  },
+                  {
+                    "name": "category",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "NO_AUTH"
+                  },
+                  {
+                    "name": "message",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "Received error response from sescreate (service ID SERVICE) - Failed to load parmcm, due to a service error. Response=[ appCode = 1 message = \"Failed to load parmcm asid SERVER asidSerial SERVER uuid 0 app 0 svc 0 flags 0(allowServerMode 0 emrsInternalReportUsage 0 doNotLoadRealtimeBits 0): Server mode not allowed(Loading context, in createEnterpriseParmcm)(rc = 1217)(rc 1217)\" isTransient = NULL ] [nid:NODE] "
+                  },
+                  {
+                    "name": "subcategory",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "INVALID_USER"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "RESPONSE",
+      "messages": [
+        {
+          "messageType": "ReferenceDataResponse",
+          "correlationSlot": "request-20",
+          "element": {
+            "name": "ReferenceDataResponse",
+            "datatype": "CHOICE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "responseError",
+                "datatype": "SEQUENCE",
+                "array": false,
+                "null": false,
+                "children": [
+                  {
+                    "name": "source",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "SERVICE"
+                  },
+                  {
+                    "name": "code",
+                    "datatype": "INT32",
+                    "array": false,
+                    "null": false,
+                    "value": 28
+                  },
+                  {
+                    "name": "category",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "NO_AUTH"
+                  },
+                  {
+                    "name": "message",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "Received error response from sescreate (service ID SERVICE) - Failed to load parmcm, due to a service error. Response=[ appCode = 1 message = \"Failed to load parmcm asid SERVER asidSerial SERVER uuid 0 app 0 svc 0 flags 0(allowServerMode 0 emrsInternalReportUsage 0 doNotLoadRealtimeBits 0): Server mode not allowed(Loading context, in createEnterpriseParmcm)(rc = 1217)(rc 1217)\" isTransient = NULL ] [nid:NODE] "
+                  },
+                  {
+                    "name": "subcategory",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "INVALID_USER"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "RESPONSE",
+      "messages": [
+        {
+          "messageType": "ReferenceDataResponse",
+          "correlationSlot": "request-21",
+          "element": {
+            "name": "ReferenceDataResponse",
+            "datatype": "CHOICE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "responseError",
+                "datatype": "SEQUENCE",
+                "array": false,
+                "null": false,
+                "children": [
+                  {
+                    "name": "source",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "SERVICE"
+                  },
+                  {
+                    "name": "code",
+                    "datatype": "INT32",
+                    "array": false,
+                    "null": false,
+                    "value": 28
+                  },
+                  {
+                    "name": "category",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "NO_AUTH"
+                  },
+                  {
+                    "name": "message",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "Received error response from sescreate (service ID SERVICE) - Failed to load parmcm, due to a service error. Response=[ appCode = 1 message = \"Failed to load parmcm asid SERVER asidSerial SERVER uuid 0 app 0 svc 0 flags 0(allowServerMode 0 emrsInternalReportUsage 0 doNotLoadRealtimeBits 0): Server mode not allowed(Loading context, in createEnterpriseParmcm)(rc = 1217)(rc 1217)\" isTransient = NULL ] [nid:NODE] "
+                  },
+                  {
+                    "name": "subcategory",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "INVALID_USER"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "RESPONSE",
+      "messages": [
+        {
+          "messageType": "ReferenceDataResponse",
+          "correlationSlot": "request-22",
+          "element": {
+            "name": "ReferenceDataResponse",
+            "datatype": "CHOICE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "responseError",
+                "datatype": "SEQUENCE",
+                "array": false,
+                "null": false,
+                "children": [
+                  {
+                    "name": "source",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "SERVICE"
+                  },
+                  {
+                    "name": "code",
+                    "datatype": "INT32",
+                    "array": false,
+                    "null": false,
+                    "value": 28
+                  },
+                  {
+                    "name": "category",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "NO_AUTH"
+                  },
+                  {
+                    "name": "message",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "Received error response from sescreate (service ID SERVICE) - Failed to load parmcm, due to a service error. Response=[ appCode = 1 message = \"Failed to load parmcm asid SERVER asidSerial SERVER uuid 0 app 0 svc 0 flags 0(allowServerMode 0 emrsInternalReportUsage 0 doNotLoadRealtimeBits 0): Server mode not allowed(Loading context, in createEnterpriseParmcm)(rc = 1217)(rc 1217)\" isTransient = NULL ] [nid:NODE] "
+                  },
+                  {
+                    "name": "subcategory",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "INVALID_USER"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "RESPONSE",
+      "messages": [
+        {
+          "messageType": "ReferenceDataResponse",
+          "correlationSlot": "request-23",
+          "element": {
+            "name": "ReferenceDataResponse",
+            "datatype": "CHOICE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "responseError",
+                "datatype": "SEQUENCE",
+                "array": false,
+                "null": false,
+                "children": [
+                  {
+                    "name": "source",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "SERVICE"
+                  },
+                  {
+                    "name": "code",
+                    "datatype": "INT32",
+                    "array": false,
+                    "null": false,
+                    "value": 28
+                  },
+                  {
+                    "name": "category",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "NO_AUTH"
+                  },
+                  {
+                    "name": "message",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "Received error response from sescreate (service ID SERVICE) - Failed to load parmcm, due to a service error. Response=[ appCode = 1 message = \"Failed to load parmcm asid SERVER asidSerial SERVER uuid 0 app 0 svc 0 flags 0(allowServerMode 0 emrsInternalReportUsage 0 doNotLoadRealtimeBits 0): Server mode not allowed(Loading context, in createEnterpriseParmcm)(rc = 1217)(rc 1217)\" isTransient = NULL ] [nid:NODE] "
+                  },
+                  {
+                    "name": "subcategory",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "INVALID_USER"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "RESPONSE",
+      "messages": [
+        {
+          "messageType": "ReferenceDataResponse",
+          "correlationSlot": "request-24",
+          "element": {
+            "name": "ReferenceDataResponse",
+            "datatype": "CHOICE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "responseError",
+                "datatype": "SEQUENCE",
+                "array": false,
+                "null": false,
+                "children": [
+                  {
+                    "name": "source",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "SERVICE"
+                  },
+                  {
+                    "name": "code",
+                    "datatype": "INT32",
+                    "array": false,
+                    "null": false,
+                    "value": 28
+                  },
+                  {
+                    "name": "category",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "NO_AUTH"
+                  },
+                  {
+                    "name": "message",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "Received error response from sescreate (service ID SERVICE) - Failed to load parmcm, due to a service error. Response=[ appCode = 1 message = \"Failed to load parmcm asid SERVER asidSerial SERVER uuid 0 app 0 svc 0 flags 0(allowServerMode 0 emrsInternalReportUsage 0 doNotLoadRealtimeBits 0): Server mode not allowed(Loading context, in createEnterpriseParmcm)(rc = 1217)(rc 1217)\" isTransient = NULL ] [nid:NODE] "
+                  },
+                  {
+                    "name": "subcategory",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "INVALID_USER"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "RESPONSE",
+      "messages": [
+        {
+          "messageType": "ReferenceDataResponse",
+          "correlationSlot": "request-25",
+          "element": {
+            "name": "ReferenceDataResponse",
+            "datatype": "CHOICE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "responseError",
+                "datatype": "SEQUENCE",
+                "array": false,
+                "null": false,
+                "children": [
+                  {
+                    "name": "source",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "SERVICE"
+                  },
+                  {
+                    "name": "code",
+                    "datatype": "INT32",
+                    "array": false,
+                    "null": false,
+                    "value": 28
+                  },
+                  {
+                    "name": "category",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "NO_AUTH"
+                  },
+                  {
+                    "name": "message",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "Received error response from sescreate (service ID SERVICE) - Failed to load parmcm, due to a service error. Response=[ appCode = 1 message = \"Failed to load parmcm asid SERVER asidSerial SERVER uuid 0 app 0 svc 0 flags 0(allowServerMode 0 emrsInternalReportUsage 0 doNotLoadRealtimeBits 0): Server mode not allowed(Loading context, in createEnterpriseParmcm)(rc = 1217)(rc 1217)\" isTransient = NULL ] [nid:NODE] "
+                  },
+                  {
+                    "name": "subcategory",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "INVALID_USER"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "RESPONSE",
+      "messages": [
+        {
+          "messageType": "ReferenceDataResponse",
+          "correlationSlot": "request-26",
+          "element": {
+            "name": "ReferenceDataResponse",
+            "datatype": "CHOICE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "responseError",
+                "datatype": "SEQUENCE",
+                "array": false,
+                "null": false,
+                "children": [
+                  {
+                    "name": "source",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "SERVICE"
+                  },
+                  {
+                    "name": "code",
+                    "datatype": "INT32",
+                    "array": false,
+                    "null": false,
+                    "value": 28
+                  },
+                  {
+                    "name": "category",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "NO_AUTH"
+                  },
+                  {
+                    "name": "message",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "Received error response from sescreate (service ID SERVICE) - Failed to load parmcm, due to a service error. Response=[ appCode = 1 message = \"Failed to load parmcm asid SERVER asidSerial SERVER uuid 0 app 0 svc 0 flags 0(allowServerMode 0 emrsInternalReportUsage 0 doNotLoadRealtimeBits 0): Server mode not allowed(Loading context, in createEnterpriseParmcm)(rc = 1217)(rc 1217)\" isTransient = NULL ] [nid:NODE] "
+                  },
+                  {
+                    "name": "subcategory",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "INVALID_USER"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

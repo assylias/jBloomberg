@@ -1,0 +1,62 @@
+{
+  "kind": "request",
+  "operation": "UserEntitlementsRequest",
+  "service": "//blp/apiauth",
+  "key": {
+    "text": "UserEntitlementsRequest\nservice: //blp/apiauth\nidentity: session\nuserInfo.uuid = 1234\nuserInfo.sid = 0\nuserInfo.sidInstance = 0\nuserInfo.terminalSid = 0\nuserInfo.terminalSidInstance = 0\n",
+    "hash": "2160252b684c93dbe66118c72c1f2b0916e101fb81043042ee69e29c2b3ca02e"
+  },
+  "recordedAt": "2026-11-30T09:49:46.857101900Z",
+  "blpapiVersion": "3.26.10.1",
+  "sanitised": true,
+  "source": "manual",
+  "note": "The answer to a UserEntitlementsRequest sent as the session for the user just authorised, on a Server API host. The key names the UUID 1234 in place of that user's.",
+  "events": [
+    {
+      "type": "RESPONSE",
+      "messages": [
+        {
+          "messageType": "UserEntitlementsResponse",
+          "correlationSlot": "request",
+          "element": {
+            "name": "UserEntitlementsResponse",
+            "datatype": "SEQUENCE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "eids",
+                "datatype": "INT32",
+                "array": true,
+                "null": false,
+                "values": [
+                  {
+                    "name": "eids",
+                    "datatype": "INT32",
+                    "array": false,
+                    "null": false,
+                    "value": 1
+                  },
+                  {
+                    "name": "eids",
+                    "datatype": "INT32",
+                    "array": false,
+                    "null": false,
+                    "value": 2
+                  },
+                  {
+                    "name": "eids",
+                    "datatype": "INT32",
+                    "array": false,
+                    "null": false,
+                    "value": 3
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "kind": "request",
+  "operation": "IntradayTickRequest",
+  "service": "//blp/refdata",
+  "key": {
+    "text": "IntradayTickRequest\nservice: //blp/refdata\nidentity: session\nsecurity = XXX\nstartDateTime = 2026-09-03T13:00:00.000000000+00:00\nendDateTime = 2026-09-03T13:00:05.000000000+00:00\neventTypes[0] = TRADE\nincludeConditionCodes = false\nincludeExchangeCodes = false\n",
+    "hash": "8b01811d7c71fa1d95da4af55c27c68a3a990aa31d5b9b489cebd8694a7af2ee"
+  },
+  "recordedAt": "2026-11-29T03:32:43.233881900Z",
+  "blpapiVersion": "3.26.10.1",
+  "sanitised": true,
+  "source": "automatic",
+  "events": [
+    {
+      "type": "RESPONSE",
+      "messages": [
+        {
+          "messageType": "IntradayTickResponse",
+          "correlationSlot": "request",
+          "element": {
+            "name": "IntradayTickResponse",
+            "datatype": "CHOICE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "responseError",
+                "datatype": "SEQUENCE",
+                "array": false,
+                "null": false,
+                "children": [
+                  {
+                    "name": "source",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "SERVICE"
+                  },
+                  {
+                    "name": "code",
+                    "datatype": "INT32",
+                    "array": false,
+                    "null": false,
+                    "value": 0
+                  },
+                  {
+                    "name": "category",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "BAD_SEC"
+                  },
+                  {
+                    "name": "message",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "Unknown/Invalid security [nid:NODE] "
+                  },
+                  {
+                    "name": "subcategory",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "INVALID_SECURITY"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

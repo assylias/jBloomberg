@@ -1,0 +1,75 @@
+{
+  "kind": "request",
+  "operation": "HistoricalDataRequest",
+  "service": "//blp/refdata",
+  "key": {
+    "text": "HistoricalDataRequest\nservice: //blp/refdata\nidentity: session\nsecurities[0] = IBM US Equity\nfields[0] = PX_LAST\nstartDate = 20260830\nendDate = 20260824\nreturnRelativeDate = false\n",
+    "hash": "e2fa1f1ed017efb144044b37f4d35bb1ebecbb71ff360b6d013897fe7313ff61"
+  },
+  "recordedAt": "2026-11-29T03:08:09.047982600Z",
+  "blpapiVersion": "3.26.10.1",
+  "sanitised": true,
+  "source": "automatic",
+  "events": [
+    {
+      "type": "RESPONSE",
+      "messages": [
+        {
+          "messageType": "HistoricalDataResponse",
+          "correlationSlot": "request",
+          "element": {
+            "name": "HistoricalDataResponse",
+            "datatype": "CHOICE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "responseError",
+                "datatype": "SEQUENCE",
+                "array": false,
+                "null": false,
+                "children": [
+                  {
+                    "name": "source",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "SERVICE"
+                  },
+                  {
+                    "name": "code",
+                    "datatype": "INT32",
+                    "array": false,
+                    "null": false,
+                    "value": 30
+                  },
+                  {
+                    "name": "category",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "BAD_ARGS"
+                  },
+                  {
+                    "name": "message",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "Invalid start date specified [nid:NODE] "
+                  },
+                  {
+                    "name": "subcategory",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "INVALID_START_DATE"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

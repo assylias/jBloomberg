@@ -1,0 +1,231 @@
+{
+  "kind": "request",
+  "operation": "HistoricalDataRequest",
+  "service": "//blp/refdata",
+  "key": {
+    "text": "HistoricalDataRequest\nservice: //blp/refdata\nidentity: session\nsecurities[0] = IBM US Equity\nfields[0] = PX_LAST\nstartDate = 20210101\nendDate = 20251231\nreturnRelativeDate = false\nperiodicityAdjustment = ACTUAL\nperiodicitySelection = YEARLY\nnonTradingDayFillOption = ACTIVE_DAYS_ONLY\nnonTradingDayFillMethod = NIL_VALUE\nadjustmentNormal = false\nadjustmentAbnormal = false\nadjustmentSplit = false\nadjustmentFollowDPDF = true\n",
+    "hash": "aecd06c569bce4b1956a3232e9a76f5d49d8a184a586fdf290eceba10b6062cb"
+  },
+  "recordedAt": "2026-11-29T03:25:37.885598300Z",
+  "blpapiVersion": "3.26.10.1",
+  "sanitised": true,
+  "source": "automatic",
+  "events": [
+    {
+      "type": "RESPONSE",
+      "messages": [
+        {
+          "messageType": "HistoricalDataResponse",
+          "correlationSlot": "request",
+          "element": {
+            "name": "HistoricalDataResponse",
+            "datatype": "CHOICE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "securityData",
+                "datatype": "SEQUENCE",
+                "array": false,
+                "null": false,
+                "children": [
+                  {
+                    "name": "security",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "IBM US Equity"
+                  },
+                  {
+                    "name": "eidData",
+                    "datatype": "INT32",
+                    "array": true,
+                    "null": false,
+                    "values": []
+                  },
+                  {
+                    "name": "fieldExceptions",
+                    "datatype": "SEQUENCE",
+                    "array": true,
+                    "null": false,
+                    "values": []
+                  },
+                  {
+                    "name": "fieldData",
+                    "datatype": "SEQUENCE",
+                    "array": true,
+                    "null": false,
+                    "values": [
+                      {
+                        "name": "fieldData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "date",
+                            "datatype": "DATE",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2021,
+                              "month": 12,
+                              "day": 31,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "PX_LAST",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          }
+                        ]
+                      },
+                      {
+                        "name": "fieldData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "date",
+                            "datatype": "DATE",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2022,
+                              "month": 12,
+                              "day": 31,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "PX_LAST",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 2.1
+                          }
+                        ]
+                      },
+                      {
+                        "name": "fieldData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "date",
+                            "datatype": "DATE",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2023,
+                              "month": 12,
+                              "day": 31,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "PX_LAST",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 3.1
+                          }
+                        ]
+                      },
+                      {
+                        "name": "fieldData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "date",
+                            "datatype": "DATE",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2024,
+                              "month": 12,
+                              "day": 31,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "PX_LAST",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 4.1
+                          }
+                        ]
+                      },
+                      {
+                        "name": "fieldData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "date",
+                            "datatype": "DATE",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2025,
+                              "month": 12,
+                              "day": 31,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "PX_LAST",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 5.1
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "name": "sequenceNumber",
+                    "datatype": "INT32",
+                    "array": false,
+                    "null": false,
+                    "value": 0
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

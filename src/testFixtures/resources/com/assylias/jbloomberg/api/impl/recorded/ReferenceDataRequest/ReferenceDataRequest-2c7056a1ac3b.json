@@ -1,0 +1,68 @@
+{
+  "kind": "request",
+  "operation": "ReferenceDataRequest",
+  "service": "//blp/refdata",
+  "key": {
+    "text": "ReferenceDataRequest\nservice: //blp/refdata\nidentity: session\nfields[0] = PX_LAST\n",
+    "hash": "2c7056a1ac3b3884a8f04d18f36897c115ec7f2a9c46310dc56c9844277dadd0"
+  },
+  "recordedAt": "2026-11-29T03:08:08.446463800Z",
+  "blpapiVersion": "3.26.10.1",
+  "sanitised": true,
+  "source": "automatic",
+  "events": [
+    {
+      "type": "RESPONSE",
+      "messages": [
+        {
+          "messageType": "ReferenceDataResponse",
+          "correlationSlot": "request",
+          "element": {
+            "name": "ReferenceDataResponse",
+            "datatype": "CHOICE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "responseError",
+                "datatype": "SEQUENCE",
+                "array": false,
+                "null": false,
+                "children": [
+                  {
+                    "name": "source",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "SERVICE"
+                  },
+                  {
+                    "name": "code",
+                    "datatype": "INT32",
+                    "array": false,
+                    "null": false,
+                    "value": 5
+                  },
+                  {
+                    "name": "category",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "BAD_ARGS"
+                  },
+                  {
+                    "name": "message",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "No securities specified [nid:NODE] "
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

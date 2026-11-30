@@ -1,0 +1,622 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ServiceDefinition name="blp.mktdata" version="1.0.0.0">
+    <service name="//blp/mktdata" version="1.0.0.0" authorizationService="//blp/apiauth">
+        <event name="MarketDataEvents" eventType="MarketDataUpdate">
+            <eventId>0</eventId>
+        </event>
+    </service>
+    <schema>
+        <enumerationType name="MktdataEventType" type="String">
+            <enumerator name="SUMMARY">
+                <value>
+                    <String>SUMMARY</String>
+                </value>
+            </enumerator>
+            <enumerator name="TRADE">
+                <value>
+                    <String>TRADE</String>
+                </value>
+            </enumerator>
+            <enumerator name="QUOTE">
+                <value>
+                    <String>QUOTE</String>
+                </value>
+            </enumerator>
+            <enumerator name="STATUS">
+                <value>
+                    <String>STATUS</String>
+                </value>
+            </enumerator>
+            <enumerator name="MARKETBYPRICE">
+                <value>
+                    <String>MARKETBYPRICE</String>
+                </value>
+            </enumerator>
+            <enumerator name="MARKETBYORDER">
+                <value>
+                    <String>MARKETBYORDER</String>
+                </value>
+            </enumerator>
+            <enumerator name="MARKETDEPTH">
+                <value>
+                    <String>MARKETDEPTH</String>
+                </value>
+            </enumerator>
+            <enumerator name="REFERENCE">
+                <value>
+                    <String>REFERENCE</String>
+                </value>
+            </enumerator>
+            <enumerator name="THEORETICAL">
+                <value>
+                    <String>THEORETICAL</String>
+                </value>
+            </enumerator>
+            <enumerator name="CLOSE">
+                <value>
+                    <String>CLOSE</String>
+                </value>
+            </enumerator>
+            <enumerator name="YIELDTRADE">
+                <value>
+                    <String>YIELDTRADE</String>
+                </value>
+            </enumerator>
+            <enumerator name="PAOD_THEORETICAL">
+                <value>
+                    <String>PAOD_THEORETICAL</String>
+                </value>
+            </enumerator>
+        </enumerationType>
+        <enumerationType name="MktdataEventSubType" type="String">
+            <enumerator name="NEW">
+                <value>
+                    <String>NEW</String>
+                </value>
+            </enumerator>
+            <enumerator name="LAST">
+                <value>
+                    <String>LAST</String>
+                </value>
+            </enumerator>
+            <enumerator name="BID">
+                <value>
+                    <String>BID</String>
+                </value>
+            </enumerator>
+            <enumerator name="ASK">
+                <value>
+                    <String>ASK</String>
+                </value>
+            </enumerator>
+            <enumerator name="MID">
+                <value>
+                    <String>MID</String>
+                </value>
+            </enumerator>
+            <enumerator name="PAIRED">
+                <value>
+                    <String>PAIRED</String>
+                </value>
+            </enumerator>
+            <enumerator name="MARKETSTATUS">
+                <value>
+                    <String>MARKETSTATUS</String>
+                </value>
+            </enumerator>
+            <enumerator name="SECURITYSTATUS">
+                <value>
+                    <String>SECURITYSTATUS</String>
+                </value>
+            </enumerator>
+            <enumerator name="INTRADAY">
+                <value>
+                    <String>INTRADAY</String>
+                </value>
+            </enumerator>
+            <enumerator name="CANCEL">
+                <value>
+                    <String>CANCEL</String>
+                </value>
+            </enumerator>
+            <enumerator name="CORRECT">
+                <value>
+                    <String>CORRECT</String>
+                </value>
+            </enumerator>
+            <enumerator name="NEWDAY">
+                <value>
+                    <String>NEWDAY</String>
+                </value>
+            </enumerator>
+            <enumerator name="INITPAINT">
+                <value>
+                    <String>INITPAINT</String>
+                </value>
+            </enumerator>
+            <enumerator name="TABLE">
+                <value>
+                    <String>TABLE</String>
+                </value>
+            </enumerator>
+            <enumerator name="REFRESH">
+                <value>
+                    <String>REFRESH</String>
+                </value>
+            </enumerator>
+            <enumerator name="DATALOSS">
+                <value>
+                    <String>DATALOSS</String>
+                </value>
+            </enumerator>
+            <enumerator name="INTERVAL">
+                <value>
+                    <String>INTERVAL</String>
+                </value>
+            </enumerator>
+            <enumerator name="TRADINGSTATUS">
+                <value>
+                    <String>TRADINGSTATUS</String>
+                </value>
+            </enumerator>
+            <enumerator name="TRADINGPERIOD">
+                <value>
+                    <String>TRADINGPERIOD</String>
+                </value>
+            </enumerator>
+            <enumerator name="SUPPLEMENTAL">
+                <value>
+                    <String>SUPPLEMENTAL</String>
+                </value>
+            </enumerator>
+            <enumerator name="CANCELNOTIFY">
+                <value>
+                    <String>CANCELNOTIFY</String>
+                </value>
+            </enumerator>
+            <enumerator name="CORRECTNOTIFY">
+                <value>
+                    <String>CORRECTNOTIFY</String>
+                </value>
+            </enumerator>
+            <enumerator name="VIRTUAL">
+                <value>
+                    <String>VIRTUAL</String>
+                </value>
+            </enumerator>
+            <enumerator name="OFFICIAL">
+                <value>
+                    <String>OFFICIAL</String>
+                </value>
+            </enumerator>
+            <enumerator name="SETTLEMENT">
+                <value>
+                    <String>SETTLEMENT</String>
+                </value>
+            </enumerator>
+            <enumerator name="INDEXPOINT">
+                <value>
+                    <String>INDEXPOINT</String>
+                </value>
+            </enumerator>
+            <enumerator name="BIDNOUPD">
+                <value>
+                    <String>BIDNOUPD</String>
+                </value>
+            </enumerator>
+            <enumerator name="ASKNOUPD">
+                <value>
+                    <String>ASKNOUPD</String>
+                </value>
+            </enumerator>
+            <enumerator name="PAIREDNOUPD">
+                <value>
+                    <String>PAIREDNOUPD</String>
+                </value>
+            </enumerator>
+            <enumerator name="BIDALTBOOK">
+                <value>
+                    <String>BIDALTBOOK</String>
+                </value>
+            </enumerator>
+            <enumerator name="ASKALTBOOK">
+                <value>
+                    <String>ASKALTBOOK</String>
+                </value>
+            </enumerator>
+            <enumerator name="PAIREDALTBOOK">
+                <value>
+                    <String>PAIREDALTBOOK</String>
+                </value>
+            </enumerator>
+        </enumerationType>
+        <sequenceType name="MarketDataUpdate">
+            <element name="LAST_PRICE" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="BID" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="ASK" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="VOLUME" type="Int64" minOccurs="0" maxOccurs="1"/>
+            <element name="HIGH" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="LOW" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="BID_YIELD" type="Float32" minOccurs="0" maxOccurs="1"/>
+            <element name="ASK_YIELD" type="Float32" minOccurs="0" maxOccurs="1"/>
+            <element name="RT_OPEN_INTEREST" type="Int32" minOccurs="0" maxOccurs="1"/>
+            <element name="BEST_BID" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="BEST_ASK" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="MID" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="LAST_TRADE" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="OPEN" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="RT_EXCH_MARKET_STATUS" type="String" minOccurs="0" maxOccurs="1"/>
+            <element name="PREV_SES_LAST_PRICE" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="RT_TIME_OF_TRADE" type="Datetime" minOccurs="0" maxOccurs="1"/>
+            <element name="IMBALANCE_BUY" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="IMBALANCE_SELL" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="ORDER_IMB_BUY_VOLUME" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="ORDER_IMB_SELL_VOLUME" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="VWAP" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="FIXING_RATE_REALTIME" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="MIN_LIMIT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="MAX_LIMIT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="THEO_PRICE" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="RT_TRADING_PERIOD" type="String" minOccurs="0" maxOccurs="1"/>
+            <element name="LAST_ALL_SESSIONS" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="PREV_CLOSE_VALUE_REALTIME" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="BID_ALL_SESSION" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="ASK_ALL_SESSION" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="OFF_ON_EXCH_VOLUME_RT" type="Int64" minOccurs="0" maxOccurs="1"/>
+            <element name="TRADING_DT_REALTIME" type="Date" minOccurs="0" maxOccurs="1"/>
+            <element name="EQY_TURNOVER_REALTIME" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="RT_OPEN_INT_DT" type="Date" minOccurs="0" maxOccurs="1"/>
+            <element name="PREV_TRADING_DT_REALTIME" type="Date" minOccurs="0" maxOccurs="1"/>
+            <element name="RT_VWAP_VOLUME" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="BID_SIZE_ALL_SESSIONS_RT" type="Int32" minOccurs="0" maxOccurs="1"/>
+            <element name="ASK_SIZE_ALL_SESSIONS_RT" type="Int32" minOccurs="0" maxOccurs="1"/>
+            <element name="PX_SETTLE_ACTUAL_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="NEWS_HEAT_STORY_FLOW_RT" type="Int32" minOccurs="0" maxOccurs="1"/>
+            <element name="NEWS_HEAT_USER_ACTIVITY_RT" type="Int32" minOccurs="0" maxOccurs="1"/>
+            <element name="NUM_TRADES_RT" type="Int32" minOccurs="0" maxOccurs="1"/>
+            <element name="OPEN_TRADE_PRICE_REALTIME" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="PX_OFFICIAL_CLOSE_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="PX_OFFICIAL_AUCTION_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="LOW_PRICE_AM_SESSION" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="LAST_PRICE_AM_SESSION" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="PX_SETTLE_INTRADAY_REALTIME" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="LAST_UPDATE_BID_RT" type="Datetime" minOccurs="0" maxOccurs="1"/>
+            <element name="LAST_UPDATE_ASK_RT" type="Datetime" minOccurs="0" maxOccurs="1"/>
+            <element name="VWAP_TURNOVER_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="VWAP_NUM_TRADES_RT" type="Int32" minOccurs="0" maxOccurs="1"/>
+            <element name="VWAP_STANDARD_DEV_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="ZERO_BID_PRICE_INDICATOR_RT" type="Boolean" minOccurs="0" maxOccurs="1"/>
+            <element name="ZERO_ASK_PRICE_INDICATOR_RT" type="Boolean" minOccurs="0" maxOccurs="1"/>
+            <element name="PX_SETTLE_LAST_DT_RT" type="Date" minOccurs="0" maxOccurs="1"/>
+            <element name="ACT_TIME_LAST_SETTLE_RECEIVED_RT" type="Datetime" minOccurs="0" maxOccurs="1"/>
+            <element name="TRADE_UPDATE_STAMP_RT" type="Datetime" minOccurs="0" maxOccurs="1"/>
+            <element name="OFFICIAL_AUCTION_VOLUME_RT" type="Int64" minOccurs="0" maxOccurs="1"/>
+            <element name="IN_AUCTION_RT" type="Boolean" minOccurs="0" maxOccurs="1"/>
+            <element name="TURNOVER_TODAY_REALTIME" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="NEWS_SENTIMENT_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="PX_HIGH_BID_RT" type="Float32" minOccurs="0" maxOccurs="1"/>
+            <element name="PX_LOW_ASK_RT" type="Float32" minOccurs="0" maxOccurs="1"/>
+            <element name="VOLUME_AM_SESSION_RT" type="Int32" minOccurs="0" maxOccurs="1"/>
+            <element name="OFFICIAL_OPEN_AUCTION_PRICE_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="OFFICIAL_OPEN_AUCTION_VOLUME_RT" type="Int64" minOccurs="0" maxOccurs="1"/>
+            <element name="AUCTION_EXTENSION_RT" type="Boolean" minOccurs="0" maxOccurs="1"/>
+            <element name="LAST_PRICE_COND_CODE_RT" type="String" minOccurs="0" maxOccurs="1"/>
+            <element name="LAST_PX_LOCAL_EXCH_SOURCE_RT" type="String" minOccurs="0" maxOccurs="1"/>
+            <element name="BID_PX_LOCAL_EXCH_SOURCE_RT" type="String" minOccurs="0" maxOccurs="1"/>
+            <element name="ASK_PX_LOCAL_EXCH_SOURCE_RT" type="String" minOccurs="0" maxOccurs="1"/>
+            <element name="BLOCK_TRADE_ACCUM_VOLUME_RT" type="Int64" minOccurs="0" maxOccurs="1"/>
+            <element name="EVENT_TIME" type="Time" minOccurs="0" maxOccurs="1"/>
+            <element name="RT_API_MACHINE" type="String" minOccurs="0" maxOccurs="1"/>
+            <element name="ALL_PRICE_SIZE" type="Int32" minOccurs="0" maxOccurs="1"/>
+            <element name="ALL_PRICE" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="ALL_PRICE_COND_CODE" type="String" minOccurs="0" maxOccurs="1"/>
+            <element name="RT_EXCH_TRADE_STATUS" type="Boolean" minOccurs="0" maxOccurs="1"/>
+            <element name="RT_QUOTE_STATUS" type="Boolean" minOccurs="0" maxOccurs="1"/>
+            <element name="RT_SIMP_SEC_STATUS" type="String" minOccurs="0" maxOccurs="1"/>
+            <element name="VOLUME_THEO" type="Int32" minOccurs="0" maxOccurs="1"/>
+            <element name="BID_ASK_TIME" type="Time" minOccurs="0" maxOccurs="1"/>
+            <element name="MID_TDY" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="SIZE_LAST_TRADE_TDY" type="Int32" minOccurs="0" maxOccurs="1"/>
+            <element name="SES_START" type="Time" minOccurs="0" maxOccurs="1"/>
+            <element name="SES_END" type="Time" minOccurs="0" maxOccurs="1"/>
+            <element name="MID2" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="MID_DIR" type="Int32" minOccurs="0" maxOccurs="1"/>
+            <element name="RT_PX_CHG_NET_1D" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="RT_PX_CHG_PCT_1D" type="Float32" minOccurs="0" maxOccurs="1"/>
+            <element name="IND_BID_FLAG" type="Boolean" minOccurs="0" maxOccurs="1"/>
+            <element name="IND_ASK_FLAG" type="Boolean" minOccurs="0" maxOccurs="1"/>
+            <element name="OPEN_TDY" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="ASK_SIZE_TDY" type="Int32" minOccurs="0" maxOccurs="1"/>
+            <element name="BID_SIZE_TDY" type="Int32" minOccurs="0" maxOccurs="1"/>
+            <element name="VOLUME_TDY" type="Int64" minOccurs="0" maxOccurs="1"/>
+            <element name="LAST_PRICE_TDY" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="BID_TDY" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="ASK_TDY" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="HIGH_TDY" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="LOW_TDY" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="BID_YLD_TDY" type="Float32" minOccurs="0" maxOccurs="1"/>
+            <element name="ASK_YLD_TDY" type="Float32" minOccurs="0" maxOccurs="1"/>
+            <element name="UP_LIMIT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="DOWN_LIMIT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="LAST2_TRADE" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="LAST_DIR" type="Int32" minOccurs="0" maxOccurs="1"/>
+            <element name="LAST2_DIR" type="Int32" minOccurs="0" maxOccurs="1"/>
+            <element name="BID_DIR" type="Int32" minOccurs="0" maxOccurs="1"/>
+            <element name="ASK_DIR" type="Int32" minOccurs="0" maxOccurs="1"/>
+            <element name="BID2" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="ASK2" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="RT_PRICING_SOURCE" type="String" minOccurs="0" maxOccurs="1"/>
+            <element name="SIZE_LAST_TRADE" type="Int32" minOccurs="0" maxOccurs="1"/>
+            <element name="ASK_SIZE" type="Int32" minOccurs="0" maxOccurs="1"/>
+            <element name="BID_SIZE" type="Int32" minOccurs="0" maxOccurs="1"/>
+            <element name="TIME" type="Datetime" minOccurs="0" maxOccurs="1"/>
+            <element name="SPREAD_BA" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="EXCH_CODE_LAST" type="String" minOccurs="0" maxOccurs="1"/>
+            <element name="EXCH_CODE_BID" type="String" minOccurs="0" maxOccurs="1"/>
+            <element name="EXCH_CODE_ASK" type="String" minOccurs="0" maxOccurs="1"/>
+            <element name="EXCH_CODE_OPEN" type="String" minOccurs="0" maxOccurs="1"/>
+            <element name="EXCH_CODE_HIGH" type="String" minOccurs="0" maxOccurs="1"/>
+            <element name="EXCH_CODE_LOW" type="String" minOccurs="0" maxOccurs="1"/>
+            <element name="OFF_BOOK_VOLUME_REALTIME" type="Int64" minOccurs="0" maxOccurs="1"/>
+            <element name="ON_BOOK_VOLUME_REALTIME" type="Int64" minOccurs="0" maxOccurs="1"/>
+            <element name="CHG_PCT_VOLUME_REG_SES_CLOSE" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="CHG_NET_PREV_DAY_POST_CLS" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="CHG_PCT_PREV_DAY_POST_CLS" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="CHG_NET_REG_SESSION_CLOSE" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="CHG_PCT_REG_SESSION_CLOSE" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="CHG_NET_1D_ALL_FROM_REGULAR_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="CHG_NET_1D_POST_FROM_REGULAR_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="CHG_NET_1D_PRE_FROM_REGULAR_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="CHG_PCT_1D_ALL_FROM_REGULAR_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="CHG_PCT_1D_POST_FROM_REGULAR_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="CHG_PCT_1D_PRE_FROM_REGULAR_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="LAST_UPDATE_CHG_1D_RT" type="Float32" minOccurs="0" maxOccurs="1"/>
+            <element name="LAST_UPDATE_ALL_SESSIONS_RT" type="Datetime" minOccurs="0" maxOccurs="1"/>
+            <element name="TRADE_SIZE_ALL_SESSIONS_RT" type="Int32" minOccurs="0" maxOccurs="1"/>
+            <element name="PX_OPEN_ALL_WITH_SWITCHOVER_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="PX_CLOSE_ALL_WITH_SWITCHOVER_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="PX_CHG_NET_1D_ALL_SWITCHOVER_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="PX_CHG_PCT_1D_ALL_SWITCHOVER_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="EXCH_CODE_LAST_ALL_SESSION_RT" type="String" minOccurs="0" maxOccurs="1"/>
+            <element name="EXCH_CODE_BID_ALL_SESSION_RT" type="String" minOccurs="0" maxOccurs="1"/>
+            <element name="EXCH_CODE_ASK_ALL_SESSION_RT" type="String" minOccurs="0" maxOccurs="1"/>
+            <element name="EXCH_CODE_OPEN_ALL_SESSION_RT" type="String" minOccurs="0" maxOccurs="1"/>
+            <element name="EXCH_CODE_HIGH_ALL_SESSION_RT" type="String" minOccurs="0" maxOccurs="1"/>
+            <element name="EXCH_CODE_LOW_ALL_SESSION_RT" type="String" minOccurs="0" maxOccurs="1"/>
+            <element name="EVT_TRADE_IDENTIFIER_RT" type="String" minOccurs="0" maxOccurs="1"/>
+            <element name="CHG_NET_MTD_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="CHG_PCT_MTD_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="CHG_NET_QTD_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="CHG_PCT_QTD_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="CHG_NET_YTD_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="CHG_PCT_YTD_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="ID_BB_SEC_NUM_SRC" type="Int64" minOccurs="0" maxOccurs="1"/>
+            <element name="ASK_CHANGE" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="BID_CHANGE" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="CHG_NET_1M_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="CHG_PCT_1M_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="CHG_NET_3M_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="CHG_PCT_3M_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="BID_ALL_SESSION_TDY_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="ASK_ALL_SESSION_TDY_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="BID_UPDATE_STAMP_RT" type="Datetime" minOccurs="0" maxOccurs="1"/>
+            <element name="ASK_UPDATE_STAMP_RT" type="Datetime" minOccurs="0" maxOccurs="1"/>
+            <element name="HIGH_LOCAL_SOURCE_RT" type="String" minOccurs="0" maxOccurs="1"/>
+            <element name="LOW_LOCAL_SOURCE_RT" type="String" minOccurs="0" maxOccurs="1"/>
+            <element name="LAST_TRADE_RECEIVED_TIME_RT" type="Time" minOccurs="0" maxOccurs="1"/>
+            <element name="OPEN_CC_BLOOMBERG_RT" type="String" minOccurs="0" maxOccurs="1"/>
+            <element name="OPEN_LOCAL_SOURCE_RT" type="String" minOccurs="0" maxOccurs="1"/>
+            <element name="PRICE_52_WEEK_HIGH_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="PRICE_52_WEEK_HIGH_DATE_RT" type="Date" minOccurs="0" maxOccurs="1"/>
+            <element name="PRICE_52_WEEK_LOW_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="PRICE_52_WEEK_LOW_DATE_RT" type="Date" minOccurs="0" maxOccurs="1"/>
+            <element name="PRICE_ASK_CLOSE_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="PRICE_BID_CLOSE_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="PRICE_CHANGE_ON_DAY_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="BLOOMBERG_CLOSE_PRICE_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="BLOOMBERG_CLOSE_TIME_RT" type="Time" minOccurs="0" maxOccurs="1"/>
+            <element name="PRICE_LAST_TIME_RT" type="Time" minOccurs="0" maxOccurs="1"/>
+            <element name="PRICE_LAST_ASK_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="PRICE_LAST_BID_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="PRICE_HIGH_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="PRICE_LOW_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="PRICE_OPEN_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="PRICE_LAST_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="LAST_TRADE_PRICE_TODAY_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="PRICE_PREVIOUS_CLOSE_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="EVT_UPDATE_ACTIONS_RT" type="Int32" minOccurs="0" maxOccurs="1"/>
+            <element name="10_DAY_AVERAGE_VOLUME_AT_TIME_RT" type="Float32" minOccurs="0" maxOccurs="1"/>
+            <element name="20_DAY_AVERAGE_VOLUME_AT_TIME_RT" type="Float32" minOccurs="0" maxOccurs="1"/>
+            <element name="30_DAY_AVERAGE_VOLUME_AT_TIME_RT" type="Float32" minOccurs="0" maxOccurs="1"/>
+            <element name="100_DAY_AVG_VOLUME_AT_TIME_RT" type="Float32" minOccurs="0" maxOccurs="1"/>
+            <element name="180_DAY_AVG_VOLUME_AT_TIME_RT" type="Float32" minOccurs="0" maxOccurs="1"/>
+            <element name="1_DAY_AVG_TURNOVER_AT_TIME_RT" type="Float32" minOccurs="0" maxOccurs="1"/>
+            <element name="5_DAY_AVG_TURNOVER_AT_TIME_RT" type="Float32" minOccurs="0" maxOccurs="1"/>
+            <element name="10_DAY_AVG_TURNOVER_AT_TIME_RT" type="Float32" minOccurs="0" maxOccurs="1"/>
+            <element name="20_DAY_AVG_TURNOVER_AT_TIME_RT" type="Float32" minOccurs="0" maxOccurs="1"/>
+            <element name="30_DAY_AVG_TURNOVER_AT_TIME_RT" type="Float32" minOccurs="0" maxOccurs="1"/>
+            <element name="100_DAY_AVG_TURNOVER_AT_TIME_RT" type="Float32" minOccurs="0" maxOccurs="1"/>
+            <element name="180_DAY_AVG_TURNOVER_AT_TIME_RT" type="Float32" minOccurs="0" maxOccurs="1"/>
+            <element name="PREVIOUS_TOTAL_VOLUME_RT" type="Int64" minOccurs="0" maxOccurs="1"/>
+            <element name="HIGH_TRADE_PRICE_RT" type="Float32" minOccurs="0" maxOccurs="1"/>
+            <element name="LOW_TRADE_PRICE_RT" type="Float32" minOccurs="0" maxOccurs="1"/>
+            <element name="SETTLEMENT_TYPE_RT" type="String" minOccurs="0" maxOccurs="1"/>
+            <element name="STATIC_TRADING_LIMIT_PCT_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="DYNAMIC_TRADING_LIMIT_PCT_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="TIME_DATE_LST_TRAD_SUSPENSION_RT" type="Datetime" minOccurs="0" maxOccurs="1"/>
+            <element name="TIME_DATE_LST_TRAD_RESUMPTION_RT" type="Datetime" minOccurs="0" maxOccurs="1"/>
+            <element name="TIME_AUCTION_CALL_CONCLUSION_RT" type="Datetime" minOccurs="0" maxOccurs="1"/>
+            <element name="AUCTION_TYPE_REALTIME" type="String" minOccurs="0" maxOccurs="1"/>
+            <element name="TRADING_HALT_REASON_TYPE_RT" type="String" minOccurs="0" maxOccurs="1"/>
+            <element name="SOURCE_TRADING_STATUS_REALTIME" type="String" minOccurs="0" maxOccurs="1"/>
+            <element name="SOURCE_TRADING_PERIOD_REALTIME" type="String" minOccurs="0" maxOccurs="1"/>
+            <element name="EVT_TRADE_PRICE_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="EVT_TRADE_SIZE_RT" type="Int32" minOccurs="0" maxOccurs="1"/>
+            <element name="EVT_TRADE_CONDITION_CODE_RT" type="String" minOccurs="0" maxOccurs="1"/>
+            <element name="EVT_TRADE_LOCAL_EXCH_SOURCE_RT" type="String" minOccurs="0" maxOccurs="1"/>
+            <element name="EVT_TRADE_TIME_RT" type="Time" minOccurs="0" maxOccurs="1"/>
+            <element name="EVT_TRADE_DATE_RT" type="Date" minOccurs="0" maxOccurs="1"/>
+            <element name="EVT_QUOTE_BID_TIME_RT" type="Time" minOccurs="0" maxOccurs="1"/>
+            <element name="EVT_QUOTE_BID_PRICE_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="EVT_QUOTE_BID_SIZE_RT" type="Int32" minOccurs="0" maxOccurs="1"/>
+            <element name="EVT_QUOTE_BID_LOCAL_EXCH_SRC_RT" type="String" minOccurs="0" maxOccurs="1"/>
+            <element name="EVT_QUOTE_ASK_TIME_RT" type="Time" minOccurs="0" maxOccurs="1"/>
+            <element name="EVT_QUOTE_ASK_PRICE_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="EVT_QUOTE_ASK_SIZE_RT" type="Int32" minOccurs="0" maxOccurs="1"/>
+            <element name="EVT_QUOTE_ASK_LOCAL_EXCH_SRC_RT" type="String" minOccurs="0" maxOccurs="1"/>
+            <element name="ON_EXCHANGE_VOLUME_RT" type="Int64" minOccurs="0" maxOccurs="1"/>
+            <element name="PER_TRADE_VWAP_REALTIME" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="PER_TRADE_VWAP_TURNOVER_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="PER_TRADE_VWAP_VOLUME_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="LAST_BID_TIME_TODAY_REALTIME" type="Time" minOccurs="0" maxOccurs="1"/>
+            <element name="LAST_ASK_TIME_TODAY_REALTIME" type="Time" minOccurs="0" maxOccurs="1"/>
+            <element name="LAST_PRICE_TIME_TODAY_REALTIME" type="Time" minOccurs="0" maxOccurs="1"/>
+            <element name="LAST_TRADE_PRICE_TIME_TODAY_RT" type="Time" minOccurs="0" maxOccurs="1"/>
+            <element name="15_SECOND_PRICE_CHANGE_RT" type="Float32" minOccurs="0" maxOccurs="1"/>
+            <element name="1_MINUTE_PRICE_CHANGE_RT" type="Float32" minOccurs="0" maxOccurs="1"/>
+            <element name="5_MINUTE_PRICE_CHANGE_RT" type="Float32" minOccurs="0" maxOccurs="1"/>
+            <element name="15_MINUTE_PRICE_CHANGE_RT" type="Float32" minOccurs="0" maxOccurs="1"/>
+            <element name="1_HOUR_PRICE_CHANGE_RT" type="Float32" minOccurs="0" maxOccurs="1"/>
+            <element name="TWITTER_SENTIMENT_REALTIME" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="LAST_PRICE_ALL_SESSION_DIR_RT" type="Int32" minOccurs="0" maxOccurs="1"/>
+            <element name="PREVIOUS_CLOSE_BID_PRICE_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="PREVIOUS_CLOSE_ASK_PRICE_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="LAST_TRADE_CANCELED_IND_RT" type="Boolean" minOccurs="0" maxOccurs="1"/>
+            <element name="BOOK_VALUE_PER_SHARE_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="PRICE_EARNINGS_RATIO_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="PRICE_TO_BOOK_RATIO_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="PRICE_TO_SALES_RATIO_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="PRICE_CASH_FLOW_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="PRICE_EBITDA_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="LOC_SRC_FOR_LST_TRD_ALL_SESS_RT" type="String" minOccurs="0" maxOccurs="1"/>
+            <element name="LOC_SRC_FOR_BID_ALL_SESS_RT" type="String" minOccurs="0" maxOccurs="1"/>
+            <element name="LOC_SRC_FOR_ASK_ALL_SESS_RT" type="String" minOccurs="0" maxOccurs="1"/>
+            <element name="LOC_SRC_FOR_OPEN_ALL_SESS_RT" type="String" minOccurs="0" maxOccurs="1"/>
+            <element name="LOC_SRC_FOR_HIGH_ALL_SESS_RT" type="String" minOccurs="0" maxOccurs="1"/>
+            <element name="LOC_SRC_FOR_LOW_ALL_SESS_RT" type="String" minOccurs="0" maxOccurs="1"/>
+            <element name="LAST_CONTINUOUS_TRADE_PRICE_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="LAST_OFF_BOOK_TRADE_PRICE_RT" type="Float32" minOccurs="0" maxOccurs="1"/>
+            <element name="SIMP_LAST_PX_ALL_SESS_DIR_RT" type="Int32" minOccurs="0" maxOccurs="1"/>
+            <element name="1_DAY_AVERAGE_VOLUME_AT_TIME_RT" type="Float32" minOccurs="0" maxOccurs="1"/>
+            <element name="5_DAY_AVERAGE_VOLUME_AT_TIME_RT" type="Float32" minOccurs="0" maxOccurs="1"/>
+            <element name="BLOOMBERG_CLOSE_DATE_RT" type="Date" minOccurs="0" maxOccurs="1"/>
+            <element name="OPEN_TRADE_PRICE_TODAY_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="HIGH_TRADE_PRICE_TODAY_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="LOW_TRADE_PRICE_TODAY_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="UNADJUSTED_PREV_LAST_PRICE_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="ADJUSTED_PREV_LAST_PRICE_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="API_RULES_VERSION" type="Int32" minOccurs="0" maxOccurs="1"/>
+            <element name="DT_OF_LAST_TRADING_SUSPENSION_RT" type="Date" minOccurs="0" maxOccurs="1"/>
+            <element name="DT_OF_LAST_TRADING_RESUMPTION_RT" type="Date" minOccurs="0" maxOccurs="1"/>
+            <element name="SUB_SEC_TM_OF_LAST_TRAD_SUSP_RT" type="Time" minOccurs="0" maxOccurs="1"/>
+            <element name="SUB_SEC_TM_OF_LAST_TRAD_RES_RT" type="Time" minOccurs="0" maxOccurs="1"/>
+            <element name="SUB_SEC_TM_AUCT_CALL_CNCLSN_RT" type="Time" minOccurs="0" maxOccurs="1"/>
+            <element name="THEORETICAL_TIME_TODAY_RT" type="Time" minOccurs="0" maxOccurs="1"/>
+            <element name="BLOOMBERG_CLOSE_METHOD_RT" type="String" minOccurs="0" maxOccurs="1"/>
+            <element name="EVT_TRADE_BLOOMBERG_STD_CC_RT" type="String" minOccurs="0" maxOccurs="1"/>
+            <element name="BASE_PRICE_ENABLED_RT" type="Boolean" minOccurs="0" maxOccurs="1"/>
+            <element name="EVT_QUOTE_ASK_DETERMINED_TIME_RT" type="Time" minOccurs="0" maxOccurs="1"/>
+            <element name="ON_AND_OFF_EXCHANGE_VOLUME_RT" type="Int64" minOccurs="0" maxOccurs="1"/>
+            <element name="ON_EXCHANGE_VOLUME_TODAY_RT" type="Int64" minOccurs="0" maxOccurs="1"/>
+            <element name="ON_BOOK_VOLUME_TODAY_RT" type="Int64" minOccurs="0" maxOccurs="1"/>
+            <element name="LIT_BOOK_VOLUME_RT" type="Int64" minOccurs="0" maxOccurs="1"/>
+            <element name="LIT_BOOK_VOLUME_TODAY_RT" type="Int64" minOccurs="0" maxOccurs="1"/>
+            <element name="CONTINUOUS_VOLUME_RT" type="Int64" minOccurs="0" maxOccurs="1"/>
+            <element name="CONTINUOUS_VOLUME_TODAY_RT" type="Int64" minOccurs="0" maxOccurs="1"/>
+            <element name="AUCTION_VOLUME_RT" type="Int64" minOccurs="0" maxOccurs="1"/>
+            <element name="AUCTION_VOLUME_TODAY_RT" type="Int64" minOccurs="0" maxOccurs="1"/>
+            <element name="SCHEDULED_AUCTION_VOLUME_RT" type="Int64" minOccurs="0" maxOccurs="1"/>
+            <element name="SCHEDULED_AUCT_VOLUME_TODAY_RT" type="Int64" minOccurs="0" maxOccurs="1"/>
+            <element name="OPENING_AUCTION_VOLUME_RT" type="Int64" minOccurs="0" maxOccurs="1"/>
+            <element name="CLOSING_AUCTION_VOLUME_RT" type="Int64" minOccurs="0" maxOccurs="1"/>
+            <element name="INTRADAY_AUCTION_VOLUME_RT" type="Int64" minOccurs="0" maxOccurs="1"/>
+            <element name="UNSCHEDULED_AUCT_VOLUME_RT" type="Int64" minOccurs="0" maxOccurs="1"/>
+            <element name="TRADE_LAST_CLOSE_VOLUME_RT" type="Int64" minOccurs="0" maxOccurs="1"/>
+            <element name="DARK_BOOK_VOLUME_RT" type="Int64" minOccurs="0" maxOccurs="1"/>
+            <element name="DARK_BOOK_VOLUME_TODAY_RT" type="Int64" minOccurs="0" maxOccurs="1"/>
+            <element name="OFF_BOOK_VOLUME_TODAY_RT" type="Int64" minOccurs="0" maxOccurs="1"/>
+            <element name="ON_AND_OFF_EXCHANGE_VOLUME_DT_RT" type="Date" minOccurs="0" maxOccurs="1"/>
+            <element name="ON_EXCHANGE_VOLUME_DATE_RT" type="Date" minOccurs="0" maxOccurs="1"/>
+            <element name="ON_BOOK_VOLUME_DATE_RT" type="Date" minOccurs="0" maxOccurs="1"/>
+            <element name="LIT_BOOK_VOLUME_DATE_RT" type="Date" minOccurs="0" maxOccurs="1"/>
+            <element name="CONTINUOUS_VOLUME_DATE_RT" type="Date" minOccurs="0" maxOccurs="1"/>
+            <element name="AUCTION_VOLUME_DATE_RT" type="Date" minOccurs="0" maxOccurs="1"/>
+            <element name="SCHEDULED_AUCTION_VOLUME_DATE_RT" type="Date" minOccurs="0" maxOccurs="1"/>
+            <element name="OPENING_AUCTION_VOLUME_DATE_RT" type="Date" minOccurs="0" maxOccurs="1"/>
+            <element name="PERCENT_CHANGE_ON_DAY_TODAY_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="NET_CHANGE_ON_DAY_TODAY_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="REPORTED_DARK_VOLUME_DATE_RT" type="Date" minOccurs="0" maxOccurs="1"/>
+            <element name="CLOSING_AUCTION_VOLUME_DATE_RT" type="Date" minOccurs="0" maxOccurs="1"/>
+            <element name="INTRADAY_AUCTION_VOLUME_DATE_RT" type="Date" minOccurs="0" maxOccurs="1"/>
+            <element name="UNSCHEDULED_AUCTION_VOLUME_DT_RT" type="Date" minOccurs="0" maxOccurs="1"/>
+            <element name="DARK_BOOK_VOLUME_DATE_RT" type="Date" minOccurs="0" maxOccurs="1"/>
+            <element name="OFF_BOOK_VOLUME_DATE_RT" type="Date" minOccurs="0" maxOccurs="1"/>
+            <element name="TWITTER_PUBLICATION_COUNT_RT" type="Int32" minOccurs="0" maxOccurs="1"/>
+            <element name="TWITTER_POS_SENTIMENT_COUNT_RT" type="Int32" minOccurs="0" maxOccurs="1"/>
+            <element name="TWITTER_NEUTRAL_SENTIMENT_CNT_RT" type="Int32" minOccurs="0" maxOccurs="1"/>
+            <element name="NEWS_PUBLICATION_COUNT_RT" type="Int32" minOccurs="0" maxOccurs="1"/>
+            <element name="NEWS_NEUTRAL_SENTIMENT_COUNT_RT" type="Int32" minOccurs="0" maxOccurs="1"/>
+            <element name="EVT_TRADE_INTEGER_IDENTIFIER_RT" type="Int64" minOccurs="0" maxOccurs="1"/>
+            <element name="EVT_TRADE_SOURCE_TYPE_CODE_RT" type="String" minOccurs="0" maxOccurs="1"/>
+            <element name="SMART_FIELDS_METADATA_VERSION_RT" type="String" minOccurs="0" maxOccurs="1"/>
+            <element name="PREVIOUS_BLOOMBERG_CLOSE_PX_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="PREVIOUS_LAST_TRADE_PRICE_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="BLOOMBERG_SEND_TIME_RT" type="Time" minOccurs="0" maxOccurs="1"/>
+            <element name="10_MINUTE_PRICE_CHANGE_RT" type="Float32" minOccurs="0" maxOccurs="1"/>
+            <element name="30_MINUTE_PRICE_CHANGE_RT" type="Float32" minOccurs="0" maxOccurs="1"/>
+            <element name="PRICE_CHANGE_1Y_NET_RT" type="Float32" minOccurs="0" maxOccurs="1"/>
+            <element name="PRICE_CHANGE_1Y_PCT_RT" type="Float32" minOccurs="0" maxOccurs="1"/>
+            <element name="CLOSING_PRICE_1Y_AGO_RT" type="Float32" minOccurs="0" maxOccurs="1"/>
+            <element name="EVT_TRADE_EXECUTION_TIME_RT" type="Time" minOccurs="0" maxOccurs="1"/>
+            <element name="EVT_QUOTE_BID_DETERMINED_TIME_RT" type="Time" minOccurs="0" maxOccurs="1"/>
+            <element name="EVT_DELTA_TIMES_RT" type="Int64" minOccurs="0" maxOccurs="1"/>
+            <element name="DECIMAL_SETTLEMENT_PRICE_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="BB_STANDARD_CC_AVAIL_RT" type="Boolean" minOccurs="0" maxOccurs="1"/>
+            <element name="LAST_TICK_DIRECTION_RT" type="Int32" minOccurs="0" maxOccurs="1"/>
+            <element name="FIXING_PRICE_TIME_RT" type="Time" minOccurs="0" maxOccurs="1"/>
+            <element name="ACTUAL_TM_FIRST_SETTLEMT_RCVD_RT" type="Time" minOccurs="0" maxOccurs="1"/>
+            <element name="CHG_NET_REG_SES_PRV_RG_SES_CL_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="CHG_PCT_REG_SES_PRV_RG_SES_CL_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="EXCHANGE_FIXING_PRICE_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="LAST_FIXING_PRICE_DATE_RT" type="Date" minOccurs="0" maxOccurs="1"/>
+            <element name="EVT_SUBSTITUTE_BID_PRICE_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="EVT_SUBSTITUTE_ASK_PRICE_RT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="FRACTNL_SHARES_ELIGIBILTY_RT" type="Boolean" minOccurs="0" maxOccurs="1"/>
+            <element name="MKTDATA_EVENT_TYPE" type="MktdataEventType" minOccurs="0" maxOccurs="1"/>
+            <element name="MKTDATA_EVENT_SUBTYPE" type="MktdataEventSubType" minOccurs="0" maxOccurs="1"/>
+            <element name="DELTA_AVAT_30_DAY_INTERVAL" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="DELTA_AVAT_1_DAY_INTERVAL" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="DELTA_AVAT_5_DAY_INTERVAL" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="DELTA_AVAT_10_DAY_INTERVAL" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="DELTA_AVAT_20_DAY_INTERVAL" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="DELTA_AVAT_100_DAY_INTERVAL" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="DELTA_AVAT_180_DAY_INTERVAL" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="DELTA_ATAT_1_DAY_INTERVAL" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="DELTA_ATAT_5_DAY_INTERVAL" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="DELTA_ATAT_10_DAY_INTERVAL" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="DELTA_ATAT_20_DAY_INTERVAL" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="DELTA_ATAT_30_DAY_INTERVAL" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="DELTA_ATAT_100_DAY_INTERVAL" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="DELTA_ATAT_180_DAY_INTERVAL" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="REALTIME_15_SEC_PRICE_PCT_CHG" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="REALTIME_ONE_MIN_PRICE_PCT_CHG" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="REALTIME_FIVE_MIN_PRICE_PCT_CHG" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="REALTIME_15_MIN_PRICE_PCT_CHG" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="REALTIME_ONE_HOUR_PRICE_PCT_CHG" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="REALTIME_2_DAY_CHANGE_NET" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="REALTIME_2_DAY_CHANGE_PERCENT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="REALTIME_5_DAY_CHANGE_NET" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="REALTIME_5_DAY_CHANGE_PERCENT" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="RT_PX_AS_PCT_INTRADAY_RANGE" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="REALTIME_VOLUME_5_DAY_INTERVAL" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="REALTIME_PERCENT_BID_ASK_SPREAD" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="RT_THEORETICAL_PCT_CHG_FROM_LAST" type="Float64" minOccurs="0" maxOccurs="1"/>
+            <element name="CURRENT_SESSION_RT" type="Int32" minOccurs="0" maxOccurs="1"/>
+            <element name="IMPLIED_BID_PRICE_RT" type="Float32" minOccurs="0" maxOccurs="1"/>
+            <element name="IMPLIED_ASK_PRICE_RT" type="Float32" minOccurs="0" maxOccurs="1"/>
+            <element name="IMPLIED_BID_SIZE_RT" type="Int32" minOccurs="0" maxOccurs="1"/>
+            <element name="IMPLIED_ASK_SIZE_RT" type="Int32" minOccurs="0" maxOccurs="1"/>
+            <element name="IS_DELAYED_STREAM" type="Boolean" minOccurs="0" maxOccurs="1"/>
+        </sequenceType>
+    </schema>
+</ServiceDefinition>

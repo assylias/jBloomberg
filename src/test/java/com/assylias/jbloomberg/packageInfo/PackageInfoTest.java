@@ -1,116 +1,111 @@
-/*
- * Copyright (C) 2012 - present by Yann Le Tallec.
- * Please see distribution for license.
- */
 package com.assylias.jbloomberg.packageInfo;
 
-import com.assylias.jbloomberg.BloombergException;
-import com.assylias.jbloomberg.BloombergSession;
-import com.assylias.jbloomberg.DefaultBloombergSession;
-import com.assylias.jbloomberg.HistoricalData;
-import com.assylias.jbloomberg.HistoricalRequestBuilder;
-import com.assylias.jbloomberg.IntradayBarData;
-import com.assylias.jbloomberg.IntradayBarField;
-import com.assylias.jbloomberg.IntradayBarRequestBuilder;
-import com.assylias.jbloomberg.IntradayTickData;
-import com.assylias.jbloomberg.IntradayTickField;
-import com.assylias.jbloomberg.IntradayTickRequestBuilder;
-import com.assylias.jbloomberg.RealtimeField;
-import com.assylias.jbloomberg.ReferenceData;
-import com.assylias.jbloomberg.ReferenceRequestBuilder;
-import com.assylias.jbloomberg.RequestBuilder;
-import com.assylias.jbloomberg.SubscriptionBuilder;
-import com.assylias.jbloomberg.TypedObject;
-import com.google.common.collect.Multimap;
-import java.time.LocalDate;
-import java.time.OffsetDateTime;
-import java.util.Map;
-import java.util.concurrent.TimeUnit;
-import org.testng.annotations.AfterClass;
-import org.testng.annotations.BeforeClass;
-import org.testng.annotations.Test;
+import com.assylias.jbloomberg.api.*;
+import org.jspecify.annotations.Nullable;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Test;
 
-@Test(groups="requires-bloomberg")
+import java.time.Duration;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.CopyOnWriteArrayList;
+
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+@Tag("requires-bloomberg")
 public class PackageInfoTest {
 
-    private static final BloombergSession session = new DefaultBloombergSession();
+    private static BloombergSession session;
 
-    @BeforeClass
-    public void beforeClass() throws Exception {
-        session.start();
+    @BeforeAll
+    public static void beforeClass() {
+        session = Bloomberg.connect();
     }
 
-    @AfterClass
-    public void afterClass() throws Exception {
-        session.stop();
-    }
-
-    @Test
-    public void test_ReferenceExample() throws Exception {
-        RequestBuilder<ReferenceData> hrb = new ReferenceRequestBuilder(
-                "SPX Index", "CRNCY_ADJ_PX_LAST")
-                .addOverride("EQY_FUND_CRNCY", "JPY");
-        ReferenceData result = session.submit(hrb).get();
-        double priceInYen = result.forSecurity("SPX Index").forField("CRNCY_ADJ_PX_LAST").asDouble();
-        System.out.println("SPX in Yen = " + priceInYen);
+    @AfterAll
+    public static void afterClass() {
+        session.close();
     }
 
     @Test
-    public void test_HistoricalExample() throws Exception {
-        LocalDate now = LocalDate.now();
-        RequestBuilder<HistoricalData> hrb = new HistoricalRequestBuilder("SPX Index", "PX_LAST", now.minusDays(7), now)
-                .fill(HistoricalRequestBuilder.Fill.NIL_VALUE)
-                .days(HistoricalRequestBuilder.Days.ALL_CALENDAR_DAYS);
-        HistoricalData result = session.submit(hrb).get();
-        Map<LocalDate, TypedObject> data = result.forSecurity("SPX Index").forField("PX_LAST").get();
-        for (Map.Entry<LocalDate, TypedObject> e : data.entrySet()) {
+    public void test_ReferenceExample() {
+        Field<Double> priceInYen = Field.of("CRNCY_ADJ_PX_LAST", Double.class).override("EQY_FUND_CRNCY", "JPY");
+        double result = session.get("SPX Index", priceInYen);
+        System.out.println("SPX in Yen = " + result);
+        assertTrue(result > 0 && Double.isFinite(result), "SPX in yen: " + result);
+    }
+
+    @Test
+    public void test_HistoricalExample() {
+        LocalDate now = LocalDate.now(ZoneId.systemDefault());
+        History options = History.between(now.minusDays(7), now)
+                .fill(History.Fill.NIL_VALUE)
+                .days(History.Days.ALL_CALENDAR_DAYS);
+        Map<LocalDate, Double> result = session.history("SPX Index", Field.of("PX_LAST", Double.class), options);
+        assertFalse(result.isEmpty(), "no price in the last week");
+        for (Map.Entry<LocalDate, Double> e : result.entrySet()) {
             LocalDate dt = e.getKey();
-            double price = e.getValue().asDouble();
+            double price = e.getValue();
             System.out.println("[" + dt + "] " + price);
+            assertFalse(dt.isBefore(now.minusDays(7)) || dt.isAfter(now), dt + " is outside the window");
         }
     }
 
     @Test
-    public void test_IntradayBarExample() throws Exception {
-        OffsetDateTime now = OffsetDateTime.now();
-        RequestBuilder<IntradayBarData> hrb = new IntradayBarRequestBuilder("SPX Index", now.minusDays(7), now)
-                .adjustSplits()
-                .fillInitialBar()
-                .period(1, TimeUnit.HOURS);
-        IntradayBarData result = session.submit(hrb).get();
-        Map<OffsetDateTime, TypedObject> data = result.forField(IntradayBarField.CLOSE).get();
-        for (Map.Entry<OffsetDateTime, TypedObject> e : data.entrySet()) {
-            OffsetDateTime dt = e.getKey();
-            double price = e.getValue().asDouble();
+    @Tag("intraday")
+    public void test_IntradayBarExample() {
+        Instant now = Instant.now();
+        Bars options = Bars.between(now.minus(Duration.ofDays(7)), now, Duration.ofHours(1))
+                .adjustment(Adjustment.only(Adjustment.Type.SPLITS)).fillInitialBar(true);
+        List<Bar> result = session.bars("SPX Index", options);
+        assertFalse(result.isEmpty(), "no bar in the last week");
+        for (Bar bar : result) {
+            Instant dt = bar.time();
+            double price = bar.close();
             System.out.println("[" + dt + "] " + price);
+            assertTrue(price > 0, "bar at " + dt + " closes at " + price);
         }
     }
 
     @Test
-    public void test_IntradayTickExample() throws Exception {
-        OffsetDateTime now = OffsetDateTime.now();
-        RequestBuilder<IntradayTickData> hrb = new IntradayTickRequestBuilder("SPX Index", now.minusDays(3), now)
-                .includeBrokerCodes()
-                .includeConditionCodes();
-        IntradayTickData result = session.submit(hrb).get();
-        Multimap<OffsetDateTime, TypedObject> data = result.forField(IntradayTickField.VALUE);
-        for (Map.Entry<OffsetDateTime, TypedObject> e : data.entries()) {
-            OffsetDateTime dt = e.getKey();
-            double price = e.getValue().asDouble();
-            System.out.println("[" + dt + "] " + price);
-            break; //to keep test short
+    @Tag("intraday")
+    public void test_IntradayTickExample() {
+        Instant now = Instant.now();
+        Ticks options = Ticks.between(now.minus(Duration.ofMinutes(30)), now, TickType.BID, TickType.TRADE, TickType.ASK)
+                .conditionCodes(true);
+        try (ResponseStream<Tick> result = session.ticks("EUR Curncy", options)) {
+            for (Tick tick : result) {
+                Instant dt = tick.time();
+                double price = tick.value();
+                System.out.println("[" + dt + "] " + tick.type() + " " + price);
+                assertFalse(dt.isBefore(now.minus(Duration.ofMinutes(30))) || dt.isAfter(now), dt + " is outside the window");
+                assertTrue(Set.of(TickType.BID, TickType.TRADE, TickType.ASK).contains(tick.type()), tick.type().toString());
+            }
         }
     }
 
+
     @Test
-    public void test_SubscriptionExample() throws InterruptedException, BloombergException {
-        SubscriptionBuilder builder = new SubscriptionBuilder()
-                .addSecurity("ESA Index")
-                .addField(RealtimeField.LAST_PRICE)
-                .addField(RealtimeField.ASK)
-                .addField(RealtimeField.ASK_SIZE)
-                .addListener(System.out::println);
-        session.subscribe(builder);
-        Thread.sleep(3000);
+    public void test_SubscriptionExample() throws InterruptedException {
+        record Quote(@Nullable Double lastPrice, @Nullable Double ask, @Nullable Integer askSize, Integer bid) {}
+        List<Object> events = new CopyOnWriteArrayList<>();
+        Subscription<Quote> subscription = session.subscribe(List.of("ESA Index"), Quote.class,
+                SubscriptionOptions.defaults().conflation(Conflation.LATEST), event -> {
+                    System.out.println(event);
+                    events.add(event);
+                });
+        try {
+            Thread.sleep(3000);
+        } finally {
+            subscription.close();
+        }
+        assertFalse(events.isEmpty(), "nothing arrived in 3 s, not even the first values");
     }
 }

@@ -1,0 +1,150 @@
+{
+  "kind": "request",
+  "operation": "ReferenceDataRequest",
+  "service": "//blp/refdata",
+  "key": {
+    "text": "ReferenceDataRequest\nservice: //blp/refdata\nidentity: session\nsecurities[0] = IBM US Equity\nfields[0] = INDX_MWEIGHT_HIST\noverrides[0].fieldId = END_DATE_OVERRIDE\noverrides[0].value = 20210615\noverrides[1].fieldId = REFERENCE_DATE\noverrides[1].value = 20210615\n",
+    "hash": "9fc4febedc2e6526bab84ecb6717417c22f27ea3715f0a39ac9092565a7417c0"
+  },
+  "recordedAt": "2026-11-29T03:08:13.762457600Z",
+  "blpapiVersion": "3.26.10.1",
+  "sanitised": true,
+  "source": "automatic",
+  "events": [
+    {
+      "type": "RESPONSE",
+      "messages": [
+        {
+          "messageType": "ReferenceDataResponse",
+          "correlationSlot": "request",
+          "element": {
+            "name": "ReferenceDataResponse",
+            "datatype": "CHOICE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "securityData",
+                "datatype": "SEQUENCE",
+                "array": true,
+                "null": false,
+                "values": [
+                  {
+                    "name": "securityData",
+                    "datatype": "SEQUENCE",
+                    "array": false,
+                    "null": false,
+                    "children": [
+                      {
+                        "name": "security",
+                        "datatype": "STRING",
+                        "array": false,
+                        "null": false,
+                        "value": "IBM US Equity"
+                      },
+                      {
+                        "name": "eidData",
+                        "datatype": "INT32",
+                        "array": true,
+                        "null": false,
+                        "values": []
+                      },
+                      {
+                        "name": "fieldExceptions",
+                        "datatype": "SEQUENCE",
+                        "array": true,
+                        "null": false,
+                        "values": [
+                          {
+                            "name": "fieldExceptions",
+                            "datatype": "SEQUENCE",
+                            "array": false,
+                            "null": false,
+                            "children": [
+                              {
+                                "name": "fieldId",
+                                "datatype": "STRING",
+                                "array": false,
+                                "null": false,
+                                "value": "INDX_MWEIGHT_HIST"
+                              },
+                              {
+                                "name": "errorInfo",
+                                "datatype": "SEQUENCE",
+                                "array": false,
+                                "null": false,
+                                "children": [
+                                  {
+                                    "name": "source",
+                                    "datatype": "STRING",
+                                    "array": false,
+                                    "null": false,
+                                    "value": "SERVICE"
+                                  },
+                                  {
+                                    "name": "code",
+                                    "datatype": "INT32",
+                                    "array": false,
+                                    "null": false,
+                                    "value": 9
+                                  },
+                                  {
+                                    "name": "category",
+                                    "datatype": "STRING",
+                                    "array": false,
+                                    "null": false,
+                                    "value": "BAD_FLD"
+                                  },
+                                  {
+                                    "name": "message",
+                                    "datatype": "STRING",
+                                    "array": false,
+                                    "null": false,
+                                    "value": "Field not applicable to security"
+                                  },
+                                  {
+                                    "name": "subcategory",
+                                    "datatype": "STRING",
+                                    "array": false,
+                                    "null": false,
+                                    "value": "NOT_APPLICABLE_TO_REF_DATA"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "name": "fieldData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "INDX_MWEIGHT_HIST",
+                            "datatype": "SEQUENCE",
+                            "array": true,
+                            "null": false,
+                            "values": []
+                          }
+                        ]
+                      },
+                      {
+                        "name": "sequenceNumber",
+                        "datatype": "INT32",
+                        "array": false,
+                        "null": false,
+                        "value": 0
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

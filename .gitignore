@@ -1,6 +1,10 @@
-/target/
+/build/
+/.gradle/
+/.kotlin/
 /nbactions.xml
 /*.iml
 .idea
 /pit-reports/
 /src/test/resources/auth_setup
+/src/test/resources/recorded-raw/
+/lib/m2/**/*.asc

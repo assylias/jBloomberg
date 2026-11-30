@@ -1,0 +1,759 @@
+{
+  "kind": "session",
+  "recordedAt": "2026-11-30T09:02:20.269714Z",
+  "blpapiVersion": "3.26.10.1",
+  "sanitised": true,
+  "source": "manual",
+  "note": "The Bloomberg terminal was logged out by hand while this session was running, and was then logged back in. The outage showed itself because the session's connection went down, and the connection was seen to be back because the session's connection came back up. The session was created with autoRestartOnDisconnection on. Throughout, a subscription to ESA Index?fields=LAST_PRICE,ASK,ASK_SIZE,TRADE_UPDATE_STAMP_RT,BID_UPDATE_STAMP_RT,ASK_UPDATE_STAMP_RT,EVENT_TIME,TIME&useGMT was open and a ReferenceDataRequest for IBM US Equity and PX_LAST was sent every PT30S to ask whether Bloomberg was still answering. Every session, service and administrative event the session received is here, in the order received, with every message that answered neither the subscription nor a probe. The run stopped because the connection was seen to be back PT1M30S earlier, and this was written before the run unsubscribed, cancelled its last probe or stopped the session, so nothing here answers those.",
+  "events": [
+    {
+      "type": "SESSION_STATUS",
+      "messages": [
+        {
+          "messageType": "SessionConnectionUp",
+          "element": {
+            "name": "SessionConnectionUp",
+            "datatype": "SEQUENCE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "server",
+                "datatype": "STRING",
+                "array": false,
+                "null": false,
+                "value": "127.0.0.1:8194"
+              },
+              {
+                "name": "serverId",
+                "datatype": "STRING",
+                "array": false,
+                "null": false,
+                "value": "bbcomm-MACHINE-SERIAL"
+              },
+              {
+                "name": "encryptionStatus",
+                "datatype": "STRING",
+                "array": false,
+                "null": false,
+                "value": "Clear"
+              },
+              {
+                "name": "compressionStatus",
+                "datatype": "STRING",
+                "array": false,
+                "null": false,
+                "value": "Uncompressed"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "SESSION_STATUS",
+      "messages": [
+        {
+          "messageType": "SessionStarted",
+          "element": {
+            "name": "SessionStarted",
+            "datatype": "SEQUENCE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "initialEndpoints",
+                "datatype": "SEQUENCE",
+                "array": true,
+                "null": false,
+                "values": [
+                  {
+                    "name": "initialEndpoints",
+                    "datatype": "SEQUENCE",
+                    "array": false,
+                    "null": false,
+                    "children": [
+                      {
+                        "name": "address",
+                        "datatype": "STRING",
+                        "array": false,
+                        "null": false,
+                        "value": "127.0.0.1:8194"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "SERVICE_STATUS",
+      "messages": [
+        {
+          "messageType": "ServiceOpened",
+          "correlationSlot": "session",
+          "element": {
+            "name": "ServiceOpened",
+            "datatype": "SEQUENCE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "serviceName",
+                "datatype": "STRING",
+                "array": false,
+                "null": false,
+                "value": "//blp/mktdata"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "SERVICE_STATUS",
+      "messages": [
+        {
+          "messageType": "ServiceOpened",
+          "correlationSlot": "session",
+          "element": {
+            "name": "ServiceOpened",
+            "datatype": "SEQUENCE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "serviceName",
+                "datatype": "STRING",
+                "array": false,
+                "null": false,
+                "value": "//blp/refdata"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "SESSION_STATUS",
+      "messages": [
+        {
+          "messageType": "SessionConnectionDown",
+          "element": {
+            "name": "SessionConnectionDown",
+            "datatype": "SEQUENCE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "server",
+                "datatype": "STRING",
+                "array": false,
+                "null": false,
+                "value": "127.0.0.1:8194"
+              },
+              {
+                "name": "serverId",
+                "datatype": "STRING",
+                "array": false,
+                "null": false,
+                "value": "bbcomm-MACHINE-SERIAL"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "SERVICE_STATUS",
+      "messages": [
+        {
+          "messageType": "ServiceDown",
+          "element": {
+            "name": "ServiceDown",
+            "datatype": "SEQUENCE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "serviceName",
+                "datatype": "STRING",
+                "array": false,
+                "null": false,
+                "value": "//blp/refdata"
+              },
+              {
+                "name": "servicePart",
+                "datatype": "SEQUENCE",
+                "array": false,
+                "null": false,
+                "children": []
+              },
+              {
+                "name": "endpoint",
+                "datatype": "STRING",
+                "array": false,
+                "null": false,
+                "value": ""
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "SERVICE_STATUS",
+      "messages": [
+        {
+          "messageType": "ServiceDown",
+          "element": {
+            "name": "ServiceDown",
+            "datatype": "SEQUENCE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "serviceName",
+                "datatype": "STRING",
+                "array": false,
+                "null": false,
+                "value": "//blp/mktdata"
+              },
+              {
+                "name": "servicePart",
+                "datatype": "SEQUENCE",
+                "array": false,
+                "null": false,
+                "children": [
+                  {
+                    "name": "publishing",
+                    "datatype": "SEQUENCE",
+                    "array": false,
+                    "null": true,
+                    "children": []
+                  },
+                  {
+                    "name": "subscriberResolution",
+                    "datatype": "SEQUENCE",
+                    "array": false,
+                    "null": true,
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "name": "endpoint",
+                "datatype": "STRING",
+                "array": false,
+                "null": false,
+                "value": ""
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "SESSION_STATUS",
+      "messages": [
+        {
+          "messageType": "SessionConnectionUp",
+          "element": {
+            "name": "SessionConnectionUp",
+            "datatype": "SEQUENCE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "server",
+                "datatype": "STRING",
+                "array": false,
+                "null": false,
+                "value": "127.0.0.1:8194"
+              },
+              {
+                "name": "serverId",
+                "datatype": "STRING",
+                "array": false,
+                "null": false,
+                "value": "bbcomm-MACHINE-SERIAL"
+              },
+              {
+                "name": "encryptionStatus",
+                "datatype": "STRING",
+                "array": false,
+                "null": false,
+                "value": "Clear"
+              },
+              {
+                "name": "compressionStatus",
+                "datatype": "STRING",
+                "array": false,
+                "null": false,
+                "value": "Uncompressed"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "SERVICE_STATUS",
+      "messages": [
+        {
+          "messageType": "ServiceUp",
+          "element": {
+            "name": "ServiceUp",
+            "datatype": "SEQUENCE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "serviceName",
+                "datatype": "STRING",
+                "array": false,
+                "null": false,
+                "value": "//blp/refdata"
+              },
+              {
+                "name": "servicePart",
+                "datatype": "SEQUENCE",
+                "array": false,
+                "null": false,
+                "children": []
+              },
+              {
+                "name": "endpoint",
+                "datatype": "STRING",
+                "array": false,
+                "null": false,
+                "value": ""
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "SERVICE_STATUS",
+      "messages": [
+        {
+          "messageType": "ServiceUp",
+          "element": {
+            "name": "ServiceUp",
+            "datatype": "SEQUENCE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "serviceName",
+                "datatype": "STRING",
+                "array": false,
+                "null": false,
+                "value": "//blp/mktdata"
+              },
+              {
+                "name": "servicePart",
+                "datatype": "SEQUENCE",
+                "array": false,
+                "null": false,
+                "children": [
+                  {
+                    "name": "publishing",
+                    "datatype": "SEQUENCE",
+                    "array": false,
+                    "null": true,
+                    "children": []
+                  },
+                  {
+                    "name": "subscriberResolution",
+                    "datatype": "SEQUENCE",
+                    "array": false,
+                    "null": true,
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "name": "endpoint",
+                "datatype": "STRING",
+                "array": false,
+                "null": false,
+                "value": ""
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "SERVICE_STATUS",
+      "messages": [
+        {
+          "messageType": "ServiceDown",
+          "element": {
+            "name": "ServiceDown",
+            "datatype": "SEQUENCE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "serviceName",
+                "datatype": "STRING",
+                "array": false,
+                "null": false,
+                "value": "//blp/refdata"
+              },
+              {
+                "name": "servicePart",
+                "datatype": "SEQUENCE",
+                "array": false,
+                "null": false,
+                "children": [
+                  {
+                    "name": "operations",
+                    "datatype": "SEQUENCE",
+                    "array": false,
+                    "null": false,
+                    "children": [
+                      {
+                        "name": "operationNames",
+                        "datatype": "STRING",
+                        "array": true,
+                        "null": false,
+                        "values": [
+                          {
+                            "name": "operationNames",
+                            "datatype": "STRING",
+                            "array": false,
+                            "null": false,
+                            "value": "ReferenceDataRequest"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "endpoint",
+                "datatype": "STRING",
+                "array": false,
+                "null": false,
+                "value": ""
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "SERVICE_STATUS",
+      "messages": [
+        {
+          "messageType": "ServiceUp",
+          "element": {
+            "name": "ServiceUp",
+            "datatype": "SEQUENCE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "serviceName",
+                "datatype": "STRING",
+                "array": false,
+                "null": false,
+                "value": "//blp/refdata"
+              },
+              {
+                "name": "servicePart",
+                "datatype": "SEQUENCE",
+                "array": false,
+                "null": false,
+                "children": [
+                  {
+                    "name": "operations",
+                    "datatype": "SEQUENCE",
+                    "array": false,
+                    "null": false,
+                    "children": [
+                      {
+                        "name": "operationNames",
+                        "datatype": "STRING",
+                        "array": true,
+                        "null": false,
+                        "values": [
+                          {
+                            "name": "operationNames",
+                            "datatype": "STRING",
+                            "array": false,
+                            "null": false,
+                            "value": "ReferenceDataRequest"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "endpoint",
+                "datatype": "STRING",
+                "array": false,
+                "null": false,
+                "value": ""
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "SERVICE_STATUS",
+      "messages": [
+        {
+          "messageType": "ServiceDown",
+          "element": {
+            "name": "ServiceDown",
+            "datatype": "SEQUENCE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "serviceName",
+                "datatype": "STRING",
+                "array": false,
+                "null": false,
+                "value": "//blp/refdata"
+              },
+              {
+                "name": "servicePart",
+                "datatype": "SEQUENCE",
+                "array": false,
+                "null": false,
+                "children": [
+                  {
+                    "name": "operations",
+                    "datatype": "SEQUENCE",
+                    "array": false,
+                    "null": false,
+                    "children": [
+                      {
+                        "name": "operationNames",
+                        "datatype": "STRING",
+                        "array": true,
+                        "null": false,
+                        "values": [
+                          {
+                            "name": "operationNames",
+                            "datatype": "STRING",
+                            "array": false,
+                            "null": false,
+                            "value": "ReferenceDataRequest"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "endpoint",
+                "datatype": "STRING",
+                "array": false,
+                "null": false,
+                "value": ""
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "SERVICE_STATUS",
+      "messages": [
+        {
+          "messageType": "ServiceUp",
+          "element": {
+            "name": "ServiceUp",
+            "datatype": "SEQUENCE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "serviceName",
+                "datatype": "STRING",
+                "array": false,
+                "null": false,
+                "value": "//blp/refdata"
+              },
+              {
+                "name": "servicePart",
+                "datatype": "SEQUENCE",
+                "array": false,
+                "null": false,
+                "children": [
+                  {
+                    "name": "operations",
+                    "datatype": "SEQUENCE",
+                    "array": false,
+                    "null": false,
+                    "children": [
+                      {
+                        "name": "operationNames",
+                        "datatype": "STRING",
+                        "array": true,
+                        "null": false,
+                        "values": [
+                          {
+                            "name": "operationNames",
+                            "datatype": "STRING",
+                            "array": false,
+                            "null": false,
+                            "value": "ReferenceDataRequest"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "endpoint",
+                "datatype": "STRING",
+                "array": false,
+                "null": false,
+                "value": ""
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "SERVICE_STATUS",
+      "messages": [
+        {
+          "messageType": "ServiceDown",
+          "element": {
+            "name": "ServiceDown",
+            "datatype": "SEQUENCE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "serviceName",
+                "datatype": "STRING",
+                "array": false,
+                "null": false,
+                "value": "//blp/refdata"
+              },
+              {
+                "name": "servicePart",
+                "datatype": "SEQUENCE",
+                "array": false,
+                "null": false,
+                "children": [
+                  {
+                    "name": "operations",
+                    "datatype": "SEQUENCE",
+                    "array": false,
+                    "null": false,
+                    "children": [
+                      {
+                        "name": "operationNames",
+                        "datatype": "STRING",
+                        "array": true,
+                        "null": false,
+                        "values": [
+                          {
+                            "name": "operationNames",
+                            "datatype": "STRING",
+                            "array": false,
+                            "null": false,
+                            "value": "ReferenceDataRequest"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "endpoint",
+                "datatype": "STRING",
+                "array": false,
+                "null": false,
+                "value": ""
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "SERVICE_STATUS",
+      "messages": [
+        {
+          "messageType": "ServiceUp",
+          "element": {
+            "name": "ServiceUp",
+            "datatype": "SEQUENCE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "serviceName",
+                "datatype": "STRING",
+                "array": false,
+                "null": false,
+                "value": "//blp/refdata"
+              },
+              {
+                "name": "servicePart",
+                "datatype": "SEQUENCE",
+                "array": false,
+                "null": false,
+                "children": [
+                  {
+                    "name": "operations",
+                    "datatype": "SEQUENCE",
+                    "array": false,
+                    "null": false,
+                    "children": [
+                      {
+                        "name": "operationNames",
+                        "datatype": "STRING",
+                        "array": true,
+                        "null": false,
+                        "values": [
+                          {
+                            "name": "operationNames",
+                            "datatype": "STRING",
+                            "array": false,
+                            "null": false,
+                            "value": "ReferenceDataRequest"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "endpoint",
+                "datatype": "STRING",
+                "array": false,
+                "null": false,
+                "value": ""
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

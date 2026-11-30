@@ -1,0 +1,150 @@
+{
+  "kind": "request",
+  "operation": "ReferenceDataRequest",
+  "service": "//blp/refdata",
+  "key": {
+    "text": "ReferenceDataRequest\nservice: //blp/refdata\nidentity: session\nsecurities[0] = IBM US Equity\nfields[0] = PX_LAST\nfields[1] = XXX\n",
+    "hash": "e1f6e500795bfd9b4fbb311f827e2a23c72c800fe8bb1c06b9126892d6ecb891"
+  },
+  "recordedAt": "2026-11-29T03:08:12.918434100Z",
+  "blpapiVersion": "3.26.10.1",
+  "sanitised": true,
+  "source": "automatic",
+  "events": [
+    {
+      "type": "RESPONSE",
+      "messages": [
+        {
+          "messageType": "ReferenceDataResponse",
+          "correlationSlot": "request",
+          "element": {
+            "name": "ReferenceDataResponse",
+            "datatype": "CHOICE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "securityData",
+                "datatype": "SEQUENCE",
+                "array": true,
+                "null": false,
+                "values": [
+                  {
+                    "name": "securityData",
+                    "datatype": "SEQUENCE",
+                    "array": false,
+                    "null": false,
+                    "children": [
+                      {
+                        "name": "security",
+                        "datatype": "STRING",
+                        "array": false,
+                        "null": false,
+                        "value": "IBM US Equity"
+                      },
+                      {
+                        "name": "eidData",
+                        "datatype": "INT32",
+                        "array": true,
+                        "null": false,
+                        "values": []
+                      },
+                      {
+                        "name": "fieldExceptions",
+                        "datatype": "SEQUENCE",
+                        "array": true,
+                        "null": false,
+                        "values": [
+                          {
+                            "name": "fieldExceptions",
+                            "datatype": "SEQUENCE",
+                            "array": false,
+                            "null": false,
+                            "children": [
+                              {
+                                "name": "fieldId",
+                                "datatype": "STRING",
+                                "array": false,
+                                "null": false,
+                                "value": "XXX"
+                              },
+                              {
+                                "name": "errorInfo",
+                                "datatype": "SEQUENCE",
+                                "array": false,
+                                "null": false,
+                                "children": [
+                                  {
+                                    "name": "source",
+                                    "datatype": "STRING",
+                                    "array": false,
+                                    "null": false,
+                                    "value": "SERVICE"
+                                  },
+                                  {
+                                    "name": "code",
+                                    "datatype": "INT32",
+                                    "array": false,
+                                    "null": false,
+                                    "value": 9
+                                  },
+                                  {
+                                    "name": "category",
+                                    "datatype": "STRING",
+                                    "array": false,
+                                    "null": false,
+                                    "value": "BAD_FLD"
+                                  },
+                                  {
+                                    "name": "message",
+                                    "datatype": "STRING",
+                                    "array": false,
+                                    "null": false,
+                                    "value": "Field not valid"
+                                  },
+                                  {
+                                    "name": "subcategory",
+                                    "datatype": "STRING",
+                                    "array": false,
+                                    "null": false,
+                                    "value": "INVALID_FIELD"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "name": "fieldData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "PX_LAST",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          }
+                        ]
+                      },
+                      {
+                        "name": "sequenceNumber",
+                        "datatype": "INT32",
+                        "array": false,
+                        "null": false,
+                        "value": 0
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

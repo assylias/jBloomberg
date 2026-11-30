@@ -1,0 +1,118 @@
+{
+  "kind": "request",
+  "operation": "HistoricalDataRequest",
+  "service": "//blp/refdata",
+  "key": {
+    "text": "HistoricalDataRequest\nservice: //blp/refdata\nidentity: session\nsecurities[0] = XXX\nfields[0] = PX_LAST\nstartDate = 20260824\nendDate = 20260830\nreturnRelativeDate = false\nperiodicityAdjustment = ACTUAL\nperiodicitySelection = DAILY\nnonTradingDayFillOption = ACTIVE_DAYS_ONLY\nnonTradingDayFillMethod = NIL_VALUE\nadjustmentNormal = false\nadjustmentAbnormal = false\nadjustmentSplit = false\nadjustmentFollowDPDF = true\n",
+    "hash": "c9f0fbb893f5eeb10663420b0807cb647e7a50fd6beedb82d116dd9291a73c49"
+  },
+  "recordedAt": "2026-11-29T03:08:12.199723700Z",
+  "blpapiVersion": "3.26.10.1",
+  "sanitised": true,
+  "source": "automatic",
+  "events": [
+    {
+      "type": "RESPONSE",
+      "messages": [
+        {
+          "messageType": "HistoricalDataResponse",
+          "correlationSlot": "request",
+          "element": {
+            "name": "HistoricalDataResponse",
+            "datatype": "CHOICE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "securityData",
+                "datatype": "SEQUENCE",
+                "array": false,
+                "null": false,
+                "children": [
+                  {
+                    "name": "security",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "XXX"
+                  },
+                  {
+                    "name": "eidData",
+                    "datatype": "INT32",
+                    "array": true,
+                    "null": false,
+                    "values": []
+                  },
+                  {
+                    "name": "fieldExceptions",
+                    "datatype": "SEQUENCE",
+                    "array": true,
+                    "null": false,
+                    "values": []
+                  },
+                  {
+                    "name": "fieldData",
+                    "datatype": "SEQUENCE",
+                    "array": true,
+                    "null": false,
+                    "values": []
+                  },
+                  {
+                    "name": "sequenceNumber",
+                    "datatype": "INT32",
+                    "array": false,
+                    "null": false,
+                    "value": 0
+                  },
+                  {
+                    "name": "securityError",
+                    "datatype": "SEQUENCE",
+                    "array": false,
+                    "null": false,
+                    "children": [
+                      {
+                        "name": "source",
+                        "datatype": "STRING",
+                        "array": false,
+                        "null": false,
+                        "value": "SERVICE"
+                      },
+                      {
+                        "name": "code",
+                        "datatype": "INT32",
+                        "array": false,
+                        "null": false,
+                        "value": 15
+                      },
+                      {
+                        "name": "category",
+                        "datatype": "STRING",
+                        "array": false,
+                        "null": false,
+                        "value": "BAD_SEC"
+                      },
+                      {
+                        "name": "message",
+                        "datatype": "STRING",
+                        "array": false,
+                        "null": false,
+                        "value": "Unknown/Invalid securityInvalid Security [nid:NODE]"
+                      },
+                      {
+                        "name": "subcategory",
+                        "datatype": "STRING",
+                        "array": false,
+                        "null": false,
+                        "value": "INVALID_SECURITY"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

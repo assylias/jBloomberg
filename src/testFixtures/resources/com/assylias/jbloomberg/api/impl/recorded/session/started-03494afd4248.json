@@ -1,0 +1,92 @@
+{
+  "kind": "session",
+  "recordedAt": "2026-11-30T08:16:32.520797300Z",
+  "blpapiVersion": "3.26.10.1",
+  "sanitised": true,
+  "source": "automatic",
+  "events": [
+    {
+      "type": "SESSION_STATUS",
+      "messages": [
+        {
+          "messageType": "SessionConnectionUp",
+          "element": {
+            "name": "SessionConnectionUp",
+            "datatype": "SEQUENCE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "server",
+                "datatype": "STRING",
+                "array": false,
+                "null": false,
+                "value": "127.0.0.1:8194"
+              },
+              {
+                "name": "serverId",
+                "datatype": "STRING",
+                "array": false,
+                "null": false,
+                "value": "bbcomm-MACHINE-SERIAL"
+              },
+              {
+                "name": "encryptionStatus",
+                "datatype": "STRING",
+                "array": false,
+                "null": false,
+                "value": "Clear"
+              },
+              {
+                "name": "compressionStatus",
+                "datatype": "STRING",
+                "array": false,
+                "null": false,
+                "value": "Uncompressed"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "SESSION_STATUS",
+      "messages": [
+        {
+          "messageType": "SessionStarted",
+          "element": {
+            "name": "SessionStarted",
+            "datatype": "SEQUENCE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "initialEndpoints",
+                "datatype": "SEQUENCE",
+                "array": true,
+                "null": false,
+                "values": [
+                  {
+                    "name": "initialEndpoints",
+                    "datatype": "SEQUENCE",
+                    "array": false,
+                    "null": false,
+                    "children": [
+                      {
+                        "name": "address",
+                        "datatype": "STRING",
+                        "array": false,
+                        "null": false,
+                        "value": "127.0.0.1:8194"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

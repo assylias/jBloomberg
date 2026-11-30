@@ -1,0 +1,260 @@
+{
+  "kind": "request",
+  "operation": "instrumentListRequest",
+  "service": "//blp/instruments",
+  "key": {
+    "text": "InstrumentListRequest\nservice: //blp/instruments\nidentity: session\nquery = IBM\nyellowKeyFilter = YK_FILTER_NONE\nlanguageOverride = LANG_OVERRIDE_NONE\nmaxResults = 10\n",
+    "hash": "370ce2e9df8f569c09784eff336675947b848acf7c627122ab6c181bb78031f7"
+  },
+  "recordedAt": "2026-11-29T03:08:08.878719800Z",
+  "blpapiVersion": "3.26.10.1",
+  "sanitised": true,
+  "source": "automatic",
+  "events": [
+    {
+      "type": "RESPONSE",
+      "messages": [
+        {
+          "messageType": "InstrumentListResponse",
+          "correlationSlot": "request",
+          "element": {
+            "name": "InstrumentListResponse",
+            "datatype": "SEQUENCE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "results",
+                "datatype": "SEQUENCE",
+                "array": true,
+                "null": false,
+                "values": [
+                  {
+                    "name": "results",
+                    "datatype": "SEQUENCE",
+                    "array": false,
+                    "null": false,
+                    "children": [
+                      {
+                        "name": "security",
+                        "datatype": "STRING",
+                        "array": false,
+                        "null": false,
+                        "value": "IBM US<equity>"
+                      },
+                      {
+                        "name": "description",
+                        "datatype": "STRING",
+                        "array": false,
+                        "null": false,
+                        "value": "International Business Machines Corp (U.S.)"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "results",
+                    "datatype": "SEQUENCE",
+                    "array": false,
+                    "null": false,
+                    "children": [
+                      {
+                        "name": "security",
+                        "datatype": "STRING",
+                        "array": false,
+                        "null": false,
+                        "value": "IBM<corp>"
+                      },
+                      {
+                        "name": "description",
+                        "datatype": "STRING",
+                        "array": false,
+                        "null": false,
+                        "value": "International Business Machines Corp (Multiple Matches)"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "results",
+                    "datatype": "SEQUENCE",
+                    "array": false,
+                    "null": false,
+                    "children": [
+                      {
+                        "name": "security",
+                        "datatype": "STRING",
+                        "array": false,
+                        "null": false,
+                        "value": "IBM UN<equity>"
+                      },
+                      {
+                        "name": "description",
+                        "datatype": "STRING",
+                        "array": false,
+                        "null": false,
+                        "value": "International Business Machines Corp (New York)"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "results",
+                    "datatype": "SEQUENCE",
+                    "array": false,
+                    "null": false,
+                    "children": [
+                      {
+                        "name": "security",
+                        "datatype": "STRING",
+                        "array": false,
+                        "null": false,
+                        "value": "IBM CB USD SR 5Y<corp>"
+                      },
+                      {
+                        "name": "description",
+                        "datatype": "STRING",
+                        "array": false,
+                        "null": false,
+                        "value": "International Business Machines Corp Generic Benchmark 5Y Corporate"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "results",
+                    "datatype": "SEQUENCE",
+                    "array": false,
+                    "null": false,
+                    "children": [
+                      {
+                        "name": "security",
+                        "datatype": "STRING",
+                        "array": false,
+                        "null": false,
+                        "value": "IBM GB USD SR 5Y<corp>"
+                      },
+                      {
+                        "name": "description",
+                        "datatype": "STRING",
+                        "array": false,
+                        "null": false,
+                        "value": "International Business Machines Corp Generic Benchmark 5Y Corporate"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "results",
+                    "datatype": "SEQUENCE",
+                    "array": false,
+                    "null": false,
+                    "children": [
+                      {
+                        "name": "security",
+                        "datatype": "STRING",
+                        "array": false,
+                        "null": false,
+                        "value": "IBM US 12/18/26 C260<equity>"
+                      },
+                      {
+                        "name": "description",
+                        "datatype": "STRING",
+                        "array": false,
+                        "null": false,
+                        "value": "December 26 Calls on IBM US Strike 260.00"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "results",
+                    "datatype": "SEQUENCE",
+                    "array": false,
+                    "null": false,
+                    "children": [
+                      {
+                        "name": "security",
+                        "datatype": "STRING",
+                        "array": false,
+                        "null": false,
+                        "value": "IBM GY<equity>"
+                      },
+                      {
+                        "name": "description",
+                        "datatype": "STRING",
+                        "array": false,
+                        "null": false,
+                        "value": "International Business Machines Corp (Xetra)"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "results",
+                    "datatype": "SEQUENCE",
+                    "array": false,
+                    "null": false,
+                    "children": [
+                      {
+                        "name": "security",
+                        "datatype": "STRING",
+                        "array": false,
+                        "null": false,
+                        "value": "IBM US 01/15/27 C210<equity>"
+                      },
+                      {
+                        "name": "description",
+                        "datatype": "STRING",
+                        "array": false,
+                        "null": false,
+                        "value": "January 27 Calls on IBM US Strike 210.00"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "results",
+                    "datatype": "SEQUENCE",
+                    "array": false,
+                    "null": false,
+                    "children": [
+                      {
+                        "name": "security",
+                        "datatype": "STRING",
+                        "array": false,
+                        "null": false,
+                        "value": "IBM US 12/24/26 C250<equity>"
+                      },
+                      {
+                        "name": "description",
+                        "datatype": "STRING",
+                        "array": false,
+                        "null": false,
+                        "value": "December 26 Calls on IBM US Strike 250.00"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "results",
+                    "datatype": "SEQUENCE",
+                    "array": false,
+                    "null": false,
+                    "children": [
+                      {
+                        "name": "security",
+                        "datatype": "STRING",
+                        "array": false,
+                        "null": false,
+                        "value": "IBM CB USD SR 10Y<corp>"
+                      },
+                      {
+                        "name": "description",
+                        "datatype": "STRING",
+                        "array": false,
+                        "null": false,
+                        "value": "International Business Machines Corp Generic Benchmark 10Y Corporate"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
