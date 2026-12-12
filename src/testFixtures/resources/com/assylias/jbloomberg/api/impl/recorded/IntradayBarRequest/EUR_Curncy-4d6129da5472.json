@@ -1,0 +1,217 @@
+{
+  "kind": "request",
+  "operation": "IntradayBarRequest",
+  "service": "//blp/refdata",
+  "key": {
+    "text": "IntradayBarRequest\nservice: //blp/refdata\nidentity: session\nsecurity = EUR Curncy\neventType = ASK\nstartDateTime = 2026-11-25T14:00:00.000000000+00:00\nendDateTime = 2026-11-25T16:00:00.000000000+00:00\ninterval = 60\ngapFillInitialBar = false\nadjustmentNormal = false\nadjustmentAbnormal = false\nadjustmentSplit = false\nadjustmentFollowDPDF = true\n",
+    "hash": "4d6129da547247fdc99db8d4937b2d14e298a80be10dcba67b0ec996b6a4f9fc"
+  },
+  "recordedAt": "2026-11-29T03:32:45.004435600Z",
+  "blpapiVersion": "3.26.10.1",
+  "sanitised": true,
+  "source": "automatic",
+  "events": [
+    {
+      "type": "RESPONSE",
+      "messages": [
+        {
+          "messageType": "IntradayBarResponse",
+          "correlationSlot": "request",
+          "element": {
+            "name": "IntradayBarResponse",
+            "datatype": "CHOICE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "barData",
+                "datatype": "SEQUENCE",
+                "array": false,
+                "null": false,
+                "children": [
+                  {
+                    "name": "eidData",
+                    "datatype": "INT32",
+                    "array": true,
+                    "null": false,
+                    "values": []
+                  },
+                  {
+                    "name": "barTickData",
+                    "datatype": "SEQUENCE",
+                    "array": true,
+                    "null": false,
+                    "values": [
+                      {
+                        "name": "barTickData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "time",
+                            "datatype": "DATETIME",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2026,
+                              "month": 11,
+                              "day": 25,
+                              "hour": 14,
+                              "minute": 0,
+                              "second": 0,
+                              "picosecond": 0,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH",
+                                "HOUR",
+                                "MINUTE",
+                                "SECOND",
+                                "PICOSECOND"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "open",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          },
+                          {
+                            "name": "high",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 2.1
+                          },
+                          {
+                            "name": "low",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          },
+                          {
+                            "name": "close",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 3.1
+                          },
+                          {
+                            "name": "volume",
+                            "datatype": "INT64",
+                            "array": false,
+                            "null": false,
+                            "value": 0
+                          },
+                          {
+                            "name": "numEvents",
+                            "datatype": "INT32",
+                            "array": false,
+                            "null": false,
+                            "value": 100
+                          },
+                          {
+                            "name": "value",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 0.0
+                          }
+                        ]
+                      },
+                      {
+                        "name": "barTickData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "time",
+                            "datatype": "DATETIME",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2026,
+                              "month": 11,
+                              "day": 25,
+                              "hour": 15,
+                              "minute": 0,
+                              "second": 0,
+                              "picosecond": 0,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH",
+                                "HOUR",
+                                "MINUTE",
+                                "SECOND",
+                                "PICOSECOND"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "open",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 3.1
+                          },
+                          {
+                            "name": "high",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 4.1
+                          },
+                          {
+                            "name": "low",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 5.1
+                          },
+                          {
+                            "name": "close",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 6.1
+                          },
+                          {
+                            "name": "volume",
+                            "datatype": "INT64",
+                            "array": false,
+                            "null": false,
+                            "value": 0
+                          },
+                          {
+                            "name": "numEvents",
+                            "datatype": "INT32",
+                            "array": false,
+                            "null": false,
+                            "value": 101
+                          },
+                          {
+                            "name": "value",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 0.0
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

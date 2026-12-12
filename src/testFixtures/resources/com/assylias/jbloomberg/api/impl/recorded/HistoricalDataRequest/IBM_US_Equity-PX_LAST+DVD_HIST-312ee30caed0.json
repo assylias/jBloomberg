@@ -1,0 +1,224 @@
+{
+  "kind": "request",
+  "operation": "HistoricalDataRequest",
+  "service": "//blp/refdata",
+  "key": {
+    "text": "HistoricalDataRequest\nservice: //blp/refdata\nidentity: session\nsecurities[0] = IBM US Equity\nfields[0] = PX_LAST\nfields[1] = DVD_HIST\nfields[2] = XXX\nstartDate = 20210615\nendDate = 20210615\nreturnRelativeDate = false\nperiodicityAdjustment = ACTUAL\nperiodicitySelection = DAILY\nnonTradingDayFillOption = ALL_CALENDAR_DAYS\nnonTradingDayFillMethod = PREVIOUS_VALUE\nadjustmentNormal = false\nadjustmentAbnormal = false\nadjustmentSplit = false\nadjustmentFollowDPDF = true\n",
+    "hash": "312ee30caed0331d2c1a9c782d760cafbe63eef82218804dc558a1bba729b5e4"
+  },
+  "recordedAt": "2026-11-29T03:08:42.272162200Z",
+  "blpapiVersion": "3.26.10.1",
+  "sanitised": true,
+  "source": "automatic",
+  "events": [
+    {
+      "type": "RESPONSE",
+      "messages": [
+        {
+          "messageType": "HistoricalDataResponse",
+          "correlationSlot": "request",
+          "element": {
+            "name": "HistoricalDataResponse",
+            "datatype": "CHOICE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "securityData",
+                "datatype": "SEQUENCE",
+                "array": false,
+                "null": false,
+                "children": [
+                  {
+                    "name": "security",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "IBM US Equity"
+                  },
+                  {
+                    "name": "eidData",
+                    "datatype": "INT32",
+                    "array": true,
+                    "null": false,
+                    "values": []
+                  },
+                  {
+                    "name": "fieldExceptions",
+                    "datatype": "SEQUENCE",
+                    "array": true,
+                    "null": false,
+                    "values": [
+                      {
+                        "name": "fieldExceptions",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "fieldId",
+                            "datatype": "STRING",
+                            "array": false,
+                            "null": false,
+                            "value": "XXX"
+                          },
+                          {
+                            "name": "errorInfo",
+                            "datatype": "SEQUENCE",
+                            "array": false,
+                            "null": false,
+                            "children": [
+                              {
+                                "name": "source",
+                                "datatype": "STRING",
+                                "array": false,
+                                "null": false,
+                                "value": "SERVICE"
+                              },
+                              {
+                                "name": "code",
+                                "datatype": "INT32",
+                                "array": false,
+                                "null": false,
+                                "value": 1
+                              },
+                              {
+                                "name": "category",
+                                "datatype": "STRING",
+                                "array": false,
+                                "null": false,
+                                "value": "BAD_FLD"
+                              },
+                              {
+                                "name": "message",
+                                "datatype": "STRING",
+                                "array": false,
+                                "null": false,
+                                "value": "Invalid field"
+                              },
+                              {
+                                "name": "subcategory",
+                                "datatype": "STRING",
+                                "array": false,
+                                "null": false,
+                                "value": "NOT_APPLICABLE_TO_HIST_DATA"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "name": "fieldExceptions",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "fieldId",
+                            "datatype": "STRING",
+                            "array": false,
+                            "null": false,
+                            "value": "DVD_HIST"
+                          },
+                          {
+                            "name": "errorInfo",
+                            "datatype": "SEQUENCE",
+                            "array": false,
+                            "null": false,
+                            "children": [
+                              {
+                                "name": "source",
+                                "datatype": "STRING",
+                                "array": false,
+                                "null": false,
+                                "value": "SERVICE"
+                              },
+                              {
+                                "name": "code",
+                                "datatype": "INT32",
+                                "array": false,
+                                "null": false,
+                                "value": 1
+                              },
+                              {
+                                "name": "category",
+                                "datatype": "STRING",
+                                "array": false,
+                                "null": false,
+                                "value": "BAD_FLD"
+                              },
+                              {
+                                "name": "message",
+                                "datatype": "STRING",
+                                "array": false,
+                                "null": false,
+                                "value": "Not valid historical field"
+                              },
+                              {
+                                "name": "subcategory",
+                                "datatype": "STRING",
+                                "array": false,
+                                "null": false,
+                                "value": "NOT_APPLICABLE_TO_HIST_DATA"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "name": "fieldData",
+                    "datatype": "SEQUENCE",
+                    "array": true,
+                    "null": false,
+                    "values": [
+                      {
+                        "name": "fieldData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "date",
+                            "datatype": "DATE",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2021,
+                              "month": 6,
+                              "day": 15,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "PX_LAST",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "name": "sequenceNumber",
+                    "datatype": "INT32",
+                    "array": false,
+                    "null": false,
+                    "value": 0
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

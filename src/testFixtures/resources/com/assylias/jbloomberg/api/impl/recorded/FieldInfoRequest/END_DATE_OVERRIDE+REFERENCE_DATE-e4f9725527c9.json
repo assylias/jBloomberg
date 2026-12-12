@@ -1,0 +1,192 @@
+{
+  "kind": "request",
+  "operation": "FieldInfoRequest",
+  "service": "//blp/apiflds",
+  "key": {
+    "text": "FieldInfoRequest\nservice: //blp/apiflds\nidentity: session\nid[0] = END_DATE_OVERRIDE\nid[1] = REFERENCE_DATE\nreturnFieldDocumentation = false\n",
+    "hash": "e4f9725527c96cd6997eb2dc11bfe2ce83f3c1b5156baf1d21152bfcf94f2985"
+  },
+  "recordedAt": "2026-11-29T03:10:04.722803900Z",
+  "blpapiVersion": "3.26.10.1",
+  "sanitised": true,
+  "source": "automatic",
+  "events": [
+    {
+      "type": "RESPONSE",
+      "messages": [
+        {
+          "messageType": "fieldResponse",
+          "correlationSlot": "request",
+          "element": {
+            "name": "fieldResponse",
+            "datatype": "CHOICE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "fieldData",
+                "datatype": "SEQUENCE",
+                "array": true,
+                "null": false,
+                "values": [
+                  {
+                    "name": "fieldData",
+                    "datatype": "SEQUENCE",
+                    "array": false,
+                    "null": false,
+                    "children": [
+                      {
+                        "name": "id",
+                        "datatype": "STRING",
+                        "array": false,
+                        "null": false,
+                        "value": "PX392"
+                      },
+                      {
+                        "name": "fieldInfo",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "mnemonic",
+                            "datatype": "STRING",
+                            "array": false,
+                            "null": false,
+                            "value": "END_DATE_OVERRIDE"
+                          },
+                          {
+                            "name": "description",
+                            "datatype": "STRING",
+                            "array": false,
+                            "null": false,
+                            "value": "End Date Override"
+                          },
+                          {
+                            "name": "categoryName",
+                            "datatype": "STRING",
+                            "array": true,
+                            "null": false,
+                            "values": []
+                          },
+                          {
+                            "name": "property",
+                            "datatype": "SEQUENCE",
+                            "array": true,
+                            "null": false,
+                            "values": []
+                          },
+                          {
+                            "name": "overrides",
+                            "datatype": "STRING",
+                            "array": true,
+                            "null": false,
+                            "values": []
+                          },
+                          {
+                            "name": "datatype",
+                            "datatype": "ENUMERATION",
+                            "array": false,
+                            "null": false,
+                            "value": "Datetime"
+                          },
+                          {
+                            "name": "ftype",
+                            "datatype": "ENUMERATION",
+                            "array": false,
+                            "null": false,
+                            "value": "Date"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "name": "fieldData",
+                    "datatype": "SEQUENCE",
+                    "array": false,
+                    "null": false,
+                    "children": [
+                      {
+                        "name": "id",
+                        "datatype": "STRING",
+                        "array": false,
+                        "null": false,
+                        "value": "DY444"
+                      },
+                      {
+                        "name": "fieldInfo",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "mnemonic",
+                            "datatype": "STRING",
+                            "array": false,
+                            "null": false,
+                            "value": "REFERENCE_DATE"
+                          },
+                          {
+                            "name": "description",
+                            "datatype": "STRING",
+                            "array": false,
+                            "null": false,
+                            "value": "Reference Date for Analytics"
+                          },
+                          {
+                            "name": "categoryName",
+                            "datatype": "STRING",
+                            "array": true,
+                            "null": false,
+                            "values": []
+                          },
+                          {
+                            "name": "property",
+                            "datatype": "SEQUENCE",
+                            "array": true,
+                            "null": false,
+                            "values": []
+                          },
+                          {
+                            "name": "overrides",
+                            "datatype": "STRING",
+                            "array": true,
+                            "null": false,
+                            "values": [
+                              {
+                                "name": "overrides",
+                                "datatype": "STRING",
+                                "array": false,
+                                "null": false,
+                                "value": "RK726"
+                              }
+                            ]
+                          },
+                          {
+                            "name": "datatype",
+                            "datatype": "ENUMERATION",
+                            "array": false,
+                            "null": false,
+                            "value": "Datetime"
+                          },
+                          {
+                            "name": "ftype",
+                            "datatype": "ENUMERATION",
+                            "array": false,
+                            "null": false,
+                            "value": "Date"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

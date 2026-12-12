@@ -1,0 +1,81 @@
+{
+  "kind": "subscription",
+  "subscription": "ZZZZZZ Equity?fields=BID,TRADE_UPDATE_STAMP_RT,BID_UPDATE_STAMP_RT,ASK_UPDATE_STAMP_RT,EVENT_TIME,TIME&useGMT",
+  "key": {
+    "text": "ZZZZZZ Equity?fields=BID,TRADE_UPDATE_STAMP_RT,BID_UPDATE_STAMP_RT,ASK_UPDATE_STAMP_RT,EVENT_TIME,TIME&useGMT",
+    "hash": "2bb1fd97eb3124e0a4d7afda50a5c484dbe0eff9a920e433d92e603ada8d691a"
+  },
+  "recordedAt": "2026-11-30T08:16:37.250116500Z",
+  "blpapiVersion": "3.26.10.1",
+  "sanitised": true,
+  "source": "automatic",
+  "events": [
+    {
+      "type": "SUBSCRIPTION_STATUS",
+      "messages": [
+        {
+          "messageType": "SubscriptionFailure",
+          "topic": "ZZZZZZ Equity",
+          "correlationSlot": "subscription:ZZZZZZ Equity",
+          "element": {
+            "name": "SubscriptionFailure",
+            "datatype": "SEQUENCE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "reason",
+                "datatype": "SEQUENCE",
+                "array": false,
+                "null": false,
+                "children": [
+                  {
+                    "name": "source",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "SERVICE"
+                  },
+                  {
+                    "name": "errorCode",
+                    "datatype": "INT32",
+                    "array": false,
+                    "null": false,
+                    "value": 2
+                  },
+                  {
+                    "name": "category",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "BAD_SEC"
+                  },
+                  {
+                    "name": "description",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "Unknown/Invalid Security"
+                  },
+                  {
+                    "name": "subcategory",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": true
+                  }
+                ]
+              },
+              {
+                "name": "failureDetails",
+                "datatype": "SEQUENCE",
+                "array": true,
+                "null": false,
+                "values": []
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

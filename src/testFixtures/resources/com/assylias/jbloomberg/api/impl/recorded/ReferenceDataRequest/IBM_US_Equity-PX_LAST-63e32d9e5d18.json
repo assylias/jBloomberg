@@ -1,0 +1,91 @@
+{
+  "kind": "request",
+  "operation": "ReferenceDataRequest",
+  "service": "//blp/refdata",
+  "key": {
+    "text": "ReferenceDataRequest\nservice: //blp/refdata\nidentity: session\nsecurities[0] = IBM US Equity\nfields[0] = PX_LAST\n",
+    "hash": "63e32d9e5d185e4d83e0667803549f928c1317581c359510ff0cb7cdd70af8d8"
+  },
+  "recordedAt": "2026-11-29T03:08:03.306652900Z",
+  "blpapiVersion": "3.26.10.1",
+  "sanitised": true,
+  "source": "automatic",
+  "events": [
+    {
+      "type": "RESPONSE",
+      "messages": [
+        {
+          "messageType": "ReferenceDataResponse",
+          "correlationSlot": "request",
+          "element": {
+            "name": "ReferenceDataResponse",
+            "datatype": "CHOICE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "securityData",
+                "datatype": "SEQUENCE",
+                "array": true,
+                "null": false,
+                "values": [
+                  {
+                    "name": "securityData",
+                    "datatype": "SEQUENCE",
+                    "array": false,
+                    "null": false,
+                    "children": [
+                      {
+                        "name": "security",
+                        "datatype": "STRING",
+                        "array": false,
+                        "null": false,
+                        "value": "IBM US Equity"
+                      },
+                      {
+                        "name": "eidData",
+                        "datatype": "INT32",
+                        "array": true,
+                        "null": false,
+                        "values": []
+                      },
+                      {
+                        "name": "fieldExceptions",
+                        "datatype": "SEQUENCE",
+                        "array": true,
+                        "null": false,
+                        "values": []
+                      },
+                      {
+                        "name": "fieldData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "PX_LAST",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          }
+                        ]
+                      },
+                      {
+                        "name": "sequenceNumber",
+                        "datatype": "INT32",
+                        "array": false,
+                        "null": false,
+                        "value": 0
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

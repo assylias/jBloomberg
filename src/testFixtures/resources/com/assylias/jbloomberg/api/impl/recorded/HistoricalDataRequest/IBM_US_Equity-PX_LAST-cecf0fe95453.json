@@ -1,0 +1,75 @@
+{
+  "kind": "request",
+  "operation": "HistoricalDataRequest",
+  "service": "//blp/refdata",
+  "key": {
+    "text": "HistoricalDataRequest\nservice: //blp/refdata\nidentity: session\nsecurities[0] = IBM US Equity\nfields[0] = PX_LAST\nstartDate = 20260824\nendDate = 20260830\nreturnRelativeDate = false\noverrides[0].fieldId = BEST_FPERIOD_OVERRIDEX\noverrides[0].value = 1FY\nperiodicityAdjustment = ACTUAL\nperiodicitySelection = DAILY\nnonTradingDayFillOption = ACTIVE_DAYS_ONLY\nnonTradingDayFillMethod = NIL_VALUE\nadjustmentNormal = false\nadjustmentAbnormal = false\nadjustmentSplit = false\nadjustmentFollowDPDF = true\n",
+    "hash": "cecf0fe95453ef94db143f88db8d15405ec382473d7a8ec62a58b517b6743097"
+  },
+  "recordedAt": "2026-12-02T09:44:08.313128900Z",
+  "blpapiVersion": "3.26.10.1",
+  "sanitised": true,
+  "source": "automatic",
+  "events": [
+    {
+      "type": "RESPONSE",
+      "messages": [
+        {
+          "messageType": "HistoricalDataResponse",
+          "correlationSlot": "request",
+          "element": {
+            "name": "HistoricalDataResponse",
+            "datatype": "CHOICE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "responseError",
+                "datatype": "SEQUENCE",
+                "array": false,
+                "null": false,
+                "children": [
+                  {
+                    "name": "source",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "SERVICE"
+                  },
+                  {
+                    "name": "code",
+                    "datatype": "INT32",
+                    "array": false,
+                    "null": false,
+                    "value": 27
+                  },
+                  {
+                    "name": "category",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "BAD_ARGS"
+                  },
+                  {
+                    "name": "message",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "Invalid override field id specified [nid:NODE] "
+                  },
+                  {
+                    "name": "subcategory",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "INVALID_OVERRIDE_FIELD"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

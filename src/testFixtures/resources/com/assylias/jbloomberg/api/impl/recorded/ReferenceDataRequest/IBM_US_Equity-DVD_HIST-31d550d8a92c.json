@@ -1,0 +1,278 @@
+{
+  "kind": "request",
+  "operation": "ReferenceDataRequest",
+  "service": "//blp/refdata",
+  "key": {
+    "text": "ReferenceDataRequest\nservice: //blp/refdata\nidentity: session\nsecurities[0] = IBM US Equity\nfields[0] = DVD_HIST\noverrides[0].fieldId = DVD_END_DT\noverrides[0].value = 20260630\noverrides[1].fieldId = DVD_START_DT\noverrides[1].value = 20260101\n",
+    "hash": "31d550d8a92ce0f158d6ca9dd54cea080eea17e57993602d19f15d8dc88d28a8"
+  },
+  "recordedAt": "2026-11-29T03:08:00.950638600Z",
+  "blpapiVersion": "3.26.10.1",
+  "sanitised": true,
+  "source": "automatic",
+  "events": [
+    {
+      "type": "RESPONSE",
+      "messages": [
+        {
+          "messageType": "ReferenceDataResponse",
+          "correlationSlot": "request",
+          "element": {
+            "name": "ReferenceDataResponse",
+            "datatype": "CHOICE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "securityData",
+                "datatype": "SEQUENCE",
+                "array": true,
+                "null": false,
+                "values": [
+                  {
+                    "name": "securityData",
+                    "datatype": "SEQUENCE",
+                    "array": false,
+                    "null": false,
+                    "children": [
+                      {
+                        "name": "security",
+                        "datatype": "STRING",
+                        "array": false,
+                        "null": false,
+                        "value": "IBM US Equity"
+                      },
+                      {
+                        "name": "eidData",
+                        "datatype": "INT32",
+                        "array": true,
+                        "null": false,
+                        "values": []
+                      },
+                      {
+                        "name": "fieldExceptions",
+                        "datatype": "SEQUENCE",
+                        "array": true,
+                        "null": false,
+                        "values": []
+                      },
+                      {
+                        "name": "fieldData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "DVD_HIST",
+                            "datatype": "SEQUENCE",
+                            "array": true,
+                            "null": false,
+                            "values": [
+                              {
+                                "name": "DVD_HIST",
+                                "datatype": "SEQUENCE",
+                                "array": false,
+                                "null": false,
+                                "children": [
+                                  {
+                                    "name": "Declared Date",
+                                    "datatype": "DATE",
+                                    "array": false,
+                                    "null": false,
+                                    "value": {
+                                      "year": 2026,
+                                      "month": 4,
+                                      "day": 22,
+                                      "parts": [
+                                        "YEAR",
+                                        "MONTH",
+                                        "DAY_OF_MONTH"
+                                      ]
+                                    }
+                                  },
+                                  {
+                                    "name": "Ex-Date",
+                                    "datatype": "DATE",
+                                    "array": false,
+                                    "null": false,
+                                    "value": {
+                                      "year": 2026,
+                                      "month": 5,
+                                      "day": 8,
+                                      "parts": [
+                                        "YEAR",
+                                        "MONTH",
+                                        "DAY_OF_MONTH"
+                                      ]
+                                    }
+                                  },
+                                  {
+                                    "name": "Record Date",
+                                    "datatype": "DATE",
+                                    "array": false,
+                                    "null": false,
+                                    "value": {
+                                      "year": 2026,
+                                      "month": 5,
+                                      "day": 8,
+                                      "parts": [
+                                        "YEAR",
+                                        "MONTH",
+                                        "DAY_OF_MONTH"
+                                      ]
+                                    }
+                                  },
+                                  {
+                                    "name": "Payable Date",
+                                    "datatype": "DATE",
+                                    "array": false,
+                                    "null": false,
+                                    "value": {
+                                      "year": 2026,
+                                      "month": 6,
+                                      "day": 10,
+                                      "parts": [
+                                        "YEAR",
+                                        "MONTH",
+                                        "DAY_OF_MONTH"
+                                      ]
+                                    }
+                                  },
+                                  {
+                                    "name": "Dividend Amount",
+                                    "datatype": "FLOAT64",
+                                    "array": false,
+                                    "null": false,
+                                    "value": 1.1
+                                  },
+                                  {
+                                    "name": "Dividend Frequency",
+                                    "datatype": "STRING",
+                                    "array": false,
+                                    "null": false,
+                                    "value": "Quarter"
+                                  },
+                                  {
+                                    "name": "Dividend Type",
+                                    "datatype": "STRING",
+                                    "array": false,
+                                    "null": false,
+                                    "value": "Regular Cash"
+                                  }
+                                ]
+                              },
+                              {
+                                "name": "DVD_HIST",
+                                "datatype": "SEQUENCE",
+                                "array": false,
+                                "null": false,
+                                "children": [
+                                  {
+                                    "name": "Declared Date",
+                                    "datatype": "DATE",
+                                    "array": false,
+                                    "null": false,
+                                    "value": {
+                                      "year": 2026,
+                                      "month": 1,
+                                      "day": 28,
+                                      "parts": [
+                                        "YEAR",
+                                        "MONTH",
+                                        "DAY_OF_MONTH"
+                                      ]
+                                    }
+                                  },
+                                  {
+                                    "name": "Ex-Date",
+                                    "datatype": "DATE",
+                                    "array": false,
+                                    "null": false,
+                                    "value": {
+                                      "year": 2026,
+                                      "month": 2,
+                                      "day": 10,
+                                      "parts": [
+                                        "YEAR",
+                                        "MONTH",
+                                        "DAY_OF_MONTH"
+                                      ]
+                                    }
+                                  },
+                                  {
+                                    "name": "Record Date",
+                                    "datatype": "DATE",
+                                    "array": false,
+                                    "null": false,
+                                    "value": {
+                                      "year": 2026,
+                                      "month": 2,
+                                      "day": 10,
+                                      "parts": [
+                                        "YEAR",
+                                        "MONTH",
+                                        "DAY_OF_MONTH"
+                                      ]
+                                    }
+                                  },
+                                  {
+                                    "name": "Payable Date",
+                                    "datatype": "DATE",
+                                    "array": false,
+                                    "null": false,
+                                    "value": {
+                                      "year": 2026,
+                                      "month": 3,
+                                      "day": 10,
+                                      "parts": [
+                                        "YEAR",
+                                        "MONTH",
+                                        "DAY_OF_MONTH"
+                                      ]
+                                    }
+                                  },
+                                  {
+                                    "name": "Dividend Amount",
+                                    "datatype": "FLOAT64",
+                                    "array": false,
+                                    "null": false,
+                                    "value": 2.1
+                                  },
+                                  {
+                                    "name": "Dividend Frequency",
+                                    "datatype": "STRING",
+                                    "array": false,
+                                    "null": false,
+                                    "value": "Quarter"
+                                  },
+                                  {
+                                    "name": "Dividend Type",
+                                    "datatype": "STRING",
+                                    "array": false,
+                                    "null": false,
+                                    "value": "Regular Cash"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "name": "sequenceNumber",
+                        "datatype": "INT32",
+                        "array": false,
+                        "null": false,
+                        "value": 0
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

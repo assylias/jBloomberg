@@ -1,0 +1,76 @@
+{
+  "kind": "session",
+  "recordedAt": "2026-11-30T08:16:30.462180400Z",
+  "blpapiVersion": "3.26.10.1",
+  "sanitised": true,
+  "source": "automatic",
+  "events": [
+    {
+      "type": "SERVICE_STATUS",
+      "messages": [
+        {
+          "messageType": "ServiceOpenFailure",
+          "correlationSlot": "service",
+          "element": {
+            "name": "ServiceOpenFailure",
+            "datatype": "SEQUENCE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "serviceName",
+                "datatype": "STRING",
+                "array": false,
+                "null": false,
+                "value": "//blp/doesnotexist"
+              },
+              {
+                "name": "reason",
+                "datatype": "SEQUENCE",
+                "array": false,
+                "null": false,
+                "children": [
+                  {
+                    "name": "source",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "MetadataManager"
+                  },
+                  {
+                    "name": "errorCode",
+                    "datatype": "INT32",
+                    "array": false,
+                    "null": false,
+                    "value": 1
+                  },
+                  {
+                    "name": "category",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "UNCLASSIFIED"
+                  },
+                  {
+                    "name": "description",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "The request schema or service doesn't exist."
+                  },
+                  {
+                    "name": "subcategory",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": ""
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

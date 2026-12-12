@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ServiceDefinition name="blp.apiflds" version="1.0.0.0">
+    <service name="//blp/apiflds" version="1.0.0.0">
+        <operation name="FieldInfoRequest" serviceId="1">
+            <request>FieldInfoRequest</request>
+        </operation>
+        <operation name="FieldSearchRequest" serviceId="2">
+            <request>FieldSearchRequest</request>
+        </operation>
+    </service>
+    <schema>
+        <enumerationType name="Language" type="String">
+            <enumerator name="ENGLISH">
+                <value>
+                    <String>ENGLISH</String>
+                </value>
+            </enumerator>
+            <enumerator name="JAPANESE">
+                <value>
+                    <String>JAPANESE</String>
+                </value>
+            </enumerator>
+            <enumerator name="FRENCH">
+                <value>
+                    <String>FRENCH</String>
+                </value>
+            </enumerator>
+            <enumerator name="GERMAN">
+                <value>
+                    <String>GERMAN</String>
+                </value>
+            </enumerator>
+            <enumerator name="SPANISH">
+                <value>
+                    <String>SPANISH</String>
+                </value>
+            </enumerator>
+            <enumerator name="PORTUGUESE">
+                <value>
+                    <String>PORTUGUESE</String>
+                </value>
+            </enumerator>
+            <enumerator name="ITALIAN">
+                <value>
+                    <String>ITALIAN</String>
+                </value>
+            </enumerator>
+            <enumerator name="CHINESE_TRAD">
+                <value>
+                    <String>CHINESE_TRAD</String>
+                </value>
+            </enumerator>
+            <enumerator name="KOREAN">
+                <value>
+                    <String>KOREAN</String>
+                </value>
+            </enumerator>
+            <enumerator name="CHINESE_SIMP">
+                <value>
+                    <String>CHINESE_SIMP</String>
+                </value>
+            </enumerator>
+            <enumerator name="RUSSIAN">
+                <value>
+                    <String>RUSSIAN</String>
+                </value>
+            </enumerator>
+        </enumerationType>
+        <sequenceType name="FieldInfoRequest">
+            <element name="id" type="String" minOccurs="0" maxOccurs="unbounded"/>
+            <element name="returnFieldDocumentation" type="Boolean" minOccurs="1" maxOccurs="1"/>
+            <element name="properties" type="String" minOccurs="0" maxOccurs="unbounded"/>
+            <element name="language" type="Language" minOccurs="0" maxOccurs="1"/>
+        </sequenceType>
+        <enumerationType name="ProductType" type="String">
+            <enumerator name="All">
+                <value>
+                    <String>All</String>
+                </value>
+            </enumerator>
+            <enumerator name="Govt">
+                <value>
+                    <String>Govt</String>
+                </value>
+            </enumerator>
+            <enumerator name="Corp">
+                <value>
+                    <String>Corp</String>
+                </value>
+            </enumerator>
+            <enumerator name="Mtge">
+                <value>
+                    <String>Mtge</String>
+                </value>
+            </enumerator>
+            <enumerator name="M-Mkt">
+                <value>
+                    <String>M-Mkt</String>
+                </value>
+            </enumerator>
+            <enumerator name="Muni">
+                <value>
+                    <String>Muni</String>
+                </value>
+            </enumerator>
+            <enumerator name="Pfd">
+                <value>
+                    <String>Pfd</String>
+                </value>
+            </enumerator>
+            <enumerator name="Equity">
+                <value>
+                    <String>Equity</String>
+                </value>
+            </enumerator>
+            <enumerator name="Cmdty">
+                <value>
+                    <String>Cmdty</String>
+                </value>
+            </enumerator>
+            <enumerator name="Index">
+                <value>
+                    <String>Index</String>
+                </value>
+            </enumerator>
+            <enumerator name="Curncy">
+                <value>
+                    <String>Curncy</String>
+                </value>
+            </enumerator>
+        </enumerationType>
+        <enumerationType name="FieldType" type="String">
+            <enumerator name="All">
+                <value>
+                    <String>All</String>
+                </value>
+            </enumerator>
+            <enumerator name="RealTime">
+                <value>
+                    <String>RealTime</String>
+                </value>
+            </enumerator>
+            <enumerator name="Static">
+                <value>
+                    <String>Static</String>
+                </value>
+            </enumerator>
+        </enumerationType>
+        <enumerationType name="BpsRequirement" type="String">
+            <enumerator name="All">
+                <value>
+                    <String>All</String>
+                </value>
+            </enumerator>
+            <enumerator name="BPS">
+                <value>
+                    <String>BPS</String>
+                </value>
+            </enumerator>
+            <enumerator name="NoBPS">
+                <value>
+                    <String>NoBPS</String>
+                </value>
+            </enumerator>
+        </enumerationType>
+        <sequenceType name="Criteria">
+            <element name="category" type="String" minOccurs="0" maxOccurs="unbounded"/>
+            <element name="productType" type="ProductType" minOccurs="1" maxOccurs="1"/>
+            <element name="fieldType" type="FieldType" minOccurs="1" maxOccurs="1"/>
+            <element name="bpsRequirement" type="BpsRequirement" minOccurs="1" maxOccurs="1"/>
+        </sequenceType>
+        <sequenceType name="FieldSearchRequest">
+            <element name="searchSpec" type="String" minOccurs="1" maxOccurs="1"/>
+            <element name="include" type="Criteria" minOccurs="0" maxOccurs="1"/>
+            <element name="exclude" type="Criteria" minOccurs="0" maxOccurs="1"/>
+            <element name="returnFieldDocumentation" type="Boolean" minOccurs="1" maxOccurs="1"/>
+            <element name="properties" type="String" minOccurs="0" maxOccurs="unbounded"/>
+            <element name="language" type="Language" minOccurs="0" maxOccurs="1"/>
+        </sequenceType>
+    </schema>
+</ServiceDefinition>

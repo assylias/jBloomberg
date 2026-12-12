@@ -1,0 +1,228 @@
+{
+  "kind": "request",
+  "operation": "ReferenceDataRequest",
+  "service": "//blp/refdata",
+  "key": {
+    "text": "ReferenceDataRequest\nservice: //blp/refdata\nidentity: session\nsecurities[0] = IBM US Equity\nsecurities[1] = SIE GY Equity\nsecurities[2] = XXX\nfields[0] = PX_LAST\n",
+    "hash": "7d52ac4af7837ff1fea84e9afd00a9bc456d64c707aa61d248eec54e8b1e6072"
+  },
+  "recordedAt": "2026-11-29T03:07:53.671489500Z",
+  "blpapiVersion": "3.26.10.1",
+  "sanitised": true,
+  "source": "automatic",
+  "events": [
+    {
+      "type": "RESPONSE",
+      "messages": [
+        {
+          "messageType": "ReferenceDataResponse",
+          "correlationSlot": "request",
+          "element": {
+            "name": "ReferenceDataResponse",
+            "datatype": "CHOICE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "securityData",
+                "datatype": "SEQUENCE",
+                "array": true,
+                "null": false,
+                "values": [
+                  {
+                    "name": "securityData",
+                    "datatype": "SEQUENCE",
+                    "array": false,
+                    "null": false,
+                    "children": [
+                      {
+                        "name": "security",
+                        "datatype": "STRING",
+                        "array": false,
+                        "null": false,
+                        "value": "IBM US Equity"
+                      },
+                      {
+                        "name": "eidData",
+                        "datatype": "INT32",
+                        "array": true,
+                        "null": false,
+                        "values": []
+                      },
+                      {
+                        "name": "fieldExceptions",
+                        "datatype": "SEQUENCE",
+                        "array": true,
+                        "null": false,
+                        "values": []
+                      },
+                      {
+                        "name": "fieldData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "PX_LAST",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          }
+                        ]
+                      },
+                      {
+                        "name": "sequenceNumber",
+                        "datatype": "INT32",
+                        "array": false,
+                        "null": false,
+                        "value": 0
+                      }
+                    ]
+                  },
+                  {
+                    "name": "securityData",
+                    "datatype": "SEQUENCE",
+                    "array": false,
+                    "null": false,
+                    "children": [
+                      {
+                        "name": "security",
+                        "datatype": "STRING",
+                        "array": false,
+                        "null": false,
+                        "value": "SIE GY Equity"
+                      },
+                      {
+                        "name": "eidData",
+                        "datatype": "INT32",
+                        "array": true,
+                        "null": false,
+                        "values": []
+                      },
+                      {
+                        "name": "fieldExceptions",
+                        "datatype": "SEQUENCE",
+                        "array": true,
+                        "null": false,
+                        "values": []
+                      },
+                      {
+                        "name": "fieldData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "PX_LAST",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 2.1
+                          }
+                        ]
+                      },
+                      {
+                        "name": "sequenceNumber",
+                        "datatype": "INT32",
+                        "array": false,
+                        "null": false,
+                        "value": 1
+                      }
+                    ]
+                  },
+                  {
+                    "name": "securityData",
+                    "datatype": "SEQUENCE",
+                    "array": false,
+                    "null": false,
+                    "children": [
+                      {
+                        "name": "security",
+                        "datatype": "STRING",
+                        "array": false,
+                        "null": false,
+                        "value": "XXX"
+                      },
+                      {
+                        "name": "eidData",
+                        "datatype": "INT32",
+                        "array": true,
+                        "null": false,
+                        "values": []
+                      },
+                      {
+                        "name": "fieldExceptions",
+                        "datatype": "SEQUENCE",
+                        "array": true,
+                        "null": false,
+                        "values": []
+                      },
+                      {
+                        "name": "fieldData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": []
+                      },
+                      {
+                        "name": "securityError",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "source",
+                            "datatype": "STRING",
+                            "array": false,
+                            "null": false,
+                            "value": "SERVICE"
+                          },
+                          {
+                            "name": "code",
+                            "datatype": "INT32",
+                            "array": false,
+                            "null": false,
+                            "value": 43
+                          },
+                          {
+                            "name": "category",
+                            "datatype": "STRING",
+                            "array": false,
+                            "null": false,
+                            "value": "BAD_SEC"
+                          },
+                          {
+                            "name": "message",
+                            "datatype": "STRING",
+                            "array": false,
+                            "null": false,
+                            "value": "Unknown/Invalid Security  [nid:NODE]"
+                          },
+                          {
+                            "name": "subcategory",
+                            "datatype": "STRING",
+                            "array": false,
+                            "null": false,
+                            "value": "INVALID_SECURITY"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "sequenceNumber",
+                        "datatype": "INT32",
+                        "array": false,
+                        "null": false,
+                        "value": 2
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

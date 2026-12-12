@@ -1,0 +1,127 @@
+{
+  "kind": "request",
+  "operation": "FieldInfoRequest",
+  "service": "//blp/apiflds",
+  "key": {
+    "text": "FieldInfoRequest\nservice: //blp/apiflds\nidentity: session\nid[0] = DVD_HIST\nreturnFieldDocumentation = false\n",
+    "hash": "ae7a47c1e4559fe483d580a553b1e061afff8d153fd96cbcdc4525336453c292"
+  },
+  "recordedAt": "2026-11-29T03:08:09.835740700Z",
+  "blpapiVersion": "3.26.10.1",
+  "sanitised": true,
+  "source": "automatic",
+  "events": [
+    {
+      "type": "RESPONSE",
+      "messages": [
+        {
+          "messageType": "fieldResponse",
+          "correlationSlot": "request",
+          "element": {
+            "name": "fieldResponse",
+            "datatype": "CHOICE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "fieldData",
+                "datatype": "SEQUENCE",
+                "array": true,
+                "null": false,
+                "values": [
+                  {
+                    "name": "fieldData",
+                    "datatype": "SEQUENCE",
+                    "array": false,
+                    "null": false,
+                    "children": [
+                      {
+                        "name": "id",
+                        "datatype": "STRING",
+                        "array": false,
+                        "null": false,
+                        "value": "DV029"
+                      },
+                      {
+                        "name": "fieldInfo",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "mnemonic",
+                            "datatype": "STRING",
+                            "array": false,
+                            "null": false,
+                            "value": "DVD_HIST"
+                          },
+                          {
+                            "name": "description",
+                            "datatype": "STRING",
+                            "array": false,
+                            "null": false,
+                            "value": "Dividend History - Cash"
+                          },
+                          {
+                            "name": "categoryName",
+                            "datatype": "STRING",
+                            "array": true,
+                            "null": false,
+                            "values": []
+                          },
+                          {
+                            "name": "property",
+                            "datatype": "SEQUENCE",
+                            "array": true,
+                            "null": false,
+                            "values": []
+                          },
+                          {
+                            "name": "overrides",
+                            "datatype": "STRING",
+                            "array": true,
+                            "null": false,
+                            "values": [
+                              {
+                                "name": "overrides",
+                                "datatype": "STRING",
+                                "array": false,
+                                "null": false,
+                                "value": "DV003"
+                              },
+                              {
+                                "name": "overrides",
+                                "datatype": "STRING",
+                                "array": false,
+                                "null": false,
+                                "value": "DV004"
+                              }
+                            ]
+                          },
+                          {
+                            "name": "datatype",
+                            "datatype": "ENUMERATION",
+                            "array": false,
+                            "null": false,
+                            "value": "String"
+                          },
+                          {
+                            "name": "ftype",
+                            "datatype": "ENUMERATION",
+                            "array": false,
+                            "null": false,
+                            "value": "BulkFormat"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

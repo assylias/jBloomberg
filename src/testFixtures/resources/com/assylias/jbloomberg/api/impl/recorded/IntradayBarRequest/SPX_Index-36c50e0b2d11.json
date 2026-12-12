@@ -1,0 +1,54 @@
+{
+  "kind": "request",
+  "operation": "IntradayBarRequest",
+  "service": "//blp/refdata",
+  "key": {
+    "text": "IntradayBarRequest\nservice: //blp/refdata\nidentity: session\nsecurity = SPX Index\neventType = TRADE\nstartDateTime = 2026-08-29T00:00:00.000000000+00:00\nendDateTime = 2026-08-30T00:00:00.000000000+00:00\ninterval = 60\ngapFillInitialBar = false\nadjustmentNormal = false\nadjustmentAbnormal = false\nadjustmentSplit = false\nadjustmentFollowDPDF = true\n",
+    "hash": "36c50e0b2d11672e46e76e210dce7017346e36ca2b47118d210de3424193b4fd"
+  },
+  "recordedAt": "2026-11-29T03:32:43.661801900Z",
+  "blpapiVersion": "3.26.10.1",
+  "sanitised": true,
+  "source": "automatic",
+  "events": [
+    {
+      "type": "RESPONSE",
+      "messages": [
+        {
+          "messageType": "IntradayBarResponse",
+          "correlationSlot": "request",
+          "element": {
+            "name": "IntradayBarResponse",
+            "datatype": "CHOICE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "barData",
+                "datatype": "SEQUENCE",
+                "array": false,
+                "null": false,
+                "children": [
+                  {
+                    "name": "eidData",
+                    "datatype": "INT32",
+                    "array": true,
+                    "null": false,
+                    "values": []
+                  },
+                  {
+                    "name": "barTickData",
+                    "datatype": "SEQUENCE",
+                    "array": true,
+                    "null": false,
+                    "values": []
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

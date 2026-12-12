@@ -1,0 +1,54 @@
+{
+  "kind": "request",
+  "operation": "IntradayTickRequest",
+  "service": "//blp/refdata",
+  "key": {
+    "text": "IntradayTickRequest\nservice: //blp/refdata\nidentity: session\nsecurity = EUR Curncy\nstartDateTime = 2026-11-25T14:00:00.000000000+00:00\nendDateTime = 2026-11-25T14:00:05.000000000+00:00\neventTypes[0] = MID_PRICE\nincludeConditionCodes = false\nincludeExchangeCodes = false\n",
+    "hash": "e34dd38d719aee0952a4b24581deae01f65d8714aa3024ac49f4906d092351da"
+  },
+  "recordedAt": "2026-11-29T03:32:49.310204300Z",
+  "blpapiVersion": "3.26.10.1",
+  "sanitised": true,
+  "source": "automatic",
+  "events": [
+    {
+      "type": "RESPONSE",
+      "messages": [
+        {
+          "messageType": "IntradayTickResponse",
+          "correlationSlot": "request",
+          "element": {
+            "name": "IntradayTickResponse",
+            "datatype": "CHOICE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "tickData",
+                "datatype": "SEQUENCE",
+                "array": false,
+                "null": false,
+                "children": [
+                  {
+                    "name": "eidData",
+                    "datatype": "INT32",
+                    "array": true,
+                    "null": false,
+                    "values": []
+                  },
+                  {
+                    "name": "tickData",
+                    "datatype": "SEQUENCE",
+                    "array": true,
+                    "null": false,
+                    "values": []
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

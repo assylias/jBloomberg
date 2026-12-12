@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ServiceDefinition name="blp.instruments" version="1.0.0.0">
+    <service name="//blp/instruments" version="1.0.0.0">
+        <operation name="instrumentListRequest" serviceId="1">
+            <request>InstrumentListRequest</request>
+        </operation>
+    </service>
+    <schema>
+        <enumerationType name="YellowKeyFilter" type="String">
+            <enumerator name="YK_FILTER_NONE">
+                <value>
+                    <String>YK_FILTER_NONE</String>
+                </value>
+            </enumerator>
+            <enumerator name="YK_FILTER_CMDT">
+                <value>
+                    <String>YK_FILTER_CMDT</String>
+                </value>
+            </enumerator>
+            <enumerator name="YK_FILTER_EQTY">
+                <value>
+                    <String>YK_FILTER_EQTY</String>
+                </value>
+            </enumerator>
+            <enumerator name="YK_FILTER_MUNI">
+                <value>
+                    <String>YK_FILTER_MUNI</String>
+                </value>
+            </enumerator>
+            <enumerator name="YK_FILTER_PRFD">
+                <value>
+                    <String>YK_FILTER_PRFD</String>
+                </value>
+            </enumerator>
+            <enumerator name="YK_FILTER_CLNT">
+                <value>
+                    <String>YK_FILTER_CLNT</String>
+                </value>
+            </enumerator>
+            <enumerator name="YK_FILTER_MMKT">
+                <value>
+                    <String>YK_FILTER_MMKT</String>
+                </value>
+            </enumerator>
+            <enumerator name="YK_FILTER_GOVT">
+                <value>
+                    <String>YK_FILTER_GOVT</String>
+                </value>
+            </enumerator>
+            <enumerator name="YK_FILTER_CORP">
+                <value>
+                    <String>YK_FILTER_CORP</String>
+                </value>
+            </enumerator>
+            <enumerator name="YK_FILTER_INDX">
+                <value>
+                    <String>YK_FILTER_INDX</String>
+                </value>
+            </enumerator>
+            <enumerator name="YK_FILTER_CURR">
+                <value>
+                    <String>YK_FILTER_CURR</String>
+                </value>
+            </enumerator>
+            <enumerator name="YK_FILTER_MTGE">
+                <value>
+                    <String>YK_FILTER_MTGE</String>
+                </value>
+            </enumerator>
+        </enumerationType>
+        <enumerationType name="LanguageOverride" type="String">
+            <enumerator name="LANG_OVERRIDE_NONE">
+                <value>
+                    <String>LANG_OVERRIDE_NONE</String>
+                </value>
+            </enumerator>
+            <enumerator name="LANG_OVERRIDE_ENGLISH">
+                <value>
+                    <String>LANG_OVERRIDE_ENGLISH</String>
+                </value>
+            </enumerator>
+            <enumerator name="LANG_OVERRIDE_KANJI">
+                <value>
+                    <String>LANG_OVERRIDE_KANJI</String>
+                </value>
+            </enumerator>
+            <enumerator name="LANG_OVERRIDE_FRENCH">
+                <value>
+                    <String>LANG_OVERRIDE_FRENCH</String>
+                </value>
+            </enumerator>
+            <enumerator name="LANG_OVERRIDE_GERMAN">
+                <value>
+                    <String>LANG_OVERRIDE_GERMAN</String>
+                </value>
+            </enumerator>
+            <enumerator name="LANG_OVERRIDE_SPANISH">
+                <value>
+                    <String>LANG_OVERRIDE_SPANISH</String>
+                </value>
+            </enumerator>
+            <enumerator name="LANG_OVERRIDE_PORTUGUESE">
+                <value>
+                    <String>LANG_OVERRIDE_PORTUGUESE</String>
+                </value>
+            </enumerator>
+            <enumerator name="LANG_OVERRIDE_ITALIAN">
+                <value>
+                    <String>LANG_OVERRIDE_ITALIAN</String>
+                </value>
+            </enumerator>
+            <enumerator name="LANG_OVERRIDE_CHINESE_TRAD">
+                <value>
+                    <String>LANG_OVERRIDE_CHINESE_TRAD</String>
+                </value>
+            </enumerator>
+            <enumerator name="LANG_OVERRIDE_KOREAN">
+                <value>
+                    <String>LANG_OVERRIDE_KOREAN</String>
+                </value>
+            </enumerator>
+            <enumerator name="LANG_OVERRIDE_CHINESE_SIMP">
+                <value>
+                    <String>LANG_OVERRIDE_CHINESE_SIMP</String>
+                </value>
+            </enumerator>
+            <enumerator name="LANG_OVERRIDE_NONE_1">
+                <value>
+                    <String>LANG_OVERRIDE_NONE_1</String>
+                </value>
+            </enumerator>
+            <enumerator name="LANG_OVERRIDE_NONE_2">
+                <value>
+                    <String>LANG_OVERRIDE_NONE_2</String>
+                </value>
+            </enumerator>
+            <enumerator name="LANG_OVERRIDE_NONE_3">
+                <value>
+                    <String>LANG_OVERRIDE_NONE_3</String>
+                </value>
+            </enumerator>
+            <enumerator name="LANG_OVERRIDE_NONE_4">
+                <value>
+                    <String>LANG_OVERRIDE_NONE_4</String>
+                </value>
+            </enumerator>
+            <enumerator name="LANG_OVERRIDE_NONE_5">
+                <value>
+                    <String>LANG_OVERRIDE_NONE_5</String>
+                </value>
+            </enumerator>
+            <enumerator name="LANG_OVERRIDE_RUSSIAN">
+                <value>
+                    <String>LANG_OVERRIDE_RUSSIAN</String>
+                </value>
+            </enumerator>
+        </enumerationType>
+        <sequenceType name="InstrumentListRequest">
+            <element name="query" type="String" minOccurs="1" maxOccurs="1"/>
+            <element name="yellowKeyFilter" type="YellowKeyFilter" minOccurs="1" maxOccurs="1"/>
+            <element name="languageOverride" type="LanguageOverride" minOccurs="1" maxOccurs="1"/>
+            <element name="maxResults" type="Int32" minOccurs="1" maxOccurs="1"/>
+        </sequenceType>
+    </schema>
+</ServiceDefinition>

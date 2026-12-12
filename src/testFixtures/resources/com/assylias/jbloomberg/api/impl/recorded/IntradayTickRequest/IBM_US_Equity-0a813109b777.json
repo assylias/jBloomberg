@@ -1,0 +1,383 @@
+{
+  "kind": "request",
+  "operation": "IntradayTickRequest",
+  "service": "//blp/refdata",
+  "key": {
+    "text": "IntradayTickRequest\nservice: //blp/refdata\nidentity: session\nsecurity = IBM US Equity\nstartDateTime = 2026-09-03T14:00:00.000000000+00:00\nendDateTime = 2026-09-03T14:00:30.000000000+00:00\neventTypes[0] = TRADE\nincludeConditionCodes = true\nincludeExchangeCodes = true\n",
+    "hash": "0a813109b7777d699537fdea3e92cb3a07ea8182457012ecfc67605e6fbc3a40"
+  },
+  "recordedAt": "2026-11-29T03:32:41.638187800Z",
+  "blpapiVersion": "3.26.10.1",
+  "sanitised": true,
+  "source": "automatic",
+  "events": [
+    {
+      "type": "RESPONSE",
+      "messages": [
+        {
+          "messageType": "IntradayTickResponse",
+          "correlationSlot": "request",
+          "element": {
+            "name": "IntradayTickResponse",
+            "datatype": "CHOICE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "tickData",
+                "datatype": "SEQUENCE",
+                "array": false,
+                "null": false,
+                "children": [
+                  {
+                    "name": "eidData",
+                    "datatype": "INT32",
+                    "array": true,
+                    "null": false,
+                    "values": []
+                  },
+                  {
+                    "name": "tickData",
+                    "datatype": "SEQUENCE",
+                    "array": true,
+                    "null": false,
+                    "values": [
+                      {
+                        "name": "tickData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "time",
+                            "datatype": "DATETIME",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2026,
+                              "month": 9,
+                              "day": 3,
+                              "hour": 14,
+                              "minute": 0,
+                              "second": 8,
+                              "picosecond": 145215000000,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH",
+                                "HOUR",
+                                "MINUTE",
+                                "SECOND",
+                                "PICOSECOND"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "type",
+                            "datatype": "ENUMERATION",
+                            "array": false,
+                            "null": false,
+                            "value": "TRADE"
+                          },
+                          {
+                            "name": "value",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          },
+                          {
+                            "name": "size",
+                            "datatype": "INT32",
+                            "array": false,
+                            "null": false,
+                            "value": 100
+                          },
+                          {
+                            "name": "conditionCodes",
+                            "datatype": "STRING",
+                            "array": false,
+                            "null": false,
+                            "value": "R6,IS"
+                          },
+                          {
+                            "name": "exchangeCode",
+                            "datatype": "STRING",
+                            "array": false,
+                            "null": false,
+                            "value": "P"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "tickData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "time",
+                            "datatype": "DATETIME",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2026,
+                              "month": 9,
+                              "day": 3,
+                              "hour": 14,
+                              "minute": 0,
+                              "second": 8,
+                              "picosecond": 145218000000,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH",
+                                "HOUR",
+                                "MINUTE",
+                                "SECOND",
+                                "PICOSECOND"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "type",
+                            "datatype": "ENUMERATION",
+                            "array": false,
+                            "null": false,
+                            "value": "TRADE"
+                          },
+                          {
+                            "name": "value",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          },
+                          {
+                            "name": "size",
+                            "datatype": "INT32",
+                            "array": false,
+                            "null": false,
+                            "value": 101
+                          },
+                          {
+                            "name": "conditionCodes",
+                            "datatype": "STRING",
+                            "array": false,
+                            "null": false,
+                            "value": "R6,IS"
+                          },
+                          {
+                            "name": "exchangeCode",
+                            "datatype": "STRING",
+                            "array": false,
+                            "null": false,
+                            "value": "N"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "tickData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "time",
+                            "datatype": "DATETIME",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2026,
+                              "month": 9,
+                              "day": 3,
+                              "hour": 14,
+                              "minute": 0,
+                              "second": 21,
+                              "picosecond": 566811000000,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH",
+                                "HOUR",
+                                "MINUTE",
+                                "SECOND",
+                                "PICOSECOND"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "type",
+                            "datatype": "ENUMERATION",
+                            "array": false,
+                            "null": false,
+                            "value": "TRADE"
+                          },
+                          {
+                            "name": "value",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 2.1
+                          },
+                          {
+                            "name": "size",
+                            "datatype": "INT32",
+                            "array": false,
+                            "null": false,
+                            "value": 100
+                          },
+                          {
+                            "name": "conditionCodes",
+                            "datatype": "STRING",
+                            "array": false,
+                            "null": false,
+                            "value": "R6,IS"
+                          },
+                          {
+                            "name": "exchangeCode",
+                            "datatype": "STRING",
+                            "array": false,
+                            "null": false,
+                            "value": "N"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "tickData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "time",
+                            "datatype": "DATETIME",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2026,
+                              "month": 9,
+                              "day": 3,
+                              "hour": 14,
+                              "minute": 0,
+                              "second": 21,
+                              "picosecond": 566838000000,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH",
+                                "HOUR",
+                                "MINUTE",
+                                "SECOND",
+                                "PICOSECOND"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "type",
+                            "datatype": "ENUMERATION",
+                            "array": false,
+                            "null": false,
+                            "value": "TRADE"
+                          },
+                          {
+                            "name": "value",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 3.1
+                          },
+                          {
+                            "name": "size",
+                            "datatype": "INT32",
+                            "array": false,
+                            "null": false,
+                            "value": 100
+                          },
+                          {
+                            "name": "exchangeCode",
+                            "datatype": "STRING",
+                            "array": false,
+                            "null": false,
+                            "value": "N"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "tickData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "time",
+                            "datatype": "DATETIME",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2026,
+                              "month": 9,
+                              "day": 3,
+                              "hour": 14,
+                              "minute": 0,
+                              "second": 22,
+                              "picosecond": 556407000000,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH",
+                                "HOUR",
+                                "MINUTE",
+                                "SECOND",
+                                "PICOSECOND"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "type",
+                            "datatype": "ENUMERATION",
+                            "array": false,
+                            "null": false,
+                            "value": "TRADE"
+                          },
+                          {
+                            "name": "value",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 3.1
+                          },
+                          {
+                            "name": "size",
+                            "datatype": "INT32",
+                            "array": false,
+                            "null": false,
+                            "value": 100
+                          },
+                          {
+                            "name": "conditionCodes",
+                            "datatype": "STRING",
+                            "array": false,
+                            "null": false,
+                            "value": "T"
+                          },
+                          {
+                            "name": "exchangeCode",
+                            "datatype": "STRING",
+                            "array": false,
+                            "null": false,
+                            "value": "D"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

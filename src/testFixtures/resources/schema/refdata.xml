@@ -1,0 +1,333 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ServiceDefinition name="blp.refdata" version="1.0.0.0">
+    <service name="//blp/refdata" version="1.0.0.0" authorizationService="//blp/apiauth">
+        <operation name="ReferenceDataRequest" serviceId="1">
+            <request>ReferenceDataRequest</request>
+        </operation>
+        <operation name="HistoricalDataRequest" serviceId="2">
+            <request>HistoricalDataRequest</request>
+        </operation>
+        <operation name="IntradayBarRequest" serviceId="3">
+            <request>IntradayBarRequest</request>
+        </operation>
+        <operation name="IntradayTickRequest" serviceId="4">
+            <request>IntradayTickRequest</request>
+        </operation>
+    </service>
+    <schema>
+        <sequenceType name="FieldOverride">
+            <element name="fieldId" type="String" minOccurs="1" maxOccurs="1"/>
+            <element name="value" type="String" minOccurs="1" maxOccurs="1"/>
+        </sequenceType>
+        <sequenceType name="FieldOverrideRow">
+            <element name="value" type="String" minOccurs="0" maxOccurs="unbounded"/>
+        </sequenceType>
+        <sequenceType name="FieldOverrideTable">
+            <element name="fieldId" type="String" minOccurs="1" maxOccurs="1"/>
+            <element name="row" type="FieldOverrideRow" minOccurs="0" maxOccurs="unbounded"/>
+        </sequenceType>
+        <sequenceType name="GfutOption">
+            <element name="includeSerialContracts" type="Boolean" minOccurs="0" maxOccurs="1"/>
+        </sequenceType>
+        <sequenceType name="ReferenceDataRequest">
+            <element name="securities" type="String" minOccurs="0" maxOccurs="unbounded"/>
+            <element name="fields" type="String" minOccurs="0" maxOccurs="unbounded"/>
+            <element name="overrides" type="FieldOverride" minOccurs="0" maxOccurs="unbounded"/>
+            <element name="returnEids" type="Boolean" minOccurs="0" maxOccurs="1"/>
+            <element name="returnFormattedValue" type="Boolean" minOccurs="0" maxOccurs="1"/>
+            <element name="startSequenceNumber" type="Int32" minOccurs="0" maxOccurs="1"/>
+            <element name="useUTCTime" type="Boolean" minOccurs="0" maxOccurs="1"/>
+            <element name="forcedDelay" type="Boolean" minOccurs="0" maxOccurs="1"/>
+            <element name="tableOverrides" type="FieldOverrideTable" minOccurs="0" maxOccurs="unbounded"/>
+            <element name="returnNullValue" type="Boolean" minOccurs="0" maxOccurs="1"/>
+            <element name="gfutOption" type="GfutOption" minOccurs="0" maxOccurs="1"/>
+            <element name="querySnapshot" type="Boolean" minOccurs="0" maxOccurs="1"/>
+        </sequenceType>
+        <enumerationType name="PeriodicityAdjustmentType" type="String">
+            <enumerator name="ACTUAL">
+                <value>
+                    <String>ACTUAL</String>
+                </value>
+            </enumerator>
+            <enumerator name="CALENDAR">
+                <value>
+                    <String>CALENDAR</String>
+                </value>
+            </enumerator>
+            <enumerator name="FISCAL">
+                <value>
+                    <String>FISCAL</String>
+                </value>
+            </enumerator>
+        </enumerationType>
+        <enumerationType name="PeriodicitySelectionType" type="String">
+            <enumerator name="DAILY">
+                <value>
+                    <String>DAILY</String>
+                </value>
+            </enumerator>
+            <enumerator name="WEEKLY">
+                <value>
+                    <String>WEEKLY</String>
+                </value>
+            </enumerator>
+            <enumerator name="MONTHLY">
+                <value>
+                    <String>MONTHLY</String>
+                </value>
+            </enumerator>
+            <enumerator name="QUARTERLY">
+                <value>
+                    <String>QUARTERLY</String>
+                </value>
+            </enumerator>
+            <enumerator name="SEMI_ANNUALLY">
+                <value>
+                    <String>SEMI_ANNUALLY</String>
+                </value>
+            </enumerator>
+            <enumerator name="YEARLY">
+                <value>
+                    <String>YEARLY</String>
+                </value>
+            </enumerator>
+        </enumerationType>
+        <enumerationType name="OverrideOption" type="String">
+            <enumerator name="OVERRIDE_OPTION_CLOSE">
+                <value>
+                    <String>OVERRIDE_OPTION_CLOSE</String>
+                </value>
+            </enumerator>
+            <enumerator name="OVERRIDE_OPTION_GPA">
+                <value>
+                    <String>OVERRIDE_OPTION_GPA</String>
+                </value>
+            </enumerator>
+        </enumerationType>
+        <enumerationType name="PricingOption" type="String">
+            <enumerator name="PRICING_OPTION_PRICE">
+                <value>
+                    <String>PRICING_OPTION_PRICE</String>
+                </value>
+            </enumerator>
+            <enumerator name="PRICING_OPTION_YIELD">
+                <value>
+                    <String>PRICING_OPTION_YIELD</String>
+                </value>
+            </enumerator>
+        </enumerationType>
+        <enumerationType name="NonTradingDayFillOption" type="String">
+            <enumerator name="NON_TRADING_WEEKDAYS">
+                <value>
+                    <String>NON_TRADING_WEEKDAYS</String>
+                </value>
+            </enumerator>
+            <enumerator name="ALL_CALENDAR_DAYS">
+                <value>
+                    <String>ALL_CALENDAR_DAYS</String>
+                </value>
+            </enumerator>
+            <enumerator name="ACTIVE_DAYS_ONLY">
+                <value>
+                    <String>ACTIVE_DAYS_ONLY</String>
+                </value>
+            </enumerator>
+        </enumerationType>
+        <enumerationType name="NonTradingDayFillMethod" type="String">
+            <enumerator name="PREVIOUS_VALUE">
+                <value>
+                    <String>PREVIOUS_VALUE</String>
+                </value>
+            </enumerator>
+            <enumerator name="NIL_VALUE">
+                <value>
+                    <String>NIL_VALUE</String>
+                </value>
+            </enumerator>
+            <enumerator name="NEXTDAY_VALUE">
+                <value>
+                    <String>NEXTDAY_VALUE</String>
+                </value>
+            </enumerator>
+        </enumerationType>
+        <enumerationType name="CalendarOverridesOperationType" type="String">
+            <enumerator name="CDR_AND">
+                <value>
+                    <String>CDR_AND</String>
+                </value>
+            </enumerator>
+            <enumerator name="CDR_OR">
+                <value>
+                    <String>CDR_OR</String>
+                </value>
+            </enumerator>
+        </enumerationType>
+        <sequenceType name="CalendarOverridesInfo">
+            <element name="calendarOverrides" type="String" minOccurs="0" maxOccurs="unbounded"/>
+            <element name="calendarOverridesOperation" type="CalendarOverridesOperationType" minOccurs="0" maxOccurs="1"/>
+        </sequenceType>
+        <sequenceType name="HistoricalDataRequest">
+            <element name="securities" type="String" minOccurs="0" maxOccurs="unbounded"/>
+            <element name="fields" type="String" minOccurs="0" maxOccurs="unbounded"/>
+            <element name="startDate" type="String" minOccurs="1" maxOccurs="1"/>
+            <element name="endDate" type="String" minOccurs="1" maxOccurs="1"/>
+            <element name="periodicityAdjustment" type="PeriodicityAdjustmentType" minOccurs="0" maxOccurs="1"/>
+            <element name="periodicitySelection" type="PeriodicitySelectionType" minOccurs="0" maxOccurs="1"/>
+            <element name="currency" type="String" minOccurs="0" maxOccurs="1"/>
+            <element name="overrideOption" type="OverrideOption" minOccurs="0" maxOccurs="1"/>
+            <element name="pricingOption" type="PricingOption" minOccurs="0" maxOccurs="1"/>
+            <element name="nonTradingDayFillOption" type="NonTradingDayFillOption" minOccurs="0" maxOccurs="1"/>
+            <element name="nonTradingDayFillMethod" type="NonTradingDayFillMethod" minOccurs="0" maxOccurs="1"/>
+            <element name="maxDataPoints" type="Int32" minOccurs="0" maxOccurs="1"/>
+            <element name="returnRelativeDate" type="Boolean" minOccurs="1" maxOccurs="1"/>
+            <element name="returnEids" type="Boolean" minOccurs="0" maxOccurs="1"/>
+            <element name="overrides" type="FieldOverride" minOccurs="0" maxOccurs="unbounded"/>
+            <element name="startSequenceNumber" type="Int32" minOccurs="0" maxOccurs="1"/>
+            <element name="adjustmentNormal" type="Boolean" minOccurs="0" maxOccurs="1"/>
+            <element name="adjustmentAbnormal" type="Boolean" minOccurs="0" maxOccurs="1"/>
+            <element name="adjustmentSplit" type="Boolean" minOccurs="0" maxOccurs="1"/>
+            <element name="adjustmentFollowDPDF" type="Boolean" minOccurs="0" maxOccurs="1"/>
+            <element name="calendarCodeOverride" type="String" minOccurs="0" maxOccurs="1"/>
+            <element name="calendarOverridesInfo" type="CalendarOverridesInfo" minOccurs="0" maxOccurs="1"/>
+            <element name="forcedDelay" type="Boolean" minOccurs="0" maxOccurs="1"/>
+            <element name="returnDataIndicator" type="Boolean" minOccurs="0" maxOccurs="1"/>
+            <element name="returnFundamentalPeriodicDateFormat" type="Boolean" minOccurs="0" maxOccurs="1"/>
+        </sequenceType>
+        <enumerationType name="EventType" type="String">
+            <enumerator name="TRADE">
+                <value>
+                    <String>TRADE</String>
+                </value>
+            </enumerator>
+            <enumerator name="BID">
+                <value>
+                    <String>BID</String>
+                </value>
+            </enumerator>
+            <enumerator name="ASK">
+                <value>
+                    <String>ASK</String>
+                </value>
+            </enumerator>
+            <enumerator name="BID_BEST">
+                <value>
+                    <String>BID_BEST</String>
+                </value>
+            </enumerator>
+            <enumerator name="ASK_BEST">
+                <value>
+                    <String>ASK_BEST</String>
+                </value>
+            </enumerator>
+            <enumerator name="BID_YIELD">
+                <value>
+                    <String>BID_YIELD</String>
+                </value>
+            </enumerator>
+            <enumerator name="ASK_YIELD">
+                <value>
+                    <String>ASK_YIELD</String>
+                </value>
+            </enumerator>
+            <enumerator name="MID_PRICE">
+                <value>
+                    <String>MID_PRICE</String>
+                </value>
+            </enumerator>
+            <enumerator name="AT_TRADE">
+                <value>
+                    <String>AT_TRADE</String>
+                </value>
+            </enumerator>
+            <enumerator name="BEST_BID">
+                <value>
+                    <String>BEST_BID</String>
+                </value>
+            </enumerator>
+            <enumerator name="BEST_ASK">
+                <value>
+                    <String>BEST_ASK</String>
+                </value>
+            </enumerator>
+            <enumerator name="SETTLE">
+                <value>
+                    <String>SETTLE</String>
+                </value>
+            </enumerator>
+        </enumerationType>
+        <enumerationType name="DataPointsOrigin" type="String">
+            <enumerator name="AT_END_TIME">
+                <value>
+                    <String>AT_END_TIME</String>
+                </value>
+            </enumerator>
+            <enumerator name="AT_START_TIME">
+                <value>
+                    <String>AT_START_TIME</String>
+                </value>
+            </enumerator>
+        </enumerationType>
+        <sequenceType name="IntradayBarRequest">
+            <element name="security" type="String" minOccurs="1" maxOccurs="1"/>
+            <element name="eventType" type="EventType" minOccurs="1" maxOccurs="1"/>
+            <element name="startDateTime" type="Datetime" minOccurs="1" maxOccurs="1"/>
+            <element name="endDateTime" type="Datetime" minOccurs="1" maxOccurs="1"/>
+            <element name="interval" type="Int32" minOccurs="1" maxOccurs="1"/>
+            <element name="gapFillInitialBar" type="Boolean" minOccurs="0" maxOccurs="1"/>
+            <element name="returnEids" type="Boolean" minOccurs="0" maxOccurs="1"/>
+            <element name="adjustmentNormal" type="Boolean" minOccurs="0" maxOccurs="1"/>
+            <element name="adjustmentAbnormal" type="Boolean" minOccurs="0" maxOccurs="1"/>
+            <element name="adjustmentSplit" type="Boolean" minOccurs="0" maxOccurs="1"/>
+            <element name="adjustmentFollowDPDF" type="Boolean" minOccurs="0" maxOccurs="1"/>
+            <element name="maxDataPoints" type="Int32" minOccurs="0" maxOccurs="1"/>
+            <element name="forcedDelay" type="Boolean" minOccurs="0" maxOccurs="1"/>
+            <element name="maxDataPointsOrigin" type="DataPointsOrigin" minOccurs="0" maxOccurs="1"/>
+            <element name="intervalHasSeconds" type="Boolean" minOccurs="0" maxOccurs="1"/>
+        </sequenceType>
+        <sequenceType name="FDMFilterType">
+            <element name="filterName" type="String" minOccurs="1" maxOccurs="1"/>
+            <element name="fieldId" type="String" minOccurs="1" maxOccurs="1"/>
+            <element name="filterRule" type="String" minOccurs="1" maxOccurs="1"/>
+        </sequenceType>
+        <sequenceType name="IntradayTickRequest">
+            <element name="security" type="String" minOccurs="1" maxOccurs="1"/>
+            <element name="startDateTime" type="Datetime" minOccurs="1" maxOccurs="1"/>
+            <element name="endDateTime" type="Datetime" minOccurs="1" maxOccurs="1"/>
+            <element name="eventTypes" type="EventType" minOccurs="0" maxOccurs="unbounded"/>
+            <element name="includeConditionCodes" type="Boolean" minOccurs="0" maxOccurs="1"/>
+            <element name="includeNonPlottableEvents" type="Boolean" minOccurs="0" maxOccurs="1"/>
+            <element name="includeExchangeCodes" type="Boolean" minOccurs="0" maxOccurs="1"/>
+            <element name="returnEids" type="Boolean" minOccurs="0" maxOccurs="1"/>
+            <element name="includeBrokerCodes" type="Boolean" minOccurs="0" maxOccurs="1"/>
+            <element name="includeRpsCodes" type="Boolean" minOccurs="0" maxOccurs="1"/>
+            <element name="maxDataPoints" type="Int32" minOccurs="0" maxOccurs="1"/>
+            <element name="includeBicMicCodes" type="Boolean" minOccurs="0" maxOccurs="1"/>
+            <element name="forcedDelay" type="Boolean" minOccurs="0" maxOccurs="1"/>
+            <element name="includeSpreadPrice" type="Boolean" minOccurs="0" maxOccurs="1"/>
+            <element name="includeYield" type="Boolean" minOccurs="0" maxOccurs="1"/>
+            <element name="includeActionCodes" type="Boolean" minOccurs="0" maxOccurs="1"/>
+            <element name="includeIndicatorCodes" type="Boolean" minOccurs="0" maxOccurs="1"/>
+            <element name="includeTradeTime" type="Boolean" minOccurs="0" maxOccurs="1"/>
+            <element name="includeUpfrontPrice" type="Boolean" minOccurs="0" maxOccurs="1"/>
+            <element name="includeEqRefPrice" type="Boolean" minOccurs="0" maxOccurs="1"/>
+            <element name="adjustmentNormal" type="Boolean" minOccurs="0" maxOccurs="1"/>
+            <element name="adjustmentAbnormal" type="Boolean" minOccurs="0" maxOccurs="1"/>
+            <element name="adjustmentSplit" type="Boolean" minOccurs="0" maxOccurs="1"/>
+            <element name="adjustmentFollowDPDF" type="Boolean" minOccurs="0" maxOccurs="1"/>
+            <element name="includeClientSpecificFields" type="Boolean" minOccurs="0" maxOccurs="1"/>
+            <element name="includeTradeId" type="Boolean" minOccurs="0" maxOccurs="1"/>
+            <element name="maxDataPointsOrigin" type="DataPointsOrigin" minOccurs="0" maxOccurs="1"/>
+            <element name="filter" type="String" minOccurs="0" maxOccurs="1"/>
+            <element name="includeTradeDate" type="Boolean" minOccurs="0" maxOccurs="1"/>
+            <element name="includeDirtyTicks" type="Boolean" minOccurs="0" maxOccurs="1"/>
+            <element name="includeSubSecondTimestamps" type="Boolean" minOccurs="0" maxOccurs="1"/>
+            <element name="includeBloombergStandardConditionCodes" type="Boolean" minOccurs="0" maxOccurs="1"/>
+            <element name="includeMarketModelTypology" type="Boolean" minOccurs="0" maxOccurs="1"/>
+            <element name="includeNativeTradeId" type="Boolean" minOccurs="0" maxOccurs="1"/>
+            <element name="includeAggressor" type="Boolean" minOccurs="0" maxOccurs="1"/>
+            <element name="includeSecurityStatusEvents" type="Boolean" minOccurs="0" maxOccurs="1"/>
+            <element name="includeESMATradeFlag" type="Boolean" minOccurs="0" maxOccurs="1"/>
+            <element name="filters" type="FDMFilterType" minOccurs="0" maxOccurs="unbounded"/>
+        </sequenceType>
+    </schema>
+</ServiceDefinition>

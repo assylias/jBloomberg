@@ -1,0 +1,142 @@
+{
+  "kind": "request",
+  "operation": "ReferenceDataRequest",
+  "service": "//blp/refdata",
+  "key": {
+    "text": "ReferenceDataRequest\nservice: //blp/refdata\nidentity: session\nsecurities[0] = EUR Curncy\nfields[0] = EQY_SH_OUT\n",
+    "hash": "a8dee5c979a265cb0ad99d9bd3492d9aaf704de2f0c0869a44967eeab5de0ca1"
+  },
+  "recordedAt": "2026-11-29T03:08:13.471663200Z",
+  "blpapiVersion": "3.26.10.1",
+  "sanitised": true,
+  "source": "automatic",
+  "events": [
+    {
+      "type": "RESPONSE",
+      "messages": [
+        {
+          "messageType": "ReferenceDataResponse",
+          "correlationSlot": "request",
+          "element": {
+            "name": "ReferenceDataResponse",
+            "datatype": "CHOICE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "securityData",
+                "datatype": "SEQUENCE",
+                "array": true,
+                "null": false,
+                "values": [
+                  {
+                    "name": "securityData",
+                    "datatype": "SEQUENCE",
+                    "array": false,
+                    "null": false,
+                    "children": [
+                      {
+                        "name": "security",
+                        "datatype": "STRING",
+                        "array": false,
+                        "null": false,
+                        "value": "EUR Curncy"
+                      },
+                      {
+                        "name": "eidData",
+                        "datatype": "INT32",
+                        "array": true,
+                        "null": false,
+                        "values": []
+                      },
+                      {
+                        "name": "fieldExceptions",
+                        "datatype": "SEQUENCE",
+                        "array": true,
+                        "null": false,
+                        "values": [
+                          {
+                            "name": "fieldExceptions",
+                            "datatype": "SEQUENCE",
+                            "array": false,
+                            "null": false,
+                            "children": [
+                              {
+                                "name": "fieldId",
+                                "datatype": "STRING",
+                                "array": false,
+                                "null": false,
+                                "value": "EQY_SH_OUT"
+                              },
+                              {
+                                "name": "errorInfo",
+                                "datatype": "SEQUENCE",
+                                "array": false,
+                                "null": false,
+                                "children": [
+                                  {
+                                    "name": "source",
+                                    "datatype": "STRING",
+                                    "array": false,
+                                    "null": false,
+                                    "value": "SERVICE"
+                                  },
+                                  {
+                                    "name": "code",
+                                    "datatype": "INT32",
+                                    "array": false,
+                                    "null": false,
+                                    "value": 9
+                                  },
+                                  {
+                                    "name": "category",
+                                    "datatype": "STRING",
+                                    "array": false,
+                                    "null": false,
+                                    "value": "BAD_FLD"
+                                  },
+                                  {
+                                    "name": "message",
+                                    "datatype": "STRING",
+                                    "array": false,
+                                    "null": false,
+                                    "value": "Field not applicable to security"
+                                  },
+                                  {
+                                    "name": "subcategory",
+                                    "datatype": "STRING",
+                                    "array": false,
+                                    "null": false,
+                                    "value": "NOT_APPLICABLE_TO_REF_DATA"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "name": "fieldData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": []
+                      },
+                      {
+                        "name": "sequenceNumber",
+                        "datatype": "INT32",
+                        "array": false,
+                        "null": false,
+                        "value": 0
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

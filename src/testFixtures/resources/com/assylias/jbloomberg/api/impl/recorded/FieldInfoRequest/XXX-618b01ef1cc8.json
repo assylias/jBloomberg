@@ -1,0 +1,91 @@
+{
+  "kind": "request",
+  "operation": "FieldInfoRequest",
+  "service": "//blp/apiflds",
+  "key": {
+    "text": "FieldInfoRequest\nservice: //blp/apiflds\nidentity: session\nid[0] = XXX\nreturnFieldDocumentation = false\n",
+    "hash": "618b01ef1cc8540406dcc5f9c9b9206984418e6c9a07aa59b86cffd0724e2130"
+  },
+  "recordedAt": "2026-11-29T03:08:03.141239300Z",
+  "blpapiVersion": "3.26.10.1",
+  "sanitised": true,
+  "source": "automatic",
+  "events": [
+    {
+      "type": "RESPONSE",
+      "messages": [
+        {
+          "messageType": "fieldResponse",
+          "correlationSlot": "request",
+          "element": {
+            "name": "fieldResponse",
+            "datatype": "CHOICE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "fieldData",
+                "datatype": "SEQUENCE",
+                "array": true,
+                "null": false,
+                "values": [
+                  {
+                    "name": "fieldData",
+                    "datatype": "SEQUENCE",
+                    "array": false,
+                    "null": false,
+                    "children": [
+                      {
+                        "name": "id",
+                        "datatype": "STRING",
+                        "array": false,
+                        "null": false,
+                        "value": "XXX"
+                      },
+                      {
+                        "name": "fieldError",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "source",
+                            "datatype": "STRING",
+                            "array": false,
+                            "null": false,
+                            "value": "SERVICE"
+                          },
+                          {
+                            "name": "code",
+                            "datatype": "INT32",
+                            "array": false,
+                            "null": false,
+                            "value": -103
+                          },
+                          {
+                            "name": "category",
+                            "datatype": "STRING",
+                            "array": false,
+                            "null": false,
+                            "value": "BAD_FLD"
+                          },
+                          {
+                            "name": "message",
+                            "datatype": "STRING",
+                            "array": false,
+                            "null": false,
+                            "value": "Unknown Field Id/Mnemonic"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

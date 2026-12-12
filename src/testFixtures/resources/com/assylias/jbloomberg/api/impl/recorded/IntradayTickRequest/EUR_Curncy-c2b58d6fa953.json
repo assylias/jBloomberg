@@ -1,0 +1,2758 @@
+{
+  "kind": "request",
+  "operation": "IntradayTickRequest",
+  "service": "//blp/refdata",
+  "key": {
+    "text": "IntradayTickRequest\nservice: //blp/refdata\nidentity: session\nsecurity = EUR Curncy\nstartDateTime = 2026-11-25T14:00:00.000000000+00:00\nendDateTime = 2026-11-25T14:00:05.000000000+00:00\neventTypes[0] = BEST_BID\nincludeConditionCodes = false\nincludeExchangeCodes = false\n",
+    "hash": "c2b58d6fa953628bf866efc21fb1fd0d763329521794275f095278a64f455841"
+  },
+  "recordedAt": "2026-11-29T03:32:50.521926200Z",
+  "blpapiVersion": "3.26.10.1",
+  "sanitised": true,
+  "source": "automatic",
+  "events": [
+    {
+      "type": "RESPONSE",
+      "messages": [
+        {
+          "messageType": "IntradayTickResponse",
+          "correlationSlot": "request",
+          "element": {
+            "name": "IntradayTickResponse",
+            "datatype": "CHOICE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "tickData",
+                "datatype": "SEQUENCE",
+                "array": false,
+                "null": false,
+                "children": [
+                  {
+                    "name": "eidData",
+                    "datatype": "INT32",
+                    "array": true,
+                    "null": false,
+                    "values": []
+                  },
+                  {
+                    "name": "tickData",
+                    "datatype": "SEQUENCE",
+                    "array": true,
+                    "null": false,
+                    "values": [
+                      {
+                        "name": "tickData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "time",
+                            "datatype": "DATETIME",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2026,
+                              "month": 11,
+                              "day": 25,
+                              "hour": 14,
+                              "minute": 0,
+                              "second": 0,
+                              "picosecond": 0,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH",
+                                "HOUR",
+                                "MINUTE",
+                                "SECOND",
+                                "PICOSECOND"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "type",
+                            "datatype": "ENUMERATION",
+                            "array": false,
+                            "null": false,
+                            "value": "BEST_BID"
+                          },
+                          {
+                            "name": "value",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          },
+                          {
+                            "name": "size",
+                            "datatype": "INT32",
+                            "array": false,
+                            "null": false,
+                            "value": 0
+                          }
+                        ]
+                      },
+                      {
+                        "name": "tickData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "time",
+                            "datatype": "DATETIME",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2026,
+                              "month": 11,
+                              "day": 25,
+                              "hour": 14,
+                              "minute": 0,
+                              "second": 0,
+                              "picosecond": 0,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH",
+                                "HOUR",
+                                "MINUTE",
+                                "SECOND",
+                                "PICOSECOND"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "type",
+                            "datatype": "ENUMERATION",
+                            "array": false,
+                            "null": false,
+                            "value": "BEST_BID"
+                          },
+                          {
+                            "name": "value",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          },
+                          {
+                            "name": "size",
+                            "datatype": "INT32",
+                            "array": false,
+                            "null": false,
+                            "value": 0
+                          }
+                        ]
+                      },
+                      {
+                        "name": "tickData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "time",
+                            "datatype": "DATETIME",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2026,
+                              "month": 11,
+                              "day": 25,
+                              "hour": 14,
+                              "minute": 0,
+                              "second": 0,
+                              "picosecond": 0,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH",
+                                "HOUR",
+                                "MINUTE",
+                                "SECOND",
+                                "PICOSECOND"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "type",
+                            "datatype": "ENUMERATION",
+                            "array": false,
+                            "null": false,
+                            "value": "BEST_BID"
+                          },
+                          {
+                            "name": "value",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          },
+                          {
+                            "name": "size",
+                            "datatype": "INT32",
+                            "array": false,
+                            "null": false,
+                            "value": 0
+                          }
+                        ]
+                      },
+                      {
+                        "name": "tickData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "time",
+                            "datatype": "DATETIME",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2026,
+                              "month": 11,
+                              "day": 25,
+                              "hour": 14,
+                              "minute": 0,
+                              "second": 0,
+                              "picosecond": 0,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH",
+                                "HOUR",
+                                "MINUTE",
+                                "SECOND",
+                                "PICOSECOND"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "type",
+                            "datatype": "ENUMERATION",
+                            "array": false,
+                            "null": false,
+                            "value": "BEST_BID"
+                          },
+                          {
+                            "name": "value",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          },
+                          {
+                            "name": "size",
+                            "datatype": "INT32",
+                            "array": false,
+                            "null": false,
+                            "value": 0
+                          }
+                        ]
+                      },
+                      {
+                        "name": "tickData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "time",
+                            "datatype": "DATETIME",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2026,
+                              "month": 11,
+                              "day": 25,
+                              "hour": 14,
+                              "minute": 0,
+                              "second": 0,
+                              "picosecond": 0,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH",
+                                "HOUR",
+                                "MINUTE",
+                                "SECOND",
+                                "PICOSECOND"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "type",
+                            "datatype": "ENUMERATION",
+                            "array": false,
+                            "null": false,
+                            "value": "BEST_BID"
+                          },
+                          {
+                            "name": "value",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          },
+                          {
+                            "name": "size",
+                            "datatype": "INT32",
+                            "array": false,
+                            "null": false,
+                            "value": 0
+                          }
+                        ]
+                      },
+                      {
+                        "name": "tickData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "time",
+                            "datatype": "DATETIME",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2026,
+                              "month": 11,
+                              "day": 25,
+                              "hour": 14,
+                              "minute": 0,
+                              "second": 0,
+                              "picosecond": 0,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH",
+                                "HOUR",
+                                "MINUTE",
+                                "SECOND",
+                                "PICOSECOND"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "type",
+                            "datatype": "ENUMERATION",
+                            "array": false,
+                            "null": false,
+                            "value": "BEST_BID"
+                          },
+                          {
+                            "name": "value",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          },
+                          {
+                            "name": "size",
+                            "datatype": "INT32",
+                            "array": false,
+                            "null": false,
+                            "value": 0
+                          }
+                        ]
+                      },
+                      {
+                        "name": "tickData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "time",
+                            "datatype": "DATETIME",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2026,
+                              "month": 11,
+                              "day": 25,
+                              "hour": 14,
+                              "minute": 0,
+                              "second": 0,
+                              "picosecond": 0,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH",
+                                "HOUR",
+                                "MINUTE",
+                                "SECOND",
+                                "PICOSECOND"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "type",
+                            "datatype": "ENUMERATION",
+                            "array": false,
+                            "null": false,
+                            "value": "BEST_BID"
+                          },
+                          {
+                            "name": "value",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          },
+                          {
+                            "name": "size",
+                            "datatype": "INT32",
+                            "array": false,
+                            "null": false,
+                            "value": 0
+                          }
+                        ]
+                      },
+                      {
+                        "name": "tickData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "time",
+                            "datatype": "DATETIME",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2026,
+                              "month": 11,
+                              "day": 25,
+                              "hour": 14,
+                              "minute": 0,
+                              "second": 0,
+                              "picosecond": 0,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH",
+                                "HOUR",
+                                "MINUTE",
+                                "SECOND",
+                                "PICOSECOND"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "type",
+                            "datatype": "ENUMERATION",
+                            "array": false,
+                            "null": false,
+                            "value": "BEST_BID"
+                          },
+                          {
+                            "name": "value",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          },
+                          {
+                            "name": "size",
+                            "datatype": "INT32",
+                            "array": false,
+                            "null": false,
+                            "value": 0
+                          }
+                        ]
+                      },
+                      {
+                        "name": "tickData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "time",
+                            "datatype": "DATETIME",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2026,
+                              "month": 11,
+                              "day": 25,
+                              "hour": 14,
+                              "minute": 0,
+                              "second": 0,
+                              "picosecond": 0,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH",
+                                "HOUR",
+                                "MINUTE",
+                                "SECOND",
+                                "PICOSECOND"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "type",
+                            "datatype": "ENUMERATION",
+                            "array": false,
+                            "null": false,
+                            "value": "BEST_BID"
+                          },
+                          {
+                            "name": "value",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          },
+                          {
+                            "name": "size",
+                            "datatype": "INT32",
+                            "array": false,
+                            "null": false,
+                            "value": 0
+                          }
+                        ]
+                      },
+                      {
+                        "name": "tickData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "time",
+                            "datatype": "DATETIME",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2026,
+                              "month": 11,
+                              "day": 25,
+                              "hour": 14,
+                              "minute": 0,
+                              "second": 0,
+                              "picosecond": 0,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH",
+                                "HOUR",
+                                "MINUTE",
+                                "SECOND",
+                                "PICOSECOND"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "type",
+                            "datatype": "ENUMERATION",
+                            "array": false,
+                            "null": false,
+                            "value": "BEST_BID"
+                          },
+                          {
+                            "name": "value",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          },
+                          {
+                            "name": "size",
+                            "datatype": "INT32",
+                            "array": false,
+                            "null": false,
+                            "value": 0
+                          }
+                        ]
+                      },
+                      {
+                        "name": "tickData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "time",
+                            "datatype": "DATETIME",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2026,
+                              "month": 11,
+                              "day": 25,
+                              "hour": 14,
+                              "minute": 0,
+                              "second": 0,
+                              "picosecond": 0,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH",
+                                "HOUR",
+                                "MINUTE",
+                                "SECOND",
+                                "PICOSECOND"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "type",
+                            "datatype": "ENUMERATION",
+                            "array": false,
+                            "null": false,
+                            "value": "BEST_BID"
+                          },
+                          {
+                            "name": "value",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          },
+                          {
+                            "name": "size",
+                            "datatype": "INT32",
+                            "array": false,
+                            "null": false,
+                            "value": 0
+                          }
+                        ]
+                      },
+                      {
+                        "name": "tickData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "time",
+                            "datatype": "DATETIME",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2026,
+                              "month": 11,
+                              "day": 25,
+                              "hour": 14,
+                              "minute": 0,
+                              "second": 0,
+                              "picosecond": 0,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH",
+                                "HOUR",
+                                "MINUTE",
+                                "SECOND",
+                                "PICOSECOND"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "type",
+                            "datatype": "ENUMERATION",
+                            "array": false,
+                            "null": false,
+                            "value": "BEST_BID"
+                          },
+                          {
+                            "name": "value",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          },
+                          {
+                            "name": "size",
+                            "datatype": "INT32",
+                            "array": false,
+                            "null": false,
+                            "value": 0
+                          }
+                        ]
+                      },
+                      {
+                        "name": "tickData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "time",
+                            "datatype": "DATETIME",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2026,
+                              "month": 11,
+                              "day": 25,
+                              "hour": 14,
+                              "minute": 0,
+                              "second": 0,
+                              "picosecond": 0,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH",
+                                "HOUR",
+                                "MINUTE",
+                                "SECOND",
+                                "PICOSECOND"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "type",
+                            "datatype": "ENUMERATION",
+                            "array": false,
+                            "null": false,
+                            "value": "BEST_BID"
+                          },
+                          {
+                            "name": "value",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          },
+                          {
+                            "name": "size",
+                            "datatype": "INT32",
+                            "array": false,
+                            "null": false,
+                            "value": 0
+                          }
+                        ]
+                      },
+                      {
+                        "name": "tickData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "time",
+                            "datatype": "DATETIME",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2026,
+                              "month": 11,
+                              "day": 25,
+                              "hour": 14,
+                              "minute": 0,
+                              "second": 0,
+                              "picosecond": 0,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH",
+                                "HOUR",
+                                "MINUTE",
+                                "SECOND",
+                                "PICOSECOND"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "type",
+                            "datatype": "ENUMERATION",
+                            "array": false,
+                            "null": false,
+                            "value": "BEST_BID"
+                          },
+                          {
+                            "name": "value",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          },
+                          {
+                            "name": "size",
+                            "datatype": "INT32",
+                            "array": false,
+                            "null": false,
+                            "value": 0
+                          }
+                        ]
+                      },
+                      {
+                        "name": "tickData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "time",
+                            "datatype": "DATETIME",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2026,
+                              "month": 11,
+                              "day": 25,
+                              "hour": 14,
+                              "minute": 0,
+                              "second": 0,
+                              "picosecond": 0,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH",
+                                "HOUR",
+                                "MINUTE",
+                                "SECOND",
+                                "PICOSECOND"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "type",
+                            "datatype": "ENUMERATION",
+                            "array": false,
+                            "null": false,
+                            "value": "BEST_BID"
+                          },
+                          {
+                            "name": "value",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          },
+                          {
+                            "name": "size",
+                            "datatype": "INT32",
+                            "array": false,
+                            "null": false,
+                            "value": 0
+                          }
+                        ]
+                      },
+                      {
+                        "name": "tickData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "time",
+                            "datatype": "DATETIME",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2026,
+                              "month": 11,
+                              "day": 25,
+                              "hour": 14,
+                              "minute": 0,
+                              "second": 1,
+                              "picosecond": 0,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH",
+                                "HOUR",
+                                "MINUTE",
+                                "SECOND",
+                                "PICOSECOND"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "type",
+                            "datatype": "ENUMERATION",
+                            "array": false,
+                            "null": false,
+                            "value": "BEST_BID"
+                          },
+                          {
+                            "name": "value",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          },
+                          {
+                            "name": "size",
+                            "datatype": "INT32",
+                            "array": false,
+                            "null": false,
+                            "value": 0
+                          }
+                        ]
+                      },
+                      {
+                        "name": "tickData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "time",
+                            "datatype": "DATETIME",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2026,
+                              "month": 11,
+                              "day": 25,
+                              "hour": 14,
+                              "minute": 0,
+                              "second": 1,
+                              "picosecond": 0,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH",
+                                "HOUR",
+                                "MINUTE",
+                                "SECOND",
+                                "PICOSECOND"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "type",
+                            "datatype": "ENUMERATION",
+                            "array": false,
+                            "null": false,
+                            "value": "BEST_BID"
+                          },
+                          {
+                            "name": "value",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          },
+                          {
+                            "name": "size",
+                            "datatype": "INT32",
+                            "array": false,
+                            "null": false,
+                            "value": 0
+                          }
+                        ]
+                      },
+                      {
+                        "name": "tickData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "time",
+                            "datatype": "DATETIME",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2026,
+                              "month": 11,
+                              "day": 25,
+                              "hour": 14,
+                              "minute": 0,
+                              "second": 1,
+                              "picosecond": 0,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH",
+                                "HOUR",
+                                "MINUTE",
+                                "SECOND",
+                                "PICOSECOND"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "type",
+                            "datatype": "ENUMERATION",
+                            "array": false,
+                            "null": false,
+                            "value": "BEST_BID"
+                          },
+                          {
+                            "name": "value",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          },
+                          {
+                            "name": "size",
+                            "datatype": "INT32",
+                            "array": false,
+                            "null": false,
+                            "value": 0
+                          }
+                        ]
+                      },
+                      {
+                        "name": "tickData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "time",
+                            "datatype": "DATETIME",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2026,
+                              "month": 11,
+                              "day": 25,
+                              "hour": 14,
+                              "minute": 0,
+                              "second": 1,
+                              "picosecond": 0,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH",
+                                "HOUR",
+                                "MINUTE",
+                                "SECOND",
+                                "PICOSECOND"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "type",
+                            "datatype": "ENUMERATION",
+                            "array": false,
+                            "null": false,
+                            "value": "BEST_BID"
+                          },
+                          {
+                            "name": "value",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          },
+                          {
+                            "name": "size",
+                            "datatype": "INT32",
+                            "array": false,
+                            "null": false,
+                            "value": 0
+                          }
+                        ]
+                      },
+                      {
+                        "name": "tickData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "time",
+                            "datatype": "DATETIME",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2026,
+                              "month": 11,
+                              "day": 25,
+                              "hour": 14,
+                              "minute": 0,
+                              "second": 1,
+                              "picosecond": 0,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH",
+                                "HOUR",
+                                "MINUTE",
+                                "SECOND",
+                                "PICOSECOND"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "type",
+                            "datatype": "ENUMERATION",
+                            "array": false,
+                            "null": false,
+                            "value": "BEST_BID"
+                          },
+                          {
+                            "name": "value",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          },
+                          {
+                            "name": "size",
+                            "datatype": "INT32",
+                            "array": false,
+                            "null": false,
+                            "value": 0
+                          }
+                        ]
+                      },
+                      {
+                        "name": "tickData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "time",
+                            "datatype": "DATETIME",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2026,
+                              "month": 11,
+                              "day": 25,
+                              "hour": 14,
+                              "minute": 0,
+                              "second": 2,
+                              "picosecond": 0,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH",
+                                "HOUR",
+                                "MINUTE",
+                                "SECOND",
+                                "PICOSECOND"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "type",
+                            "datatype": "ENUMERATION",
+                            "array": false,
+                            "null": false,
+                            "value": "BEST_BID"
+                          },
+                          {
+                            "name": "value",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          },
+                          {
+                            "name": "size",
+                            "datatype": "INT32",
+                            "array": false,
+                            "null": false,
+                            "value": 0
+                          }
+                        ]
+                      },
+                      {
+                        "name": "tickData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "time",
+                            "datatype": "DATETIME",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2026,
+                              "month": 11,
+                              "day": 25,
+                              "hour": 14,
+                              "minute": 0,
+                              "second": 2,
+                              "picosecond": 0,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH",
+                                "HOUR",
+                                "MINUTE",
+                                "SECOND",
+                                "PICOSECOND"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "type",
+                            "datatype": "ENUMERATION",
+                            "array": false,
+                            "null": false,
+                            "value": "BEST_BID"
+                          },
+                          {
+                            "name": "value",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          },
+                          {
+                            "name": "size",
+                            "datatype": "INT32",
+                            "array": false,
+                            "null": false,
+                            "value": 0
+                          }
+                        ]
+                      },
+                      {
+                        "name": "tickData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "time",
+                            "datatype": "DATETIME",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2026,
+                              "month": 11,
+                              "day": 25,
+                              "hour": 14,
+                              "minute": 0,
+                              "second": 2,
+                              "picosecond": 0,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH",
+                                "HOUR",
+                                "MINUTE",
+                                "SECOND",
+                                "PICOSECOND"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "type",
+                            "datatype": "ENUMERATION",
+                            "array": false,
+                            "null": false,
+                            "value": "BEST_BID"
+                          },
+                          {
+                            "name": "value",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          },
+                          {
+                            "name": "size",
+                            "datatype": "INT32",
+                            "array": false,
+                            "null": false,
+                            "value": 0
+                          }
+                        ]
+                      },
+                      {
+                        "name": "tickData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "time",
+                            "datatype": "DATETIME",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2026,
+                              "month": 11,
+                              "day": 25,
+                              "hour": 14,
+                              "minute": 0,
+                              "second": 2,
+                              "picosecond": 0,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH",
+                                "HOUR",
+                                "MINUTE",
+                                "SECOND",
+                                "PICOSECOND"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "type",
+                            "datatype": "ENUMERATION",
+                            "array": false,
+                            "null": false,
+                            "value": "BEST_BID"
+                          },
+                          {
+                            "name": "value",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          },
+                          {
+                            "name": "size",
+                            "datatype": "INT32",
+                            "array": false,
+                            "null": false,
+                            "value": 0
+                          }
+                        ]
+                      },
+                      {
+                        "name": "tickData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "time",
+                            "datatype": "DATETIME",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2026,
+                              "month": 11,
+                              "day": 25,
+                              "hour": 14,
+                              "minute": 0,
+                              "second": 2,
+                              "picosecond": 0,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH",
+                                "HOUR",
+                                "MINUTE",
+                                "SECOND",
+                                "PICOSECOND"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "type",
+                            "datatype": "ENUMERATION",
+                            "array": false,
+                            "null": false,
+                            "value": "BEST_BID"
+                          },
+                          {
+                            "name": "value",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          },
+                          {
+                            "name": "size",
+                            "datatype": "INT32",
+                            "array": false,
+                            "null": false,
+                            "value": 0
+                          }
+                        ]
+                      },
+                      {
+                        "name": "tickData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "time",
+                            "datatype": "DATETIME",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2026,
+                              "month": 11,
+                              "day": 25,
+                              "hour": 14,
+                              "minute": 0,
+                              "second": 2,
+                              "picosecond": 0,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH",
+                                "HOUR",
+                                "MINUTE",
+                                "SECOND",
+                                "PICOSECOND"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "type",
+                            "datatype": "ENUMERATION",
+                            "array": false,
+                            "null": false,
+                            "value": "BEST_BID"
+                          },
+                          {
+                            "name": "value",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          },
+                          {
+                            "name": "size",
+                            "datatype": "INT32",
+                            "array": false,
+                            "null": false,
+                            "value": 0
+                          }
+                        ]
+                      },
+                      {
+                        "name": "tickData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "time",
+                            "datatype": "DATETIME",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2026,
+                              "month": 11,
+                              "day": 25,
+                              "hour": 14,
+                              "minute": 0,
+                              "second": 2,
+                              "picosecond": 0,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH",
+                                "HOUR",
+                                "MINUTE",
+                                "SECOND",
+                                "PICOSECOND"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "type",
+                            "datatype": "ENUMERATION",
+                            "array": false,
+                            "null": false,
+                            "value": "BEST_BID"
+                          },
+                          {
+                            "name": "value",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          },
+                          {
+                            "name": "size",
+                            "datatype": "INT32",
+                            "array": false,
+                            "null": false,
+                            "value": 0
+                          }
+                        ]
+                      },
+                      {
+                        "name": "tickData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "time",
+                            "datatype": "DATETIME",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2026,
+                              "month": 11,
+                              "day": 25,
+                              "hour": 14,
+                              "minute": 0,
+                              "second": 2,
+                              "picosecond": 0,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH",
+                                "HOUR",
+                                "MINUTE",
+                                "SECOND",
+                                "PICOSECOND"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "type",
+                            "datatype": "ENUMERATION",
+                            "array": false,
+                            "null": false,
+                            "value": "BEST_BID"
+                          },
+                          {
+                            "name": "value",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          },
+                          {
+                            "name": "size",
+                            "datatype": "INT32",
+                            "array": false,
+                            "null": false,
+                            "value": 0
+                          }
+                        ]
+                      },
+                      {
+                        "name": "tickData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "time",
+                            "datatype": "DATETIME",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2026,
+                              "month": 11,
+                              "day": 25,
+                              "hour": 14,
+                              "minute": 0,
+                              "second": 2,
+                              "picosecond": 0,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH",
+                                "HOUR",
+                                "MINUTE",
+                                "SECOND",
+                                "PICOSECOND"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "type",
+                            "datatype": "ENUMERATION",
+                            "array": false,
+                            "null": false,
+                            "value": "BEST_BID"
+                          },
+                          {
+                            "name": "value",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          },
+                          {
+                            "name": "size",
+                            "datatype": "INT32",
+                            "array": false,
+                            "null": false,
+                            "value": 0
+                          }
+                        ]
+                      },
+                      {
+                        "name": "tickData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "time",
+                            "datatype": "DATETIME",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2026,
+                              "month": 11,
+                              "day": 25,
+                              "hour": 14,
+                              "minute": 0,
+                              "second": 3,
+                              "picosecond": 0,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH",
+                                "HOUR",
+                                "MINUTE",
+                                "SECOND",
+                                "PICOSECOND"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "type",
+                            "datatype": "ENUMERATION",
+                            "array": false,
+                            "null": false,
+                            "value": "BEST_BID"
+                          },
+                          {
+                            "name": "value",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          },
+                          {
+                            "name": "size",
+                            "datatype": "INT32",
+                            "array": false,
+                            "null": false,
+                            "value": 0
+                          }
+                        ]
+                      },
+                      {
+                        "name": "tickData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "time",
+                            "datatype": "DATETIME",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2026,
+                              "month": 11,
+                              "day": 25,
+                              "hour": 14,
+                              "minute": 0,
+                              "second": 3,
+                              "picosecond": 0,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH",
+                                "HOUR",
+                                "MINUTE",
+                                "SECOND",
+                                "PICOSECOND"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "type",
+                            "datatype": "ENUMERATION",
+                            "array": false,
+                            "null": false,
+                            "value": "BEST_BID"
+                          },
+                          {
+                            "name": "value",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          },
+                          {
+                            "name": "size",
+                            "datatype": "INT32",
+                            "array": false,
+                            "null": false,
+                            "value": 0
+                          }
+                        ]
+                      },
+                      {
+                        "name": "tickData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "time",
+                            "datatype": "DATETIME",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2026,
+                              "month": 11,
+                              "day": 25,
+                              "hour": 14,
+                              "minute": 0,
+                              "second": 3,
+                              "picosecond": 0,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH",
+                                "HOUR",
+                                "MINUTE",
+                                "SECOND",
+                                "PICOSECOND"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "type",
+                            "datatype": "ENUMERATION",
+                            "array": false,
+                            "null": false,
+                            "value": "BEST_BID"
+                          },
+                          {
+                            "name": "value",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          },
+                          {
+                            "name": "size",
+                            "datatype": "INT32",
+                            "array": false,
+                            "null": false,
+                            "value": 0
+                          }
+                        ]
+                      },
+                      {
+                        "name": "tickData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "time",
+                            "datatype": "DATETIME",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2026,
+                              "month": 11,
+                              "day": 25,
+                              "hour": 14,
+                              "minute": 0,
+                              "second": 3,
+                              "picosecond": 0,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH",
+                                "HOUR",
+                                "MINUTE",
+                                "SECOND",
+                                "PICOSECOND"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "type",
+                            "datatype": "ENUMERATION",
+                            "array": false,
+                            "null": false,
+                            "value": "BEST_BID"
+                          },
+                          {
+                            "name": "value",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          },
+                          {
+                            "name": "size",
+                            "datatype": "INT32",
+                            "array": false,
+                            "null": false,
+                            "value": 0
+                          }
+                        ]
+                      },
+                      {
+                        "name": "tickData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "time",
+                            "datatype": "DATETIME",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2026,
+                              "month": 11,
+                              "day": 25,
+                              "hour": 14,
+                              "minute": 0,
+                              "second": 3,
+                              "picosecond": 0,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH",
+                                "HOUR",
+                                "MINUTE",
+                                "SECOND",
+                                "PICOSECOND"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "type",
+                            "datatype": "ENUMERATION",
+                            "array": false,
+                            "null": false,
+                            "value": "BEST_BID"
+                          },
+                          {
+                            "name": "value",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          },
+                          {
+                            "name": "size",
+                            "datatype": "INT32",
+                            "array": false,
+                            "null": false,
+                            "value": 0
+                          }
+                        ]
+                      },
+                      {
+                        "name": "tickData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "time",
+                            "datatype": "DATETIME",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2026,
+                              "month": 11,
+                              "day": 25,
+                              "hour": 14,
+                              "minute": 0,
+                              "second": 3,
+                              "picosecond": 0,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH",
+                                "HOUR",
+                                "MINUTE",
+                                "SECOND",
+                                "PICOSECOND"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "type",
+                            "datatype": "ENUMERATION",
+                            "array": false,
+                            "null": false,
+                            "value": "BEST_BID"
+                          },
+                          {
+                            "name": "value",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          },
+                          {
+                            "name": "size",
+                            "datatype": "INT32",
+                            "array": false,
+                            "null": false,
+                            "value": 0
+                          }
+                        ]
+                      },
+                      {
+                        "name": "tickData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "time",
+                            "datatype": "DATETIME",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2026,
+                              "month": 11,
+                              "day": 25,
+                              "hour": 14,
+                              "minute": 0,
+                              "second": 3,
+                              "picosecond": 0,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH",
+                                "HOUR",
+                                "MINUTE",
+                                "SECOND",
+                                "PICOSECOND"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "type",
+                            "datatype": "ENUMERATION",
+                            "array": false,
+                            "null": false,
+                            "value": "BEST_BID"
+                          },
+                          {
+                            "name": "value",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          },
+                          {
+                            "name": "size",
+                            "datatype": "INT32",
+                            "array": false,
+                            "null": false,
+                            "value": 0
+                          }
+                        ]
+                      },
+                      {
+                        "name": "tickData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "time",
+                            "datatype": "DATETIME",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2026,
+                              "month": 11,
+                              "day": 25,
+                              "hour": 14,
+                              "minute": 0,
+                              "second": 3,
+                              "picosecond": 0,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH",
+                                "HOUR",
+                                "MINUTE",
+                                "SECOND",
+                                "PICOSECOND"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "type",
+                            "datatype": "ENUMERATION",
+                            "array": false,
+                            "null": false,
+                            "value": "BEST_BID"
+                          },
+                          {
+                            "name": "value",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          },
+                          {
+                            "name": "size",
+                            "datatype": "INT32",
+                            "array": false,
+                            "null": false,
+                            "value": 0
+                          }
+                        ]
+                      },
+                      {
+                        "name": "tickData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "time",
+                            "datatype": "DATETIME",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2026,
+                              "month": 11,
+                              "day": 25,
+                              "hour": 14,
+                              "minute": 0,
+                              "second": 3,
+                              "picosecond": 0,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH",
+                                "HOUR",
+                                "MINUTE",
+                                "SECOND",
+                                "PICOSECOND"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "type",
+                            "datatype": "ENUMERATION",
+                            "array": false,
+                            "null": false,
+                            "value": "BEST_BID"
+                          },
+                          {
+                            "name": "value",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          },
+                          {
+                            "name": "size",
+                            "datatype": "INT32",
+                            "array": false,
+                            "null": false,
+                            "value": 0
+                          }
+                        ]
+                      },
+                      {
+                        "name": "tickData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "time",
+                            "datatype": "DATETIME",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2026,
+                              "month": 11,
+                              "day": 25,
+                              "hour": 14,
+                              "minute": 0,
+                              "second": 3,
+                              "picosecond": 0,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH",
+                                "HOUR",
+                                "MINUTE",
+                                "SECOND",
+                                "PICOSECOND"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "type",
+                            "datatype": "ENUMERATION",
+                            "array": false,
+                            "null": false,
+                            "value": "BEST_BID"
+                          },
+                          {
+                            "name": "value",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          },
+                          {
+                            "name": "size",
+                            "datatype": "INT32",
+                            "array": false,
+                            "null": false,
+                            "value": 0
+                          }
+                        ]
+                      },
+                      {
+                        "name": "tickData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "time",
+                            "datatype": "DATETIME",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2026,
+                              "month": 11,
+                              "day": 25,
+                              "hour": 14,
+                              "minute": 0,
+                              "second": 3,
+                              "picosecond": 0,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH",
+                                "HOUR",
+                                "MINUTE",
+                                "SECOND",
+                                "PICOSECOND"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "type",
+                            "datatype": "ENUMERATION",
+                            "array": false,
+                            "null": false,
+                            "value": "BEST_BID"
+                          },
+                          {
+                            "name": "value",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          },
+                          {
+                            "name": "size",
+                            "datatype": "INT32",
+                            "array": false,
+                            "null": false,
+                            "value": 0
+                          }
+                        ]
+                      },
+                      {
+                        "name": "tickData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "time",
+                            "datatype": "DATETIME",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2026,
+                              "month": 11,
+                              "day": 25,
+                              "hour": 14,
+                              "minute": 0,
+                              "second": 3,
+                              "picosecond": 0,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH",
+                                "HOUR",
+                                "MINUTE",
+                                "SECOND",
+                                "PICOSECOND"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "type",
+                            "datatype": "ENUMERATION",
+                            "array": false,
+                            "null": false,
+                            "value": "BEST_BID"
+                          },
+                          {
+                            "name": "value",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          },
+                          {
+                            "name": "size",
+                            "datatype": "INT32",
+                            "array": false,
+                            "null": false,
+                            "value": 0
+                          }
+                        ]
+                      },
+                      {
+                        "name": "tickData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "time",
+                            "datatype": "DATETIME",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2026,
+                              "month": 11,
+                              "day": 25,
+                              "hour": 14,
+                              "minute": 0,
+                              "second": 4,
+                              "picosecond": 0,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH",
+                                "HOUR",
+                                "MINUTE",
+                                "SECOND",
+                                "PICOSECOND"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "type",
+                            "datatype": "ENUMERATION",
+                            "array": false,
+                            "null": false,
+                            "value": "BEST_BID"
+                          },
+                          {
+                            "name": "value",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          },
+                          {
+                            "name": "size",
+                            "datatype": "INT32",
+                            "array": false,
+                            "null": false,
+                            "value": 0
+                          }
+                        ]
+                      },
+                      {
+                        "name": "tickData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "time",
+                            "datatype": "DATETIME",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2026,
+                              "month": 11,
+                              "day": 25,
+                              "hour": 14,
+                              "minute": 0,
+                              "second": 4,
+                              "picosecond": 0,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH",
+                                "HOUR",
+                                "MINUTE",
+                                "SECOND",
+                                "PICOSECOND"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "type",
+                            "datatype": "ENUMERATION",
+                            "array": false,
+                            "null": false,
+                            "value": "BEST_BID"
+                          },
+                          {
+                            "name": "value",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          },
+                          {
+                            "name": "size",
+                            "datatype": "INT32",
+                            "array": false,
+                            "null": false,
+                            "value": 0
+                          }
+                        ]
+                      },
+                      {
+                        "name": "tickData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "time",
+                            "datatype": "DATETIME",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2026,
+                              "month": 11,
+                              "day": 25,
+                              "hour": 14,
+                              "minute": 0,
+                              "second": 4,
+                              "picosecond": 0,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH",
+                                "HOUR",
+                                "MINUTE",
+                                "SECOND",
+                                "PICOSECOND"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "type",
+                            "datatype": "ENUMERATION",
+                            "array": false,
+                            "null": false,
+                            "value": "BEST_BID"
+                          },
+                          {
+                            "name": "value",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          },
+                          {
+                            "name": "size",
+                            "datatype": "INT32",
+                            "array": false,
+                            "null": false,
+                            "value": 0
+                          }
+                        ]
+                      },
+                      {
+                        "name": "tickData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "time",
+                            "datatype": "DATETIME",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2026,
+                              "month": 11,
+                              "day": 25,
+                              "hour": 14,
+                              "minute": 0,
+                              "second": 4,
+                              "picosecond": 0,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH",
+                                "HOUR",
+                                "MINUTE",
+                                "SECOND",
+                                "PICOSECOND"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "type",
+                            "datatype": "ENUMERATION",
+                            "array": false,
+                            "null": false,
+                            "value": "BEST_BID"
+                          },
+                          {
+                            "name": "value",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          },
+                          {
+                            "name": "size",
+                            "datatype": "INT32",
+                            "array": false,
+                            "null": false,
+                            "value": 0
+                          }
+                        ]
+                      },
+                      {
+                        "name": "tickData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "time",
+                            "datatype": "DATETIME",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2026,
+                              "month": 11,
+                              "day": 25,
+                              "hour": 14,
+                              "minute": 0,
+                              "second": 4,
+                              "picosecond": 0,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH",
+                                "HOUR",
+                                "MINUTE",
+                                "SECOND",
+                                "PICOSECOND"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "type",
+                            "datatype": "ENUMERATION",
+                            "array": false,
+                            "null": false,
+                            "value": "BEST_BID"
+                          },
+                          {
+                            "name": "value",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          },
+                          {
+                            "name": "size",
+                            "datatype": "INT32",
+                            "array": false,
+                            "null": false,
+                            "value": 0
+                          }
+                        ]
+                      },
+                      {
+                        "name": "tickData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "time",
+                            "datatype": "DATETIME",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2026,
+                              "month": 11,
+                              "day": 25,
+                              "hour": 14,
+                              "minute": 0,
+                              "second": 5,
+                              "picosecond": 0,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH",
+                                "HOUR",
+                                "MINUTE",
+                                "SECOND",
+                                "PICOSECOND"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "type",
+                            "datatype": "ENUMERATION",
+                            "array": false,
+                            "null": false,
+                            "value": "BEST_BID"
+                          },
+                          {
+                            "name": "value",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          },
+                          {
+                            "name": "size",
+                            "datatype": "INT32",
+                            "array": false,
+                            "null": false,
+                            "value": 0
+                          }
+                        ]
+                      },
+                      {
+                        "name": "tickData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "time",
+                            "datatype": "DATETIME",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2026,
+                              "month": 11,
+                              "day": 25,
+                              "hour": 14,
+                              "minute": 0,
+                              "second": 5,
+                              "picosecond": 0,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH",
+                                "HOUR",
+                                "MINUTE",
+                                "SECOND",
+                                "PICOSECOND"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "type",
+                            "datatype": "ENUMERATION",
+                            "array": false,
+                            "null": false,
+                            "value": "BEST_BID"
+                          },
+                          {
+                            "name": "value",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          },
+                          {
+                            "name": "size",
+                            "datatype": "INT32",
+                            "array": false,
+                            "null": false,
+                            "value": 0
+                          }
+                        ]
+                      },
+                      {
+                        "name": "tickData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "time",
+                            "datatype": "DATETIME",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2026,
+                              "month": 11,
+                              "day": 25,
+                              "hour": 14,
+                              "minute": 0,
+                              "second": 5,
+                              "picosecond": 0,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH",
+                                "HOUR",
+                                "MINUTE",
+                                "SECOND",
+                                "PICOSECOND"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "type",
+                            "datatype": "ENUMERATION",
+                            "array": false,
+                            "null": false,
+                            "value": "BEST_BID"
+                          },
+                          {
+                            "name": "value",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          },
+                          {
+                            "name": "size",
+                            "datatype": "INT32",
+                            "array": false,
+                            "null": false,
+                            "value": 0
+                          }
+                        ]
+                      },
+                      {
+                        "name": "tickData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "time",
+                            "datatype": "DATETIME",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2026,
+                              "month": 11,
+                              "day": 25,
+                              "hour": 14,
+                              "minute": 0,
+                              "second": 5,
+                              "picosecond": 0,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH",
+                                "HOUR",
+                                "MINUTE",
+                                "SECOND",
+                                "PICOSECOND"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "type",
+                            "datatype": "ENUMERATION",
+                            "array": false,
+                            "null": false,
+                            "value": "BEST_BID"
+                          },
+                          {
+                            "name": "value",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          },
+                          {
+                            "name": "size",
+                            "datatype": "INT32",
+                            "array": false,
+                            "null": false,
+                            "value": 0
+                          }
+                        ]
+                      },
+                      {
+                        "name": "tickData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "time",
+                            "datatype": "DATETIME",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2026,
+                              "month": 11,
+                              "day": 25,
+                              "hour": 14,
+                              "minute": 0,
+                              "second": 5,
+                              "picosecond": 0,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH",
+                                "HOUR",
+                                "MINUTE",
+                                "SECOND",
+                                "PICOSECOND"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "type",
+                            "datatype": "ENUMERATION",
+                            "array": false,
+                            "null": false,
+                            "value": "BEST_BID"
+                          },
+                          {
+                            "name": "value",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 1.1
+                          },
+                          {
+                            "name": "size",
+                            "datatype": "INT32",
+                            "array": false,
+                            "null": false,
+                            "value": 0
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

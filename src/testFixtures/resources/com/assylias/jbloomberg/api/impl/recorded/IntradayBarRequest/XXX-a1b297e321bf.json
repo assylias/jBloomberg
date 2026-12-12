@@ -1,0 +1,75 @@
+{
+  "kind": "request",
+  "operation": "IntradayBarRequest",
+  "service": "//blp/refdata",
+  "key": {
+    "text": "IntradayBarRequest\nservice: //blp/refdata\nidentity: session\nsecurity = XXX\neventType = TRADE\nstartDateTime = 2026-08-27T00:00:00.000000000+00:00\nendDateTime = 2026-09-03T00:00:00.000000000+00:00\ninterval = 60\ngapFillInitialBar = false\nadjustmentNormal = false\nadjustmentAbnormal = false\nadjustmentSplit = false\nadjustmentFollowDPDF = true\n",
+    "hash": "a1b297e321bf2c425e5f5e3cdd206b63e89c81f1afc5a39a69b8cd8db35bac6b"
+  },
+  "recordedAt": "2026-11-29T03:32:41.153146700Z",
+  "blpapiVersion": "3.26.10.1",
+  "sanitised": true,
+  "source": "automatic",
+  "events": [
+    {
+      "type": "RESPONSE",
+      "messages": [
+        {
+          "messageType": "IntradayBarResponse",
+          "correlationSlot": "request",
+          "element": {
+            "name": "IntradayBarResponse",
+            "datatype": "CHOICE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "responseError",
+                "datatype": "SEQUENCE",
+                "array": false,
+                "null": false,
+                "children": [
+                  {
+                    "name": "source",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "SERVICE"
+                  },
+                  {
+                    "name": "code",
+                    "datatype": "INT32",
+                    "array": false,
+                    "null": false,
+                    "value": 15
+                  },
+                  {
+                    "name": "category",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "BAD_SEC"
+                  },
+                  {
+                    "name": "message",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "Unknown/Invalid security [nid:NODE] "
+                  },
+                  {
+                    "name": "subcategory",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "INVALID_SECURITY"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

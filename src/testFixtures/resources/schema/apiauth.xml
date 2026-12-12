@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ServiceDefinition name="blp.apiauth" version="1.0.0.0">
+    <service name="//blp/apiauth" version="1.0.0.0">
+        <operation name="AuthorizationRequest" serviceId="1">
+            <request>AuthorizationRequest</request>
+            <response>Response</response>
+            <responseSelection>AuthorizationSuccess</responseSelection>
+            <responseSelection>AuthorizationFailure</responseSelection>
+            <responseSelection>ResponseError</responseSelection>
+            <responseSelection>Update</responseSelection>
+        </operation>
+        <operation name="UserEntitlementsRequest" serviceId="2">
+            <request>UserEntitlementsRequest</request>
+            <response>Response</response>
+            <responseSelection>UserEntitlementsResponse</responseSelection>
+            <responseSelection>ResponseError</responseSelection>
+        </operation>
+        <event name="AuthorizationRevoked" eventType="Update">
+            <eventId>0</eventId>
+        </event>
+    </service>
+    <schema>
+        <sequenceType name="AuthorizationRequest">
+            <element name="uuid" type="Int32" minOccurs="0" maxOccurs="1"/>
+            <element name="ipAddress" type="String" minOccurs="0" maxOccurs="1"/>
+            <element name="requireAsidEquivalence" type="Boolean" minOccurs="0" maxOccurs="1"/>
+            <element name="token" type="String" minOccurs="0" maxOccurs="1"/>
+            <element name="emrsId" type="String" minOccurs="0" maxOccurs="1"/>
+            <element name="authId" type="String" minOccurs="0" maxOccurs="1"/>
+            <element name="appName" type="String" minOccurs="0" maxOccurs="1"/>
+        </sequenceType>
+        <sequenceType name="AuthorizationSuccess">
+        </sequenceType>
+        <sequenceType name="ErrorInfo">
+            <element name="code" type="Int32" minOccurs="1" maxOccurs="1"/>
+            <element name="message" type="String" minOccurs="1" maxOccurs="1"/>
+            <element name="category" type="String" minOccurs="1" maxOccurs="1"/>
+            <element name="subcategory" type="String" minOccurs="1" maxOccurs="1"/>
+            <element name="source" type="String" minOccurs="1" maxOccurs="1"/>
+        </sequenceType>
+        <sequenceType name="PricingFailureInfo">
+            <element name="pricingSource" type="Int32" minOccurs="1" maxOccurs="1"/>
+            <element name="pricingClass" type="Int32" minOccurs="1" maxOccurs="1"/>
+        </sequenceType>
+        <sequenceType name="MopFailureInfo">
+            <element name="asidHasInsidePrice" type="Int32" minOccurs="1" maxOccurs="1"/>
+            <element name="asidMopLevel" type="Int32" minOccurs="1" maxOccurs="1"/>
+            <element name="userHasInsidePrice" type="Int32" minOccurs="1" maxOccurs="1"/>
+            <element name="userMopLevel" type="Int32" minOccurs="1" maxOccurs="1"/>
+        </sequenceType>
+        <sequenceType name="EntitlementFailureInfo">
+            <element name="entitlementId" type="Int32" minOccurs="1" maxOccurs="1"/>
+            <element name="reason" type="ErrorInfo" minOccurs="1" maxOccurs="1"/>
+            <element name="pricingFailureInfo" type="PricingFailureInfo" minOccurs="0" maxOccurs="1"/>
+            <element name="mopFailureInfo" type="MopFailureInfo" minOccurs="0" maxOccurs="1"/>
+        </sequenceType>
+        <sequenceType name="AuthorizationFailure">
+            <element name="reason" type="ErrorInfo" minOccurs="1" maxOccurs="1"/>
+            <element name="entitlementFailures" type="EntitlementFailureInfo" minOccurs="0" maxOccurs="unbounded"/>
+        </sequenceType>
+        <sequenceType name="Update">
+            <element name="reason" type="ErrorInfo" minOccurs="1" maxOccurs="1"/>
+        </sequenceType>
+        <sequenceType name="UserInfo">
+            <element name="uuid" type="Int32" minOccurs="1" maxOccurs="1"/>
+            <element name="sid" type="Int32" minOccurs="1" maxOccurs="1"/>
+            <element name="sidInstance" type="Int32" minOccurs="1" maxOccurs="1"/>
+            <element name="terminalSid" type="Int32" minOccurs="1" maxOccurs="1"/>
+            <element name="terminalSidInstance" type="Int32" minOccurs="1" maxOccurs="1"/>
+        </sequenceType>
+        <sequenceType name="UserEntitlementsRequest">
+            <element name="userInfo" type="UserInfo" minOccurs="1" maxOccurs="1"/>
+        </sequenceType>
+        <sequenceType name="UserEntitlementsResponse">
+            <element name="eids" type="Int32" minOccurs="0" maxOccurs="unbounded"/>
+        </sequenceType>
+        <choiceType name="Response">
+            <element name="AuthorizationSuccess" type="AuthorizationSuccess" minOccurs="1" maxOccurs="1"/>
+            <element name="AuthorizationFailure" type="AuthorizationFailure" minOccurs="1" maxOccurs="1"/>
+            <element name="ResponseError" type="ErrorInfo" minOccurs="1" maxOccurs="1"/>
+            <element name="Update" type="Update" minOccurs="1" maxOccurs="1"/>
+            <element name="UserEntitlementsResponse" type="UserEntitlementsResponse" minOccurs="1" maxOccurs="1"/>
+        </choiceType>
+    </schema>
+</ServiceDefinition>

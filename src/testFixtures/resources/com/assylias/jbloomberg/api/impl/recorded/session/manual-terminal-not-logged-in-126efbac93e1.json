@@ -1,0 +1,68 @@
+{
+  "kind": "session",
+  "recordedAt": "2026-11-30T08:56:20.618706800Z",
+  "blpapiVersion": "3.26.10.1",
+  "sanitised": true,
+  "source": "manual",
+  "note": "The Bloomberg terminal application was installed and running on the machine and the user was logged out of it. bbcomm was not started by this program.",
+  "events": [
+    {
+      "type": "SESSION_STATUS",
+      "messages": [
+        {
+          "messageType": "SessionStartupFailure",
+          "element": {
+            "name": "SessionStartupFailure",
+            "datatype": "SEQUENCE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "reason",
+                "datatype": "SEQUENCE",
+                "array": false,
+                "null": false,
+                "children": [
+                  {
+                    "name": "source",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "BLPAPI"
+                  },
+                  {
+                    "name": "errorCode",
+                    "datatype": "INT32",
+                    "array": false,
+                    "null": false,
+                    "value": -1
+                  },
+                  {
+                    "name": "category",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "IO_ERROR"
+                  },
+                  {
+                    "name": "description",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": false,
+                    "value": "Failed to finish connect. Connection refused: getsockopt"
+                  },
+                  {
+                    "name": "subcategory",
+                    "datatype": "STRING",
+                    "array": false,
+                    "null": true
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,324 @@
+{
+  "kind": "request",
+  "operation": "ReferenceDataRequest",
+  "service": "//blp/refdata",
+  "key": {
+    "text": "ReferenceDataRequest\nservice: //blp/refdata\nidentity: session\nsecurities[0] = SIE GY Equity\nfields[0] = PX_LAST\nfields[1] = NAME\nfields[2] = CIE_DES_NUM_LINES\nfields[3] = NUM_OF_EMPLOYEES\nfields[4] = ID_BB_PRIM_SECURITY_FLAG\nfields[5] = LAST_UPDATE_DT\nfields[6] = LAST_UPDATE\nfields[7] = TRADING_DAY_START_TIME_EOD\nfields[8] = DVD_HIST\noverrides[0].fieldId = DVD_END_DT\noverrides[0].value = 20260630\noverrides[1].fieldId = DVD_START_DT\noverrides[1].value = 20260101\n",
+    "hash": "467c6facb6d810e5b0043b348ff7a594847d36978e27f14a5148f716befafb02"
+  },
+  "recordedAt": "2026-11-30T08:17:27.967634500Z",
+  "blpapiVersion": "3.26.10.1",
+  "sanitised": true,
+  "source": "automatic",
+  "events": [
+    {
+      "type": "RESPONSE",
+      "messages": [
+        {
+          "messageType": "ReferenceDataResponse",
+          "correlationSlot": "request",
+          "element": {
+            "name": "ReferenceDataResponse",
+            "datatype": "CHOICE",
+            "array": false,
+            "null": false,
+            "children": [
+              {
+                "name": "securityData",
+                "datatype": "SEQUENCE",
+                "array": true,
+                "null": false,
+                "values": [
+                  {
+                    "name": "securityData",
+                    "datatype": "SEQUENCE",
+                    "array": false,
+                    "null": false,
+                    "children": [
+                      {
+                        "name": "security",
+                        "datatype": "STRING",
+                        "array": false,
+                        "null": false,
+                        "value": "SIE GY Equity"
+                      },
+                      {
+                        "name": "eidData",
+                        "datatype": "INT32",
+                        "array": true,
+                        "null": false,
+                        "values": []
+                      },
+                      {
+                        "name": "fieldExceptions",
+                        "datatype": "SEQUENCE",
+                        "array": true,
+                        "null": false,
+                        "values": [
+                          {
+                            "name": "fieldExceptions",
+                            "datatype": "SEQUENCE",
+                            "array": false,
+                            "null": false,
+                            "children": [
+                              {
+                                "name": "fieldId",
+                                "datatype": "STRING",
+                                "array": false,
+                                "null": false,
+                                "value": "CIE_DES_NUM_LINES"
+                              },
+                              {
+                                "name": "errorInfo",
+                                "datatype": "SEQUENCE",
+                                "array": false,
+                                "null": false,
+                                "children": [
+                                  {
+                                    "name": "source",
+                                    "datatype": "STRING",
+                                    "array": false,
+                                    "null": false,
+                                    "value": "SERVICE"
+                                  },
+                                  {
+                                    "name": "code",
+                                    "datatype": "INT32",
+                                    "array": false,
+                                    "null": false,
+                                    "value": 9
+                                  },
+                                  {
+                                    "name": "category",
+                                    "datatype": "STRING",
+                                    "array": false,
+                                    "null": false,
+                                    "value": "BAD_FLD"
+                                  },
+                                  {
+                                    "name": "message",
+                                    "datatype": "STRING",
+                                    "array": false,
+                                    "null": false,
+                                    "value": "Field not valid"
+                                  },
+                                  {
+                                    "name": "subcategory",
+                                    "datatype": "STRING",
+                                    "array": false,
+                                    "null": false,
+                                    "value": "INVALID_FIELD"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "name": "fieldData",
+                        "datatype": "SEQUENCE",
+                        "array": false,
+                        "null": false,
+                        "children": [
+                          {
+                            "name": "DVD_HIST",
+                            "datatype": "SEQUENCE",
+                            "array": true,
+                            "null": false,
+                            "values": [
+                              {
+                                "name": "DVD_HIST",
+                                "datatype": "SEQUENCE",
+                                "array": false,
+                                "null": false,
+                                "children": [
+                                  {
+                                    "name": "Declared Date",
+                                    "datatype": "DATE",
+                                    "array": false,
+                                    "null": false,
+                                    "value": {
+                                      "year": 2025,
+                                      "month": 11,
+                                      "day": 13,
+                                      "parts": [
+                                        "YEAR",
+                                        "MONTH",
+                                        "DAY_OF_MONTH"
+                                      ]
+                                    }
+                                  },
+                                  {
+                                    "name": "Ex-Date",
+                                    "datatype": "DATE",
+                                    "array": false,
+                                    "null": false,
+                                    "value": {
+                                      "year": 2026,
+                                      "month": 2,
+                                      "day": 13,
+                                      "parts": [
+                                        "YEAR",
+                                        "MONTH",
+                                        "DAY_OF_MONTH"
+                                      ]
+                                    }
+                                  },
+                                  {
+                                    "name": "Record Date",
+                                    "datatype": "DATE",
+                                    "array": false,
+                                    "null": false,
+                                    "value": {
+                                      "year": 2026,
+                                      "month": 2,
+                                      "day": 16,
+                                      "parts": [
+                                        "YEAR",
+                                        "MONTH",
+                                        "DAY_OF_MONTH"
+                                      ]
+                                    }
+                                  },
+                                  {
+                                    "name": "Payable Date",
+                                    "datatype": "DATE",
+                                    "array": false,
+                                    "null": false,
+                                    "value": {
+                                      "year": 2026,
+                                      "month": 2,
+                                      "day": 17,
+                                      "parts": [
+                                        "YEAR",
+                                        "MONTH",
+                                        "DAY_OF_MONTH"
+                                      ]
+                                    }
+                                  },
+                                  {
+                                    "name": "Dividend Amount",
+                                    "datatype": "FLOAT64",
+                                    "array": false,
+                                    "null": false,
+                                    "value": 1.1
+                                  },
+                                  {
+                                    "name": "Dividend Frequency",
+                                    "datatype": "STRING",
+                                    "array": false,
+                                    "null": false,
+                                    "value": "Annual"
+                                  },
+                                  {
+                                    "name": "Dividend Type",
+                                    "datatype": "STRING",
+                                    "array": false,
+                                    "null": false,
+                                    "value": "Regular Cash"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "name": "PX_LAST",
+                            "datatype": "FLOAT64",
+                            "array": false,
+                            "null": false,
+                            "value": 2.1
+                          },
+                          {
+                            "name": "NAME",
+                            "datatype": "STRING",
+                            "array": false,
+                            "null": false,
+                            "value": "SIEMENS AG-REG"
+                          },
+                          {
+                            "name": "NUM_OF_EMPLOYEES",
+                            "datatype": "INT32",
+                            "array": false,
+                            "null": false,
+                            "value": 100
+                          },
+                          {
+                            "name": "ID_BB_PRIM_SECURITY_FLAG",
+                            "datatype": "CHAR",
+                            "array": false,
+                            "null": false,
+                            "value": "Y"
+                          },
+                          {
+                            "name": "LAST_UPDATE_DT",
+                            "datatype": "DATE",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "year": 2026,
+                              "month": 11,
+                              "day": 30,
+                              "parts": [
+                                "YEAR",
+                                "MONTH",
+                                "DAY_OF_MONTH"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "LAST_UPDATE",
+                            "datatype": "DATETIME",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "hour": 8,
+                              "minute": 17,
+                              "second": 25,
+                              "picosecond": 0,
+                              "parts": [
+                                "HOUR",
+                                "MINUTE",
+                                "SECOND",
+                                "PICOSECOND"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "TRADING_DAY_START_TIME_EOD",
+                            "datatype": "TIME",
+                            "array": false,
+                            "null": false,
+                            "value": {
+                              "hour": 8,
+                              "minute": 0,
+                              "second": 0,
+                              "picosecond": 0,
+                              "parts": [
+                                "HOUR",
+                                "MINUTE",
+                                "SECOND",
+                                "PICOSECOND"
+                              ]
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "name": "sequenceNumber",
+                        "datatype": "INT32",
+                        "array": false,
+                        "null": false,
+                        "value": 0
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
