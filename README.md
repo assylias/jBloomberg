@@ -48,7 +48,7 @@ jBloomberg is a high-level Java wrapper around the [Bloomberg Java API (`blpapi`
   test your own code without a terminal. It answers with data that your test provides, in the shapes of Bloomberg's
   own responses.
 
-The [Javadoc](https://assylias.github.io/jBloomberg/apidocs/index.html) documents the whole API. The documentation of
+The [Javadoc](https://javadoc.io/doc/com.assylias/jbloomberg) documents the whole API. The documentation of
 the package `com.assylias.jbloomberg.api` includes a table of the Java types that a field can be read as.
 
 ### Requirements
