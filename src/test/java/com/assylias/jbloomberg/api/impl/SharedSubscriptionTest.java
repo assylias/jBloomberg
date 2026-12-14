@@ -1476,4 +1476,36 @@ public class SharedSubscriptionTest {
         assertEquals(Set.of(), slots.securities());
         assertEquals(new Status.NotSubscribed(), slots.status(ESA));
     }
+
+    /**
+     * A consumer re-adding the security from its failed callback, while the dispatcher is still between telling it
+     * and forgetting the failed correlation id, gets a subscription of its own rather than the re-add being dropped
+     * as already watched (issue #65).
+     */
+    @Test
+    public void aRetryFromInsideTheFailedCallbackGetsASubscriptionOfItsOwn() throws Exception {
+        Hooked bbg = new Hooked();
+        Told told = new Told();
+        Slots<FieldData> slots = slots(bbg, told);
+        slots.add(List.of(ESA));
+        CorrelationID failed = bbg.idOf(ESA);
+        CountDownLatch inWindow = new CountDownLatch(1);
+        CountDownLatch retried = new CountDownLatch(1);
+        told.hook.set(slot -> {
+            inWindow.countDown();
+            awaitQuietly(retried);
+        });
+        Thread consumer = start("retrying consumer", () -> {
+            awaitQuietly(inWindow);
+            slots.add(List.of(ESA));
+            retried.countDown();
+        });
+
+        bbg.subscriptions.dispatch(failed, badSecurity());
+        join(consumer);
+
+        assertEquals(Set.of(ESA), slots.securities(), "the re-add was dropped");
+        assertEquals(2, bbg.terminal.subscribed().size(), "the retry was not subscribed");
+        assertFalse(failed.equals(bbg.lastIdOf(ESA)), "the retry kept the failed correlation id");
+    }
 }

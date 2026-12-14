@@ -130,7 +130,10 @@ final class Slots<T> implements Subscriptions.Sink {
         try {
             if (closed) throw new IllegalStateException("Closed");
             Set<String> toAdd = new LinkedHashSet<>(requested);
-            toAdd.removeAll(ids.keySet());
+            // A security whose slot has failed is on its way out of ids — the failure is being handed out now —
+            // so it is not watched any more and re-adding it must subscribe it again rather than be dropped as
+            // already watched (issue #65).
+            toAdd.removeIf(security -> ids.containsKey(security) && !failed(security));
             if (toAdd.isEmpty()) return;
             Map<String, @Nullable Slot> previous = new LinkedHashMap<>();
             toAdd.forEach(security -> {
@@ -153,6 +156,15 @@ final class Slots<T> implements Subscriptions.Sink {
         } finally {
             membership.unlock();
         }
+    }
+
+    /**
+     * Whether the security's slot has already failed: such a slot's correlation id is being forgotten, so the
+     * security counts as no longer watched even for a moment before it goes.
+     */
+    private boolean failed(String security) {
+        Slot slot = slots.get(security);
+        return slot != null && slot.status instanceof Status.Failed;
     }
 
     /**
@@ -340,14 +352,16 @@ final class Slots<T> implements Subscriptions.Sink {
 
     /**
      * Ends a security for this consumer, once: what it read as null is forgotten, the consumer is told, and only then
-     * is it no longer watched, so that a remove in between still finds it and the security ends by its failure.
+     * is its correlation id forgotten — and only if it is still the one that failed, so that a remove in between still
+     * finds it, a re-add from the callback keeps the subscription it just got, and the security ends by its failure.
      */
     private void fail(Slot slot, DataError error) {
         if (slot.status instanceof Status.Failed) return;
         slot.rejected.clear();
         slot.status = new Status.Failed(error);
+        CorrelationID id = ids.get(slot.security);
         listener.onFailed(slot, error);
-        ids.remove(slot.security);
+        ids.remove(slot.security, id);
     }
 
     /**
