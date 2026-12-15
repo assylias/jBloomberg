@@ -43,7 +43,9 @@ public interface Subscription<T> extends AutoCloseable {
 
     /**
      * Returns the securities subscribed: those added and not removed, without those that have
-     * {@link Status.Failed failed}.
+     * {@link Status.Failed failed}. A security that fails leaves the set once its failure has been handled, which can
+     * be a moment after its status reads {@code Failed} and after its {@link SubscriptionEvent.Failed} reaches the
+     * consumer.
      *
      * @return the securities, in the order they were added; a security removed and added again comes last
      */

@@ -67,8 +67,10 @@ public sealed interface SubscriptionEvent<T> {
      * The security will receive nothing more, for the reason that {@link Status.Failed} gives. For example: an unknown
      * ticker, a missing entitlement, a subscription limit exceeded, or values the record's constructor refused.
      * <p>
-     * It follows the {@link StatusChanged} to that status. {@link Subscription#securities()} no longer lists the
-     * security; adding it again subscribes it afresh.
+     * It follows the {@link StatusChanged} to that status. {@link Subscription#securities()} stops listing the security
+     * once the failure has been handled, which can be a moment after this event is delivered: a call from the
+     * consumer handling it may still find the security listed. Adding it again subscribes it afresh, from the consumer
+     * handling this event too.
      *
      * @param <T>      the type of the snapshot
      * @param security the security, as it was subscribed
