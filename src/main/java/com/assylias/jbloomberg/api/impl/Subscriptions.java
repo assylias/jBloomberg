@@ -49,11 +49,12 @@ import java.util.concurrent.locks.ReentrantLock;
  * Every message is handed to each subscriber's slots in turn, so each keeps its own snapshot, status, conflation and
  * buffer, and none of them can hold up another: what a slow consumer does with a message happens on its own thread.
  * <p>
- * Locks are taken in one order: a subscription's slots, then {@link #lock}, then a subscription's own lock, then a
- * consumer's queue. The dispatch takes only the last two, and {@link #lock} only when nobody holds it: it takes a
- * consumer whose security has failed off the subscription itself, and a subscription it leaves without consumers is
- * retired by whichever thread holds {@link #lock} next, so that the dispatch never waits for a blpapi call made under
- * it. Nothing waits for {@link #lock} while holding a subscription's own lock.
+ * Locks are taken in one order: a subscription's slots, then {@link #lock}, then a subscription's own lock, then the
+ * lock a consumer's security fails under, then a consumer's queue. The dispatch takes only the last three, and
+ * {@link #lock} only when nobody holds it: it takes a consumer whose security has failed off the subscription itself,
+ * and a subscription it leaves without consumers is retired by whichever thread holds {@link #lock} next, so that the
+ * dispatch never waits for a blpapi call made under it. Nothing waits for {@link #lock} while holding a subscription's
+ * own lock.
  */
 final class Subscriptions {
 
