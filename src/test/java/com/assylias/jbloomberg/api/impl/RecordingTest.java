@@ -9,7 +9,6 @@ import com.bloomberglp.blpapi.EventQueue;
 import com.bloomberglp.blpapi.Request;
 import com.bloomberglp.blpapi.Service;
 import com.bloomberglp.blpapi.Session;
-import com.fasterxml.jackson.databind.JsonNode;
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
@@ -156,7 +155,7 @@ public class RecordingTest {
         assertTrue(Files.exists(terminal.recordedRoot().resolve(file)), file + " under the recorded root");
         Recording live = Recordings.read(terminal.rawRoot().resolve(file));
         Recording committed = Recordings.read(terminal.recordedRoot().resolve(file));
-        System.out.println("what was recorded: " + Recordings.toJson(committed));
+        System.out.println("what was recorded: " + RecordingWriter.toJson(committed));
         assertEquals(KEY, committed.key().text());
         assertEquals(Recording.Source.AUTOMATIC, committed.source());
         assertEquals("//blp/refdata", committed.service());
@@ -206,10 +205,10 @@ public class RecordingTest {
         for (Recording.Event event : recording.events()) {
             for (Recording.Message message : event.messages()) {
                 Recording.Element price = find(message.element(), "PX_LAST");
-                if (price != null && price.value() != null) return price.value().doubleValue();
+                if (price != null && price.value() != null) return ((Recording.Numeral) price.value()).doubleValue();
             }
         }
-        throw new AssertionError("No PX_LAST in " + Recordings.toJson(recording));
+        throw new AssertionError("No PX_LAST in " + RecordingWriter.toJson(recording));
     }
 
     private static Recording.@Nullable Element find(Recording.Element node, String name) {
@@ -258,8 +257,8 @@ public class RecordingTest {
         List<Recording.Element> same = children(committed);
         assertEquals(nodes.size(), same.size(), where);
         for (int i = 0; i < nodes.size(); i++) assertSameExceptItsNumbers(nodes.get(i), same.get(i), where);
-        JsonNode value = live.value();
-        if (value == null || value.isNumber()) return;
+        Recording.Value value = live.value();
+        if (value == null || value instanceof Recording.Numeral) return;
         assertEquals(value, committed.value(), where);
     }
 

@@ -112,8 +112,9 @@ final class ResponseSchema {
             for (Recording.Element item : items) {
                 if (complex(child.datatype())) {
                     if (!item.isNull()) learn(nested, item);
-                } else if (Schema.Datatype.ENUMERATION.toString().equals(child.datatype()) && item.value() != null) {
-                    seen.enumerators.add(item.value().textValue());
+                } else if (Schema.Datatype.ENUMERATION.toString().equals(child.datatype())
+                        && item.value() instanceof Recording.Text enumerator) {
+                    seen.enumerators.add(enumerator.text());
                 }
             }
         }

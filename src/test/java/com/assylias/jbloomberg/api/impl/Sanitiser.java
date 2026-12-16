@@ -1,8 +1,6 @@
 package com.assylias.jbloomberg.api.impl;
 
 import com.bloomberglp.blpapi.Schema;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.node.JsonNodeFactory;
 
 import java.net.InetAddress;
 import java.net.UnknownHostException;
@@ -81,7 +79,6 @@ final class Sanitiser {
     private static final String FLOAT64 = Schema.Datatype.FLOAT64.toString();
     private static final String STRING = Schema.Datatype.STRING.toString();
     private static final Set<String> NON_FINITE = Set.of("NaN", "Infinity", "-Infinity");
-    private static final JsonNodeFactory NODES = JsonNodeFactory.instance;
 
     private static final Pattern TRADE_ID = Pattern.compile("(?i).*trade_?(original_)?id(entifier)?.*");
     private static final String PUBLISHER = "RT_API_MACHINE";
@@ -210,7 +207,7 @@ final class Sanitiser {
             boolean inside = !ERROR_BLOCKS.contains(node.name()) && (insideContainer || container(node));
             List<Recording.Element> children = node.children();
             List<Recording.Element> values = node.values();
-            JsonNode value = node.value();
+            Recording.Value value = node.value();
             if (children != null) {
                 return new Recording.Element(node.name(), node.datatype(), node.array(), node.isNull(), null,
                         elements(children, inside), null);
@@ -220,7 +217,8 @@ final class Sanitiser {
                         elements(values, inside));
             }
             if (value == null) return node;
-            JsonNode replaced = value.isTextual() ? text(node.name(), node.datatype(), value) : value;
+            Recording.Value replaced = value instanceof Recording.Text text ? text(node.name(), node.datatype(), text)
+                    : value;
             if (inside && numbers) replaced = number(node, replaced);
             return replaced.equals(value) ? node : new Recording.Element(node.name(), node.datatype(), node.array(),
                     node.isNull(), replaced, null, null);
@@ -243,7 +241,7 @@ final class Sanitiser {
                 for (int i = 0; i < Math.min(ENTITLEMENTS_KEPT, ids.size()); i++) {
                     Recording.Element id = ids.get(i);
                     standIns.add(new Recording.Element(id.name(), id.datatype(), id.array(), id.isNull(),
-                            NODES.numberNode(i + 1), null, null));
+                            Recording.Numeral.of(i + 1), null, null));
                 }
                 replaced.add(new Recording.Element(child.name(), child.datatype(), child.array(), child.isNull(), null,
                         null, standIns));
@@ -258,13 +256,13 @@ final class Sanitiser {
             return replaced;
         }
 
-        private JsonNode text(String name, String datatype, JsonNode value) {
-            String text = value.textValue();
-            if (datatype.equals(STRING) && TRADE_ID.matcher(name).matches()) return NODES.textNode(tradeId(text));
-            if (name.equals(PUBLISHER)) return NODES.textNode(HOST);
-            if (name.equals(SOURCE) && SERVER.matcher(text).matches()) return NODES.textNode(SERVICE);
+        private Recording.Text text(String name, String datatype, Recording.Text value) {
+            String text = value.text();
+            if (datatype.equals(STRING) && TRADE_ID.matcher(name).matches()) return new Recording.Text(tradeId(text));
+            if (name.equals(PUBLISHER)) return new Recording.Text(HOST);
+            if (name.equals(SOURCE) && SERVER.matcher(text).matches()) return new Recording.Text(SERVICE);
             if (name.equals(SERVER_ID) && !BBCOMM.matcher(text).matches()) {
-                return NODES.textNode(SERVER_ID_REPLACEMENT);
+                return new Recording.Text(SERVER_ID_REPLACEMENT);
             }
             String replaced = NODE.matcher(text).replaceAll(Matcher.quoteReplacement(NODE_REPLACEMENT));
             replaced = SERVER_ID_PARTS.matcher(replaced).replaceAll("$1 " + SERVER_ID_REPLACEMENT);
@@ -272,7 +270,7 @@ final class Sanitiser {
             Matcher bbcomm = BBCOMM.matcher(replaced);
             if (bbcomm.matches()) replaced = "bbcomm-" + MACHINE + "-" + SERIAL;
             for (Pattern machine : machineNames) replaced = machine.matcher(replaced).replaceAll(MACHINE);
-            return replaced.equals(text) ? value : NODES.textNode(replaced);
+            return replaced.equals(text) ? value : new Recording.Text(replaced);
         }
 
         /**
@@ -287,27 +285,26 @@ final class Sanitiser {
             return replacement;
         }
 
-        private JsonNode number(Recording.Element node, JsonNode value) {
+        private Recording.Value number(Recording.Element node, Recording.Value value) {
             String datatype = node.datatype();
             boolean integer = datatype.equals(INT32) || datatype.equals(INT64);
             boolean floatingPoint = datatype.equals(FLOAT32) || datatype.equals(FLOAT64);
             if (!integer && !floatingPoint) return value;
-            if (value.isNumber() && (value.doubleValue() == 0.0 || !Double.isFinite(value.doubleValue()))) {
+            if (value instanceof Recording.Numeral n && (n.doubleValue() == 0.0 || !Double.isFinite(n.doubleValue()))) {
                 return value;
             }
-            if (floatingPoint && value.isTextual() && NON_FINITE.contains(value.textValue())) return value;
-            if (!value.isNumber()) {
+            if (floatingPoint && value instanceof Recording.Text t && NON_FINITE.contains(t.text())) return value;
+            if (!(value instanceof Recording.Numeral numeral) || (integer && !numeral.integral())) {
                 throw new IllegalArgumentException("Cannot sanitise " + node.name() + ": " + datatype + " with value "
                         + value);
             }
             if (integer) {
-                long real = value.longValue();
-                long synthetic = Long.signum(real) * syntheticInteger(real);
-                return datatype.equals(INT32) ? NODES.numberNode((int) synthetic) : NODES.numberNode(synthetic);
+                long real = numeral.longValue();
+                return Recording.Numeral.of(Long.signum(real) * syntheticInteger(real));
             }
-            double real = value.doubleValue();
+            double real = numeral.doubleValue();
             double synthetic = Math.signum(real) * syntheticFloatingPoint(real);
-            return datatype.equals(FLOAT32) ? NODES.numberNode((float) synthetic) : NODES.numberNode(synthetic);
+            return datatype.equals(FLOAT32) ? Recording.Numeral.of((float) synthetic) : Recording.Numeral.of(synthetic);
         }
 
         private long syntheticInteger(long real) {

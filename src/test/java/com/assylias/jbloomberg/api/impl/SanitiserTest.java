@@ -4,7 +4,6 @@ import com.bloomberglp.blpapi.CorrelationID;
 import com.bloomberglp.blpapi.Datetime;
 import com.bloomberglp.blpapi.Element;
 import com.bloomberglp.blpapi.Schema;
-import com.fasterxml.jackson.databind.node.JsonNodeFactory;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -488,12 +487,12 @@ public class SanitiserTest {
         Recording second = Sanitiser.sanitise(raw);
 
         assertEquals(first, second);
-        assertEquals(Recordings.toJson(first), Recordings.toJson(second));
-        assertNotEquals(Recordings.toJson(raw), Recordings.toJson(first));
+        assertEquals(RecordingWriter.toJson(first), RecordingWriter.toJson(second));
+        assertNotEquals(RecordingWriter.toJson(raw), RecordingWriter.toJson(first));
 
         Recorder.write(folder.resolve("raw"), folder.resolve("recorded"), raw, "IBM", KEY_HEX);
         Recording rawReadBack = Recordings.read(Recordings.file(folder.resolve("raw"), raw, "IBM", KEY_HEX));
-        assertEquals(Recordings.toJson(first), Recordings.toJson(Sanitiser.sanitise(rawReadBack)));
+        assertEquals(RecordingWriter.toJson(first), RecordingWriter.toJson(Sanitiser.sanitise(rawReadBack)));
     }
 
     @Test
@@ -505,7 +504,7 @@ public class SanitiserTest {
         Recording unflagged = new Recording(sanitised.kind(), sanitised.operation(), sanitised.service(),
                 sanitised.subscription(), sanitised.key(), sanitised.recordedAt(), sanitised.blpapiVersion(), false,
                 sanitised.source(), sanitised.note(), sanitised.events());
-        assertEquals(Recordings.toJson(sanitised), Recordings.toJson(Sanitiser.sanitise(unflagged)));
+        assertEquals(RecordingWriter.toJson(sanitised), RecordingWriter.toJson(Sanitiser.sanitise(unflagged)));
 
         Recorder.write(folder.resolve("first-raw"), folder.resolve("first"), raw, "IBM", KEY_HEX);
         Path first = Recordings.file(folder.resolve("first"), sanitised, "IBM", KEY_HEX);
@@ -521,7 +520,7 @@ public class SanitiserTest {
     @Test
     public void aNumberTheFormatDoesNotHold_failsSayingWhich() {
         Recording.Element text = new Recording.Element("PX_LAST", "FLOAT64", false, false,
-                JsonNodeFactory.instance.textNode("150.5"), null, null);
+                new Recording.Text("150.5"), null, null);
         Recording.Element fieldData = new Recording.Element("fieldData", "SEQUENCE", false, false, null,
                 List.of(text), null);
         Recording.Element response = new Recording.Element("ReferenceDataResponse", "SEQUENCE", false, false, null,

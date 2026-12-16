@@ -6,8 +6,6 @@ import com.assylias.jbloomberg.api.SessionState;
 import com.assylias.jbloomberg.api.Tick;
 import com.bloomberglp.blpapi.Datetime;
 import com.bloomberglp.blpapi.Name;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.node.JsonNodeFactory;
 import org.jspecify.annotations.Nullable;
 
 import java.lang.reflect.Method;
@@ -354,7 +352,6 @@ final class ScriptedShapes {
     private static final String EXCHANGE_CODE = "exchangeCode";
     private static final String MARKET_DATA_EVENTS = "MarketDataEvents";
 
-    private static final JsonNodeFactory NODES = JsonNodeFactory.instance;
 
     /**
      * Every recording read in this process, since a recording answers the same however often it is replayed.
@@ -455,9 +452,9 @@ final class ScriptedShapes {
     }
 
     private static String text(Recording.Element element) {
-        JsonNode value = element.value();
+        Recording.Value value = element.value();
         if (value == null) throw new AssertionError("The recorded " + element.name() + " has no value");
-        return value.asText();
+        return value instanceof Recording.Text text ? text.text() : value.toString();
     }
 
     private static Recording.Element valueBlock(List<String> fields, Security security) {
@@ -1240,16 +1237,14 @@ final class ScriptedShapes {
 
     // ---- values ---------------------------------------------------------------------------------------------------
 
-    private static JsonNode node(Object value) {
-        if (value instanceof Double d) {
-            return d.isNaN() || d.isInfinite() ? NODES.textNode(String.valueOf(d)) : NODES.numberNode(d);
-        }
-        if (value instanceof Float f) return NODES.numberNode(f.doubleValue());
-        if (value instanceof Integer i) return NODES.numberNode(i);
-        if (value instanceof Short s) return NODES.numberNode(s.intValue());
-        if (value instanceof Byte b) return NODES.numberNode(b.intValue());
-        if (value instanceof Long l) return NODES.numberNode(l);
-        if (value instanceof Boolean b) return NODES.booleanNode(b);
+    private static Recording.Value node(Object value) {
+        if (value instanceof Double d) return Recordings.floatingPoint(d);
+        if (value instanceof Float f) return Recordings.floatingPoint(f.doubleValue());
+        if (value instanceof Integer i) return Recording.Numeral.of(i);
+        if (value instanceof Short s) return Recording.Numeral.of(s);
+        if (value instanceof Byte b) return Recording.Numeral.of(b);
+        if (value instanceof Long l) return Recording.Numeral.of(l);
+        if (value instanceof Boolean b) return new Recording.Bool(b);
         if (value instanceof Datetime datetime) return Recordings.datetime(datetime);
         if (value instanceof LocalDate date) return Recordings.datetime(blpDate(date));
         if (value instanceof LocalDateTime datetime) return Recordings.datetime(blpDatetime(datetime));
@@ -1259,7 +1254,7 @@ final class ScriptedShapes {
             return Recordings.datetime(blpDatetime(instant.atOffset(ZoneOffset.UTC)));
         }
         if (value instanceof OffsetDateTime datetime) return Recordings.datetime(blpDatetime(datetime));
-        return NODES.textNode(String.valueOf(value));
+        return new Recording.Text(String.valueOf(value));
     }
 
     private static Datetime blpDate(LocalDate date) {

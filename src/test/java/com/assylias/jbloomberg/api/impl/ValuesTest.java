@@ -5,7 +5,6 @@ import com.assylias.jbloomberg.api.Ccy;
 import com.bloomberglp.blpapi.Datetime;
 import com.bloomberglp.blpapi.Element;
 import com.bloomberglp.blpapi.Schema;
-import com.fasterxml.jackson.databind.node.JsonNodeFactory;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -272,7 +271,7 @@ public class ValuesTest {
     public void of_anEmptyChildOfASequenceIsNoValue() {
         Element row = Recordings.element(new Recording.Element("row", "SEQUENCE", false, false, null, List.of(
                 new Recording.Element("PX_LAST", "FLOAT64", false, true, null, null, null),
-                new Recording.Element("NAME", "STRING", false, false, JsonNodeFactory.instance.textNode("IBM"), null,
+                new Recording.Element("NAME", "STRING", false, false, new Recording.Text("IBM"), null,
                         null)), null));
         Map<String, Object> expected = new LinkedHashMap<>();
         expected.put("PX_LAST", null);

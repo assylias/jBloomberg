@@ -44,16 +44,13 @@ dependencies {
     api("org.jspecify:jspecify:1.0.1")
     implementation("org.slf4j:slf4j-api:2.0.17")
 
-    // The fixtures replay Bloomberg's own types, so blpapi is on their compile classpath as it is on the library's;
-    // Jackson reads and writes the recordings and is theirs alone.
+    // The fixtures replay Bloomberg's own types, so blpapi is on their compile classpath as it is on the library's.
+    // They read the recordings with a reader of their own, so that they bring no JSON library to their users.
     testFixturesImplementation("com.assylias:blpapi:$blpapiVersion")
-    testFixturesImplementation("com.fasterxml.jackson.core:jackson-databind:2.21.2")
 
     testImplementation(platform("org.junit:junit-bom:6.1.3"))
     testImplementation("org.junit.jupiter:junit-jupiter")
     testImplementation("org.mockito:mockito-core:5.23.0")
-    // The sanitiser and the tests of the recording format read the JSON tree themselves
-    testImplementation("com.fasterxml.jackson.core:jackson-databind:2.21.2")
     // UnusedRecordings listens to the run through the platform's launcher
     testImplementation("org.junit.platform:junit-platform-launcher")
     testRuntimeOnly("org.slf4j:slf4j-simple:2.0.17")

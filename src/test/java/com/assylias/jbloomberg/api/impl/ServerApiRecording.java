@@ -254,7 +254,7 @@ public final class ServerApiRecording {
         if (computer != null && !computer.isBlank()) names.add(computer.trim());
         names.add(InetAddress.getLocalHost().getHostName());
         Recording sanitised = Sanitiser.sanitise(raw, names);
-        String json = Recordings.toJson(sanitised);
+        String json = RecordingWriter.toJson(sanitised);
         for (String secret : secrets) {
             if (json.toLowerCase(Locale.ROOT).contains(secret.toLowerCase(Locale.ROOT))) {
                 throw new IllegalStateException("The sanitised copy of " + name + " still holds " + secret
@@ -266,7 +266,7 @@ public final class ServerApiRecording {
         Files.createDirectories(recorded.getParent());
         Files.createDirectories(rawFile.getParent());
         Files.writeString(recorded, json, StandardCharsets.UTF_8);
-        Files.writeString(rawFile, Recordings.toJson(raw), StandardCharsets.UTF_8);
+        Files.writeString(rawFile, RecordingWriter.toJson(raw), StandardCharsets.UTF_8);
         print("sanitised recording: " + recorded.toAbsolutePath());
         print("raw recording, which stays on this machine: " + rawFile.toAbsolutePath());
     }

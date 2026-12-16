@@ -25,6 +25,12 @@ Maven:
   <classifier>test-fixtures</classifier>
   <scope>test</scope>
 </dependency>
+```
+
+The fixtures of 4.0.0 also need `jackson-databind`, which Maven does not bring, since the fixtures have no POM of
+their own. Maven users of 4.0.0 must add it:
+
+```xml
 <dependency>
   <groupId>com.fasterxml.jackson.core</groupId>
   <artifactId>jackson-databind</artifactId>
@@ -33,8 +39,7 @@ Maven:
 </dependency>
 ```
 
-Maven users must add `jackson-databind`. The fake uses Jackson to read responses that were recorded on a real terminal.
-The fixtures have no POM of their own, so Maven does not bring Jackson. Gradle does.
+The fixtures of later versions read the recorded responses themselves. They need nothing beyond jBloomberg.
 
 The fixtures run on the class path only, because they share a package with the library. If your project has a
 `module-info.java` and runs its tests with Maven Surefire, set `useModulePath` to `false` in Surefire's configuration.

@@ -5,7 +5,6 @@ import com.assylias.jbloomberg.api.DataError;
 import com.assylias.jbloomberg.api.ResponseStream;
 import com.assylias.jbloomberg.api.SecurityError;
 import com.bloomberglp.blpapi.Element;
-import com.fasterxml.jackson.databind.node.JsonNodeFactory;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
@@ -79,7 +78,7 @@ public class AnyRequestErrorsTest {
     @Unrecorded("No recorded reference answer holds a field sent without a value")
     public void aFieldSentWithoutAValueReadsNull() {
         Recording.Element security = new Recording.Element("securityData", "SEQUENCE", false, false, null, List.of(
-                new Recording.Element("security", "STRING", false, false, JsonNodeFactory.instance.textNode(IBM), null,
+                new Recording.Element("security", "STRING", false, false, new Recording.Text(IBM), null,
                         null),
                 new Recording.Element("fieldData", "SEQUENCE", false, false, null, List.of(
                         new Recording.Element("PX_LAST", "FLOAT64", false, true, null, null, null)), null)), null);

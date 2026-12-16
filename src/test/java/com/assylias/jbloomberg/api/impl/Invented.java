@@ -6,8 +6,6 @@ import com.bloomberglp.blpapi.Element;
 import com.bloomberglp.blpapi.Event;
 import com.bloomberglp.blpapi.Message;
 import com.bloomberglp.blpapi.Schema;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.node.JsonNodeFactory;
 import org.jspecify.annotations.Nullable;
 
 import java.lang.annotation.Annotation;
@@ -67,7 +65,6 @@ final class Invented {
      */
     private static final String SLOT = "invented";
 
-    private static final JsonNodeFactory NODES = JsonNodeFactory.instance;
 
     private Invented() {
     }
@@ -89,26 +86,26 @@ final class Invented {
     }
 
     static Element string(String name, String value) {
-        return scalar(name, Schema.Datatype.STRING, NODES.textNode(value));
+        return scalar(name, Schema.Datatype.STRING, new Recording.Text(value));
     }
 
     /**
      * An enumeration, e.g. a tick's {@code type}.
      */
     static Element enumeration(String name, String value) {
-        return scalar(name, Schema.Datatype.ENUMERATION, NODES.textNode(value));
+        return scalar(name, Schema.Datatype.ENUMERATION, new Recording.Text(value));
     }
 
     static Element number(String name, double value) {
-        return scalar(name, Schema.Datatype.FLOAT64, NODES.numberNode(value));
+        return scalar(name, Schema.Datatype.FLOAT64, Recordings.floatingPoint(value));
     }
 
     static Element integer(String name, int value) {
-        return scalar(name, Schema.Datatype.INT32, NODES.numberNode(value));
+        return scalar(name, Schema.Datatype.INT32, Recording.Numeral.of(value));
     }
 
     static Element bool(String name, boolean value) {
-        return scalar(name, Schema.Datatype.BOOL, NODES.booleanNode(value));
+        return scalar(name, Schema.Datatype.BOOL, new Recording.Bool(value));
     }
 
     static Element date(String name, Datetime value) {
@@ -119,7 +116,7 @@ final class Invented {
         return scalar(name, Schema.Datatype.DATETIME, Recordings.datetime(value));
     }
 
-    private static Element scalar(String name, Schema.Datatype datatype, JsonNode value) {
+    private static Element scalar(String name, Schema.Datatype datatype, Recording.Value value) {
         checkTheCallerMayBuildOne();
         return Recordings.element(new Recording.Element(name, datatype.toString(), false, false, value, null, null));
     }

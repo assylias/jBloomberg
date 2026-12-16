@@ -58,5 +58,6 @@ Runtime dependencies of `jbloomberg`:
 Runtime dependencies of the `test-fixtures` artifact:
 
 - `jbloomberg` itself, with its runtime dependencies above
-- Jackson Databind `2.21.2` (Apache License v2.0), which reads the recorded responses. It brings Jackson Core
-  `2.21.2` and Jackson Annotations `2.21` (Apache License v2.0). See [Unit testing](testing.md#dependency) for Maven.
+- in 4.0.0 only, Jackson Databind `2.21.2` (Apache License v2.0), which reads the recorded responses. It brings
+  Jackson Core `2.21.2` and Jackson Annotations `2.21` (Apache License v2.0). See [Unit testing](testing.md#dependency)
+  for Maven. Later versions read them without Jackson.

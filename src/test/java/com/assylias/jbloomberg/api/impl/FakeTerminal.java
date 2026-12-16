@@ -16,7 +16,6 @@ import com.bloomberglp.blpapi.Service;
 import com.bloomberglp.blpapi.Session;
 import com.bloomberglp.blpapi.SessionOptions;
 import com.bloomberglp.blpapi.SubscriptionList;
-import com.fasterxml.jackson.databind.node.JsonNodeFactory;
 import org.jspecify.annotations.Nullable;
 
 import java.io.IOException;
@@ -132,7 +131,6 @@ final class FakeTerminal implements RecordedSession.Terminal {
     private static final String EXCEPTIONS = "exceptions";
     private static final String FIELD_ID = "fieldId";
 
-    private static final JsonNodeFactory NODES = JsonNodeFactory.instance;
 
     /**
      * Every recording read in this JVM, by file, since a recording is the same however many tests replay it.
@@ -959,7 +957,7 @@ final class FakeTerminal implements RecordedSession.Terminal {
         List<Recording.Element> renamed = new ArrayList<>(children.size());
         for (Recording.Element child : children) {
             renamed.add(FIELD_ID.equals(child.name())
-                    ? new Recording.Element(child.name(), child.datatype(), false, false, NODES.textNode(fieldId),
+                    ? new Recording.Element(child.name(), child.datatype(), false, false, new Recording.Text(fieldId),
                             null, null)
                     : child);
         }
