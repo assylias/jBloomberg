@@ -6,7 +6,7 @@
 // -PsigningKeyFile, with -PsigningPassword, or as a GnuPG key ring (signing.keyId, signing.password,
 // signing.secretKeyRingFile). Everything is staged in build/staging-deploy, which ./gradlew checkMavenConsumer
 // [-Pmaven=<mvn executable>] resolves from to build src/maven-consumer, a Maven project that depends on jbloomberg as
-// the README tells Maven users to.
+// the README and docs/testing.md tell Maven users to.
 
 import org.gradle.api.publish.PublishingExtension
 import org.gradle.api.publish.maven.MavenPom
