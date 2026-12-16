@@ -10,7 +10,8 @@ import java.time.LocalDate;
  * A recording is found by the key of the request that asks for it, so a test that picks a window or a range of its own
  * gets a file of its own and fails on a machine with no terminal. Every bar, tick and history test therefore asks for
  * one of the windows or ranges below, and refreshing the recordings is a matter of moving these instants and dates
- * forward and running the tests with {@code -Precord=all} on a terminal.
+ * forward and running the tests with {@code -Precord=all} on a terminal. Some answers must then be cut again before
+ * they are committed, as CONTRIBUTING.md says.
  * <p>
  * The desktop API serves ticks, and intraday bars, for roughly the last hundred and forty days. Every window but
  * {@link #BEYOND_THE_ARCHIVE} sits inside that span and has to be moved forward before it leaves it;
@@ -81,7 +82,8 @@ final class RecordedWindows {
     static final LocalDate AS_OF = LocalDate.of(2021, 6, 15);
 
     /**
-     * A week of hourly bars on an index, Thursday to Thursday, so five trading days.
+     * A week of hourly bars on an index, Thursday to Thursday, so five trading days. The request asks for the whole
+     * week. The committed answer keeps only its first 5 bars.
      */
     static final Window BARS = new Window(Instant.parse("2026-08-27T00:00:00Z"), Instant.parse("2026-09-03T00:00:00Z"));
 
@@ -92,7 +94,8 @@ final class RecordedWindows {
             Instant.parse("2026-08-30T00:00:00Z"));
 
     /**
-     * Five seconds of a Thursday afternoon in London, which is a busy time in the major currencies.
+     * Five seconds of a Thursday afternoon in London, which is a busy time in the major currencies. The request asks
+     * for all five seconds. The committed trades keep only the first 20 ticks and the first tick of each later second.
      */
     static final Window TICKS = new Window(Instant.parse("2026-09-03T13:00:00Z"),
             Instant.parse("2026-09-03T13:00:05Z"));

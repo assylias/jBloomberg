@@ -1053,7 +1053,7 @@ final class FakeTerminal implements RecordedSession.Terminal {
         // Seen with the Server API, blpapi 3.26.10.1, November 2026, when the user logged out of the terminal: the
         // revocation (NO_AUTH, INVALID_DISPLAY, code 103), then within milliseconds the end of the identity's
         // subscriptions and the failure of its request in flight, then later requests refused as if sent without a
-        // user. ServerApiRevocationTest checks it again.
+        // user. ServerApiRevocationTest checks it again. The recording keeps only the first refused request.
         Recording sequence = namedRecording(Recording.Kind.SESSION, ServerApiRecording.SEQUENCE_NAME);
         ServerApiAuthorisation authorisation = serverApiAuthorised.remove(identity);
         if (authorisation != null) {
