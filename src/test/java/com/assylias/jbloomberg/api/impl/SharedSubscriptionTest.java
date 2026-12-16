@@ -1374,21 +1374,28 @@ public class SharedSubscriptionTest {
     /**
      * An owner that keeps what its slots tell it as {@link SubscriptionImpl} queues it: news of a slot that is no
      * longer current is dropped, and a slot ends once, by its failure or its end. After each piece of news it is told
-     * on the Bloomberg thread, it runs the test's hook, if any, once.
+     * on the Bloomberg thread, it runs the test's hook, if any, once; told of a failure, it first runs the test's
+     * {@link #beforeFailed} hook, if any, once, before it keeps anything of it.
      */
     private static final class Told implements Slots.Listener<FieldData> {
         final List<SubscriptionEvent<FieldData>> events = new CopyOnWriteArrayList<>();
         final Set<Slots<FieldData>.Slot> ended = ConcurrentHashMap.newKeySet();
         final AtomicReference<@Nullable Consumer<Slots<FieldData>.Slot>> hook = new AtomicReference<>();
+        final AtomicReference<@Nullable Consumer<Slots<FieldData>.Slot>> beforeFailed = new AtomicReference<>();
         @Nullable Slots<FieldData> slots;
 
         private boolean current(Slots<FieldData>.Slot slot) {
             return java.util.Objects.requireNonNull(slots).isCurrent(slot) && !ended.contains(slot);
         }
 
-        private void hook(Slots<FieldData>.Slot slot) {
+        private static void hook(AtomicReference<@Nullable Consumer<Slots<FieldData>.Slot>> hook,
+                                 Slots<FieldData>.Slot slot) {
             Consumer<Slots<FieldData>.Slot> once = hook.getAndSet(null);
             if (once != null) once.accept(slot);
+        }
+
+        private void hook(Slots<FieldData>.Slot slot) {
+            hook(hook, slot);
         }
 
         @Override
@@ -1408,6 +1415,7 @@ public class SharedSubscriptionTest {
 
         @Override
         public void onFailed(Slots<FieldData>.Slot slot, com.assylias.jbloomberg.api.DataError error) {
+            hook(beforeFailed, slot);
             if (!current(slot)) return;
             events.add(new SubscriptionEvent.StatusChanged<>(slot.security(), new Status.Failed(error)));
             events.add(new SubscriptionEvent.Failed<>(slot.security(), error));
@@ -1475,5 +1483,71 @@ public class SharedSubscriptionTest {
         assertEquals(List.of(SubscriptionEvent.StatusChanged.class, SubscriptionEvent.Failed.class), kinds(told.events));
         assertEquals(Set.of(), slots.securities());
         assertEquals(new Status.NotSubscribed(), slots.status(ESA));
+    }
+
+    /**
+     * A consumer that reads a security failed and adds it again at once, before the failure is passed on, gets its
+     * failure all the same, and the security subscribed afresh: listed, fed and removable.
+     */
+    @Test
+    public void aSecurityAddedAgainOnceItReadsFailedBeforeItsFailureIsPassedOnIsSubscribedAfresh() throws Exception {
+        Hooked bbg = new Hooked();
+        Told told = new Told();
+        Slots<FieldData> slots = slots(bbg, told);
+        AtomicReference<@Nullable Status> read = new AtomicReference<>();
+        Thread[] adder = new Thread[1];
+        told.beforeFailed.set(slot -> {
+            adder[0] = start("adder", () -> {
+                read.set(slots.status(ESA));
+                slots.add(List.of(ESA));
+            });
+            awaitParked(adder[0], "the add is done or waits");
+        });
+        slots.add(List.of(ESA));
+        CorrelationID first = bbg.idOf(ESA);
+
+        bbg.subscriptions.dispatch(first, badSecurity());
+        join(adder[0]);
+
+        assertInstanceOf(Status.Failed.class, read.get());
+        assertSubscribedAfresh(bbg, told, slots, first);
+    }
+
+    /**
+     * A consumer that adds a security again as soon as it is told of its failure, before the failure has been passed
+     * on to the end, gets the security subscribed afresh: listed, fed and removable.
+     */
+    @Test
+    public void aSecurityAddedAgainOnceItsFailureIsToldIsSubscribedAfresh() throws Exception {
+        Hooked bbg = new Hooked();
+        Told told = new Told();
+        Slots<FieldData> slots = slots(bbg, told);
+        Thread[] adder = new Thread[1];
+        told.hook.set(slot -> {
+            adder[0] = start("adder", () -> slots.add(List.of(ESA)));
+            awaitParked(adder[0], "the add is done or waits");
+        });
+        slots.add(List.of(ESA));
+        CorrelationID first = bbg.idOf(ESA);
+
+        bbg.subscriptions.dispatch(first, badSecurity());
+        join(adder[0]);
+
+        assertSubscribedAfresh(bbg, told, slots, first);
+    }
+
+    /**
+     * The first subscription of ESA, under {@code first}, failed and was told; ESA is now watched by a Bloomberg
+     * subscription of its own, which feeds it, and a remove unsubscribes it.
+     */
+    private static void assertSubscribedAfresh(Hooked bbg, Told told, Slots<FieldData> slots, CorrelationID first) {
+        assertEquals(List.of(SubscriptionEvent.StatusChanged.class, SubscriptionEvent.Failed.class), kinds(told.events));
+        assertEquals(Set.of(ESA), slots.securities(), "added again, watched");
+        CorrelationID second = bbg.lastIdOf(ESA);
+        assertFalse(second.equals(first), "a subscription of its own");
+        bbg.subscriptions.dispatch(second, update("LAST_PRICE", 1.0));
+        assertInstanceOf(Status.Live.class, slots.status(ESA));
+        slots.remove(List.of(ESA));
+        assertTrue(bbg.terminal.unsubscribed().contains(second), "removed, unsubscribed");
     }
 }

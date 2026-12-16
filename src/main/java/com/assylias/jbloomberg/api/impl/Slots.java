@@ -99,6 +99,14 @@ final class Slots<T> implements Subscriptions.Sink {
      * holds the owner's queue lock.
      */
     private final ReentrantLock membership = new ReentrantLock();
+
+    /**
+     * Held while a security fails, from its status to its being forgotten, and while an add picks the securities not
+     * watched yet, so that an add finds a failing security either still watched, its failure coming after the add, or
+     * failed, told and forgotten. Taken on the Bloomberg thread: held for nothing longer, and while held, no lock is
+     * taken but the owner's queue lock.
+     */
+    private final ReentrantLock failing = new ReentrantLock();
     private volatile boolean closed;
 
     Slots(Snapshots<T> snapshots, SubscriptionOptions options, Subscriptions subscriptions, @Nullable Identity identity,
@@ -115,8 +123,9 @@ final class Slots<T> implements Subscriptions.Sink {
     }
 
     /**
-     * Subscribes the securities not already watched. Watching one twice is a no-op, not an error. When Bloomberg
-     * refuses the call, nothing is added.
+     * Subscribes the securities not already watched. Watching one twice is a no-op, not an error. A security that has
+     * failed is no longer watched and is subscribed afresh, even while its failure is being passed on: the add waits
+     * until it has been. When Bloomberg refuses the call, nothing is added.
      */
     void add(Collection<String> securities) {
         if (closed) throw new IllegalStateException("Closed");
@@ -130,7 +139,15 @@ final class Slots<T> implements Subscriptions.Sink {
         try {
             if (closed) throw new IllegalStateException("Closed");
             Set<String> toAdd = new LinkedHashSet<>(requested);
-            toAdd.removeAll(ids.keySet());
+            // Not in the middle of a failure, which this waits for: a failing security stays in ids after it reads
+            // failed and its consumer may have been told, so it would be skipped; and were it taken as not watched
+            // then, its new slot could replace the failing one before the failure is passed on, which drops it.
+            failing.lock();
+            try {
+                toAdd.removeAll(ids.keySet());
+            } finally {
+                failing.unlock();
+            }
             if (toAdd.isEmpty()) return;
             Map<String, @Nullable Slot> previous = new LinkedHashMap<>();
             toAdd.forEach(security -> {
@@ -340,14 +357,20 @@ final class Slots<T> implements Subscriptions.Sink {
 
     /**
      * Ends a security for this consumer, once: what it read as null is forgotten, the consumer is told, and only then
-     * is it no longer watched, so that a remove in between still finds it and the security ends by its failure.
+     * is it no longer watched, so that a remove in between still finds it and the security ends by its failure. All of
+     * it under {@link #failing}, so that an add in between waits for the end and then subscribes the security afresh.
      */
     private void fail(Slot slot, DataError error) {
         if (slot.status instanceof Status.Failed) return;
-        slot.rejected.clear();
-        slot.status = new Status.Failed(error);
-        listener.onFailed(slot, error);
-        ids.remove(slot.security);
+        failing.lock();
+        try {
+            slot.rejected.clear();
+            slot.status = new Status.Failed(error);
+            listener.onFailed(slot, error);
+            ids.remove(slot.security);
+        } finally {
+            failing.unlock();
+        }
     }
 
     /**
