@@ -167,6 +167,12 @@ tasks.test {
         outputs.upToDateWhen { false }
         outputs.cacheIf { false }
     }
+    // DocumentedExamplesTest reads the Markdown documents and its own source, to check that each Java example of the
+    // documents is one that it runs: a change of a document alone must run the tests again
+    inputs.files("README.md", "CONTRIBUTING.md", fileTree("docs") { include("**/*.md") },
+            "src/test/java/com/assylias/jbloomberg/api/impl/DocumentedExamplesTest.java")
+        .withPropertyName("documentedExamples")
+        .withPathSensitivity(PathSensitivity.RELATIVE)
     // Mockito is loaded as an agent at launch: attaching it to the running JVM is deprecated and appends to the bootstrap class path
     val mockitoJar = configurations.testRuntimeClasspath.map { cp -> cp.files.single { it.name.startsWith("mockito-core-") } }
     jvmArgumentProviders.add(CommandLineArgumentProvider { listOf("-javaagent:${mockitoJar.get().absolutePath}") })
