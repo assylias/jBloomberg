@@ -22,6 +22,13 @@ toolchain support downloads one automatically.
   `-Pgroups=requires-bloomberg,intraday`.
 - `-Precord=missing` records the responses that have no recording yet. `-Precord=all` records every response again.
   Both need a Bloomberg terminal. Without `-Precord`, the tests replay the recorded responses.
+- Some recordings are cut to what the tests read. `-Precord=all` writes them again at full size, so cut them again
+  before you commit. Delete whole ticks, bars or entries only. Keep the first ones:
+  - `EUR Curncy` ticks for `RecordedWindows.OTHER_TICKS`, and for `TICKS` with BID, ASK and TRADE: 3 of each type.
+  - `EUR Curncy` TRADE ticks for `TICKS`: the first 20, then the first tick of each later second.
+  - `SPX Index` hourly bars for `BARS`: the first 5.
+  - The field search for `PX_LAST`: the first entry of each message, and the first entry of each pair of `datatype`
+    and `ftype`.
 - A run of the whole default suite fails if some committed recording is used by no test. Delete that recording, or
   write a test that uses it.
 

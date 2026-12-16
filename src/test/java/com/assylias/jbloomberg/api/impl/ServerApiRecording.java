@@ -44,7 +44,10 @@ import java.util.concurrent.TimeUnit;
  * <ul>
  *     <li>{@value #SEQUENCE_NAME}, a session recording of every event in the order received, its correlation slots
  *     {@code authorisation}, {@code subscription} and {@code request-1}, {@code request-2}...; only the first
- *     {@value #DATA_MESSAGES} data messages of the subscription are kept;</li>
+ *     {@value #DATA_MESSAGES} data messages of the subscription are kept. The committed copy was then cut to the events
+ *     the tests read: the connection and the start of the session, then the revocation, the end of the
+ *     subscription, the request that failed and the first request refused after it. It holds no data message. A new
+ *     run writes every event again, so cut its copy the same way before committing it;</li>
  *     <li>the first answer to the reference request sent as the user, keyed as that request sent as a user;</li>
  *     <li>the answer to the entitlements request, keyed as that request for the user {@value #STAND_IN_UUID}, the UUID
  *     a test asks about, since the real one is private.</li>
