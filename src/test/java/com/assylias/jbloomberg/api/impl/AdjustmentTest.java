@@ -6,7 +6,6 @@ import com.assylias.jbloomberg.api.Fields;
 import com.assylias.jbloomberg.api.History;
 import com.bloomberglp.blpapi.Element;
 import com.bloomberglp.blpapi.Request;
-import com.fasterxml.jackson.databind.JsonNode;
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
@@ -19,6 +18,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.NavigableMap;
 
+import static java.util.Objects.requireNonNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
@@ -130,16 +130,16 @@ public class AdjustmentTest {
         LocalDate date = null;
         Double price = null;
         for (Recording.Element column : row.children() == null ? List.<Recording.Element>of() : row.children()) {
-            JsonNode value = column.value();
+            Recording.Value value = column.value();
             if (value == null) continue;
-            if (column.name().equals("date")) date = dateOf(value);
-            if (column.name().equals(Fields.PX_LAST.name())) price = value.doubleValue();
+            if (column.name().equals("date")) date = dateOf((Recording.Datetime) value);
+            if (column.name().equals(Fields.PX_LAST.name())) price = ((Recording.Numeral) value).doubleValue();
         }
         if (date != null && price != null) prices.put(date, price);
     }
 
-    private static LocalDate dateOf(JsonNode value) {
-        return LocalDate.of(value.get("year").intValue(), value.get("month").intValue(), value.get("day").intValue());
+    private static LocalDate dateOf(Recording.Datetime value) {
+        return LocalDate.of(requireNonNull(value.year()), requireNonNull(value.month()), requireNonNull(value.day()));
     }
 
     /**

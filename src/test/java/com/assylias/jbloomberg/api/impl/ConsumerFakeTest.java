@@ -246,7 +246,9 @@ public class ConsumerFakeTest {
             if (!child.name().equals("securityData")) continue;
             for (Recording.Element block : child.values()) {
                 for (Recording.Element element : block.children()) {
-                    if (element.name().equals("sequenceNumber")) numbers.add(element.value().intValue());
+                    if (element.name().equals("sequenceNumber")) {
+                        numbers.add((int) ((Recording.Numeral) element.value()).longValue());
+                    }
                 }
             }
         }

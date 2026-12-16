@@ -9,8 +9,6 @@ import com.assylias.jbloomberg.api.Subscription;
 import com.assylias.jbloomberg.api.SubscriptionEvent;
 import com.assylias.jbloomberg.api.SubscriptionOptions;
 import com.bloomberglp.blpapi.CorrelationID;
-import com.fasterxml.jackson.databind.node.JsonNodeFactory;
-import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
@@ -216,10 +214,8 @@ public class SubscriptionDataErrorTest {
     }
 
     static Recording.Element invalidDate(String name) {
-        ObjectNode value = JsonNodeFactory.instance.objectNode();
-        value.put("year", 2026).put("month", 9).put("day", 7).put("hour", 12).put("minute", 0).put("second", 0)
-                .put("nanosecond", 0).put("offsetMinutes", 0);
-        value.putArray("parts").add("YEAR");
+        Recording.Datetime value = new Recording.Datetime(2026, 9, 7, 12, 0, 0, 0, null, 0,
+                List.of(Recording.Datetime.Part.YEAR));
         return new Recording.Element(name, "DATETIME", false, false, value, null, null);
     }
 

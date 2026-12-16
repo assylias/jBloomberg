@@ -7,7 +7,6 @@ import com.bloomberglp.blpapi.Event;
 import com.bloomberglp.blpapi.Message;
 import com.bloomberglp.blpapi.Name;
 import com.bloomberglp.blpapi.Schema;
-import com.fasterxml.jackson.databind.node.JsonNodeFactory;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -152,7 +151,7 @@ public class RecordingsTest {
         byte[] bytes = Files.readAllBytes(firstRaw);
         assertArrayEquals(bytes, Files.readAllBytes(secondRaw));
         String text = new String(bytes, StandardCharsets.UTF_8);
-        assertEquals(Recordings.toJson(recording), text);
+        assertEquals(RecordingWriter.toJson(recording), text);
         assertFalse(text.contains("\r"));
         assertTrue(text.endsWith("}\n"));
     }
@@ -166,13 +165,13 @@ public class RecordingsTest {
         Recording sanitised = Recorder.write(rawRoot, recordedRoot, raw, "IBM+XXX-PX_LAST", KEY_HEX);
 
         Path relative = Path.of("ReferenceDataRequest", "IBM+XXX-PX_LAST-3f9a1c0b7e21.json");
-        assertEquals(Recordings.toJson(raw), Files.readString(rawRoot.resolve(relative), StandardCharsets.UTF_8));
-        assertEquals(Recordings.toJson(sanitised),
+        assertEquals(RecordingWriter.toJson(raw), Files.readString(rawRoot.resolve(relative), StandardCharsets.UTF_8));
+        assertEquals(RecordingWriter.toJson(sanitised),
                 Files.readString(recordedRoot.resolve(relative), StandardCharsets.UTF_8));
         assertFalse(raw.sanitised());
         assertTrue(sanitised.sanitised());
         assertEquals(Sanitiser.sanitise(raw), sanitised);
-        assertNotEquals(Recordings.toJson(raw), Recordings.toJson(sanitised));
+        assertNotEquals(RecordingWriter.toJson(raw), RecordingWriter.toJson(sanitised));
     }
 
     @Test
@@ -278,8 +277,8 @@ public class RecordingsTest {
                     }
                   ]
                 }
-                """, Recordings.toJson(recording));
-        assertEquals(recording, Recordings.fromJson(Recordings.toJson(recording)));
+                """, RecordingWriter.toJson(recording));
+        assertEquals(recording, Recordings.fromJson(RecordingWriter.toJson(recording)));
     }
 
     @Test
@@ -288,7 +287,7 @@ public class RecordingsTest {
                 new Recording.Key("ReferenceDataRequest\n  securities: IBM US Equity", "3f9a1c0b7e21aa"),
                 "2026-09-06T10:00:00Z", "3.16.1-2", true, Recording.Source.AUTOMATIC, null, List.of());
 
-        String json = Recordings.toJson(recording);
+        String json = RecordingWriter.toJson(recording);
 
         assertTrue(json.startsWith("""
                 {
@@ -397,7 +396,7 @@ public class RecordingsTest {
         assertEquals("RESPONSE", recorded.type());
         assertEquals("request", recorded.messages().get(0).correlationSlot());
         assertNull(recorded.messages().get(1).correlationSlot());
-        String json = Recordings.toJson(recording(Recording.Kind.REQUEST, recorded));
+        String json = RecordingWriter.toJson(recording(Recording.Kind.REQUEST, recorded));
         assertTrue(json.contains("\"correlationSlot\": \"request\",\n"));
 
         CorrelationID replayId = new CorrelationID(99);
@@ -463,7 +462,7 @@ public class RecordingsTest {
 
         Recording.Element recorded = Recordings.of(real);
 
-        assertEquals(150.5, recorded.value().doubleValue());
+        assertEquals(Recording.Numeral.of(150.5), recorded.value());
         verify(real, never()).getValueAsString(anyInt());
         verify(real, never()).getValueAsString();
     }
@@ -508,7 +507,7 @@ public class RecordingsTest {
 
     @Test
     public void whatTheFormatCannotHold_failsSayingWhat() {
-        String json = Recordings.toJson(recording(Recording.Kind.REQUEST,
+        String json = RecordingWriter.toJson(recording(Recording.Kind.REQUEST,
                 sequence("ReferenceDataResponse").with(float64("PX_LAST", 1.5))));
 
         IllegalArgumentException x = assertThrows(IllegalArgumentException.class,
@@ -523,7 +522,7 @@ public class RecordingsTest {
                 () -> replay(json.replace("\"messageType\": \"ReferenceDataResponse\"", "\"messageType\": \"Other\"")));
         assertEquals("Message type Other does not match its element ReferenceDataResponse", x.getMessage());
         x = assertThrows(IllegalArgumentException.class, () -> new Recording.Element("PX_LAST", "FLOAT64", false,
-                false, JsonNodeFactory.instance.numberNode(1.5), List.of(), null));
+                false, Recording.Numeral.of(1.5), List.of(), null));
         assertEquals("PX_LAST must have one of value, children or values, not several", x.getMessage());
 
         x = assertThrows(IllegalArgumentException.class,
@@ -664,7 +663,7 @@ public class RecordingsTest {
     }
 
     private static String json(Element element) {
-        return Recordings.toJson(recording(Recording.Kind.REQUEST, element));
+        return RecordingWriter.toJson(recording(Recording.Kind.REQUEST, element));
     }
 
     private static Recording recording(Recording.Kind kind, Element element) {

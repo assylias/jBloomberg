@@ -504,7 +504,7 @@ final class Recorder {
         try {
             Path folder = file.getParent();
             if (folder != null) Files.createDirectories(folder);
-            Files.writeString(file, Recordings.toJson(recording), StandardCharsets.UTF_8);
+            Files.writeString(file, RecordingWriter.toJson(recording), StandardCharsets.UTF_8);
         } catch (IOException e) {
             throw new UncheckedIOException("Cannot write " + file, e);
         }

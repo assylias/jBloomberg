@@ -330,7 +330,7 @@ public class SubscriptionRecordingTest {
                 .flatMap(event -> event.messages().stream())
                 .flatMap(message -> children(message.element()).stream())
                 .filter(child -> child.name().equals("reason") && child.value() != null)
-                .map(child -> java.util.Objects.requireNonNull(child.value()).textValue())
+                .map(child -> ((Recording.Text) java.util.Objects.requireNonNull(child.value())).text())
                 .toList();
     }
 
@@ -346,7 +346,7 @@ public class SubscriptionRecordingTest {
                 if (++seen != message) continue;
                 return children(data.element()).stream()
                         .filter(child -> child.name().equals("MKTDATA_EVENT_SUBTYPE"))
-                        .map(child -> java.util.Objects.requireNonNull(child.value()).textValue())
+                        .map(child -> ((Recording.Text) java.util.Objects.requireNonNull(child.value())).text())
                         .findFirst()
                         .orElse("nothing");
             }

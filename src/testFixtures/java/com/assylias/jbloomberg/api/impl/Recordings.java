@@ -15,16 +15,6 @@ import com.bloomberglp.blpapi.Service;
 import com.bloomberglp.blpapi.test.MessageFormatter;
 import com.bloomberglp.blpapi.test.MessageProperties;
 import com.bloomberglp.blpapi.test.TestUtil;
-import com.fasterxml.jackson.annotation.JsonInclude;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.core.util.DefaultIndenter;
-import com.fasterxml.jackson.core.util.DefaultPrettyPrinter;
-import com.fasterxml.jackson.core.util.Separators;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.ObjectWriter;
-import com.fasterxml.jackson.databind.json.JsonMapper;
-import com.fasterxml.jackson.databind.node.JsonNodeFactory;
 import org.jspecify.annotations.Nullable;
 
 import java.io.IOException;
@@ -55,9 +45,9 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 
 /**
- * Reads and writes {@link Recording}s: from a blpapi tree, real or recorded, into the model; from the model into
- * events, messages and elements built by blpapi's {@code TestUtil}; to and from JSON; and the folder and
- * file a recording lives in.
+ * Converts {@link Recording}s: from a blpapi tree, real or recorded, into the model; from the model into
+ * events, messages and elements built by blpapi's {@code TestUtil}; from JSON, through {@link RecordingReader}; and
+ * the folder and file a recording lives in.
  * <p>
  * Every scalar is read through the accessor for its datatype, never through {@code toString()}, and a datatype the
  * format does not handle fails the conversion rather than being skipped. Doubles and floats survive bit for bit,
@@ -67,7 +57,7 @@ import java.util.stream.Collectors;
  * the slot for each correlation id, whoever replays resolves each slot to a correlation id of the current run.
  * Files are pretty-printed with keys in a fixed order and {@code \n} line endings on every platform, so the same
  * tree gives the same bytes wherever it is written. Reading a recording is all a consumer of the test fixtures does;
- * writing one belongs to the recording side and lives there.
+ * writing one belongs to the recording side and lives there, in the tests.
  */
 final class Recordings {
 
@@ -125,12 +115,6 @@ final class Recordings {
     private static final Map<String, Optional<SchemaElementDefinition>> ADMIN_DEFINITIONS = new ConcurrentHashMap<>();
     private static final Map<String, Optional<SchemaElementDefinition>> AUTHORISATION_DEFINITIONS =
             new ConcurrentHashMap<>();
-
-    private static final JsonNodeFactory NODES = JsonNodeFactory.instance;
-    private static final ObjectMapper MAPPER = JsonMapper.builder()
-            .defaultPropertyInclusion(JsonInclude.Value.empty().withValueInclusion(JsonInclude.Include.NON_NULL))
-            .build();
-    private static final ObjectWriter WRITER = MAPPER.writer(prettyPrinter());
 
     private Recordings() {
     }
@@ -229,30 +213,46 @@ final class Recordings {
         return datatype == Schema.Datatype.SEQUENCE || datatype == Schema.Datatype.CHOICE;
     }
 
-    private static JsonNode scalar(Element element, int index) {
+    private static Recording.Value scalar(Element element, int index) {
         Schema.Datatype datatype = element.datatype();
-        if (datatype == Schema.Datatype.BOOL) return NODES.booleanNode(element.getValueAsBool(index));
-        if (datatype == Schema.Datatype.CHAR) return NODES.textNode(String.valueOf(element.getValueAsChar(index)));
-        if (datatype == Schema.Datatype.INT32) return NODES.numberNode(element.getValueAsInt32(index));
-        if (datatype == Schema.Datatype.INT64) return NODES.numberNode(element.getValueAsInt64(index));
-        if (datatype == Schema.Datatype.FLOAT32) return NODES.numberNode(element.getValueAsFloat32(index));
-        if (datatype == Schema.Datatype.FLOAT64) return NODES.numberNode(element.getValueAsFloat64(index));
+        if (datatype == Schema.Datatype.BOOL) return new Recording.Bool(element.getValueAsBool(index));
+        if (datatype == Schema.Datatype.CHAR) return new Recording.Text(String.valueOf(element.getValueAsChar(index)));
+        if (datatype == Schema.Datatype.INT32) return Recording.Numeral.of(element.getValueAsInt32(index));
+        if (datatype == Schema.Datatype.INT64) return Recording.Numeral.of(element.getValueAsInt64(index));
+        if (datatype == Schema.Datatype.FLOAT32) return floatingPoint(element.getValueAsFloat32(index));
+        if (datatype == Schema.Datatype.FLOAT64) return floatingPoint(element.getValueAsFloat64(index));
         if (datatype == Schema.Datatype.STRING || datatype == Schema.Datatype.ENUMERATION) {
-            return NODES.textNode(element.getValueAsString(index));
+            return new Recording.Text(element.getValueAsString(index));
         }
         if (datatype == Schema.Datatype.DATE || datatype == Schema.Datatype.TIME
                 || datatype == Schema.Datatype.DATETIME) {
-            return MAPPER.valueToTree(of(element.getValueAsDatetime(index)));
+            return of(element.getValueAsDatetime(index));
         }
         throw new IllegalArgumentException("Cannot record " + element.name() + ": the recording format does not handle "
                 + datatype);
     }
 
     /**
-     * The JSON a {@code Datetime} is stored as, so that a value a test substitutes is written as a recorded one is.
+     * A FLOAT64 as the file holds it: a number, or the string {@code "NaN"}, {@code "Infinity"} or
+     * {@code "-Infinity"}, which JSON has no number for.
      */
-    static JsonNode datetime(Datetime value) {
-        return MAPPER.valueToTree(of(value));
+    static Recording.Value floatingPoint(double value) {
+        return Double.isFinite(value) ? Recording.Numeral.of(value) : new Recording.Text(Double.toString(value));
+    }
+
+    /**
+     * A FLOAT32 as the file holds it, written as a {@code float} is: a number, or the string {@code "NaN"},
+     * {@code "Infinity"} or {@code "-Infinity"}, which JSON has no number for.
+     */
+    static Recording.Value floatingPoint(float value) {
+        return Float.isFinite(value) ? Recording.Numeral.of(value) : new Recording.Text(Float.toString(value));
+    }
+
+    /**
+     * The model a {@code Datetime} is stored as, so that a value a test substitutes is written as a recorded one is.
+     */
+    static Recording.Datetime datetime(Datetime value) {
+        return of(value);
     }
 
     private static Recording.Datetime of(Datetime value) {
@@ -582,24 +582,27 @@ final class Recordings {
     private static Object scalar(Recording.Element node) {
         String name = node.name();
         Schema.Datatype datatype = datatype(node);
-        JsonNode value = present(node.value(), "value", node);
-        if (datatype == Schema.Datatype.BOOL && value.isBoolean()) return value.booleanValue();
-        if (datatype == Schema.Datatype.CHAR && value.isTextual() && value.textValue().length() == 1) {
-            return value.textValue().charAt(0);
+        Recording.Value value = present(node.value(), "value", node);
+        if (datatype == Schema.Datatype.BOOL && value instanceof Recording.Bool b) return b.value();
+        if (datatype == Schema.Datatype.CHAR && value instanceof Recording.Text t && t.text().length() == 1) {
+            return t.text().charAt(0);
         }
-        if (datatype == Schema.Datatype.INT32 && value.isIntegralNumber() && value.canConvertToInt()) {
-            return value.intValue();
+        if (datatype == Schema.Datatype.INT32 && value instanceof Recording.Numeral n && n.integral()
+                && n.longValue() == (int) n.longValue()) {
+            return (int) n.longValue();
         }
-        if (datatype == Schema.Datatype.INT64 && value.isIntegralNumber() && value.canConvertToLong()) {
-            return value.longValue();
+        if (datatype == Schema.Datatype.INT64 && value instanceof Recording.Numeral n && n.integral()) {
+            return n.longValue();
         }
         if (datatype == Schema.Datatype.FLOAT32 && isFloatingPoint(value)) return (float) doubleOf(value);
         if (datatype == Schema.Datatype.FLOAT64 && isFloatingPoint(value)) return doubleOf(value);
-        if (datatype == Schema.Datatype.STRING && value.isTextual()) return value.textValue();
-        if (datatype == Schema.Datatype.ENUMERATION && value.isTextual()) return Name.getName(value.textValue());
+        if (datatype == Schema.Datatype.STRING && value instanceof Recording.Text t) return t.text();
+        if (datatype == Schema.Datatype.ENUMERATION && value instanceof Recording.Text t) {
+            return Name.getName(t.text());
+        }
         if ((datatype == Schema.Datatype.DATE || datatype == Schema.Datatype.TIME
-                || datatype == Schema.Datatype.DATETIME) && value.isObject()) {
-            return datetime(name, value);
+                || datatype == Schema.Datatype.DATETIME) && value instanceof Recording.Datetime d) {
+            return datetime(name, d);
         }
         throw new IllegalArgumentException("Cannot replay " + name + ": " + datatype + " with value " + value);
     }
@@ -626,21 +629,18 @@ final class Recordings {
         return field;
     }
 
-    private static boolean isFloatingPoint(JsonNode value) {
-        return value.isNumber() || (value.isTextual() && NON_FINITE.contains(value.textValue()));
+    private static boolean isFloatingPoint(Recording.Value value) {
+        return value instanceof Recording.Numeral
+                || (value instanceof Recording.Text text && NON_FINITE.contains(text.text()));
     }
 
-    private static double doubleOf(JsonNode value) {
-        return value.isNumber() ? value.doubleValue() : Double.parseDouble(value.textValue());
+    private static double doubleOf(Recording.Value value) {
+        return value instanceof Recording.Numeral numeral
+                ? numeral.doubleValue()
+                : Double.parseDouble(((Recording.Text) value).text());
     }
 
-    private static Datetime datetime(String name, JsonNode value) {
-        Recording.Datetime model;
-        try {
-            model = MAPPER.treeToValue(value, Recording.Datetime.class);
-        } catch (JsonProcessingException e) {
-            throw new IllegalArgumentException("Cannot replay " + name + ": " + e.getMessage(), e);
-        }
+    private static Datetime datetime(String name, Recording.Datetime model) {
         Datetime datetime = new Datetime();
         for (Recording.Datetime.Part part : model.parts()) {
             switch (part) {
@@ -688,18 +688,13 @@ final class Recordings {
 
     // ---- JSON -----------------------------------------------------------------------------------------------------
 
-    static String toJson(Recording recording) {
-        try {
-            return WRITER.writeValueAsString(recording) + "\n";
-        } catch (JsonProcessingException e) {
-            throw new UncheckedIOException(e);
-        }
-    }
-
+    /**
+     * @throws IllegalArgumentException when the text is not a recording, saying where it departs from one
+     */
     static Recording fromJson(String json) {
         try {
-            return MAPPER.readValue(json, Recording.class);
-        } catch (JsonProcessingException e) {
+            return RecordingReader.read(json);
+        } catch (IllegalArgumentException e) {
             throw new IllegalArgumentException("Not a recording: " + e.getMessage(), e);
         }
     }
@@ -716,15 +711,6 @@ final class Recordings {
         } catch (IllegalArgumentException e) {
             throw new IllegalArgumentException(file + ": " + e.getMessage(), e);
         }
-    }
-
-    private static DefaultPrettyPrinter prettyPrinter() {
-        DefaultIndenter indenter = new DefaultIndenter("  ", "\n");
-        Separators separators = Separators.createDefaultInstance()
-                .withObjectFieldValueSpacing(Separators.Spacing.AFTER)
-                .withObjectEmptySeparator("")
-                .withArrayEmptySeparator("");
-        return new DefaultPrettyPrinter(separators).withObjectIndenter(indenter).withArrayIndenter(indenter);
     }
 
     // ---- folders and files ----------------------------------------------------------------------------------------

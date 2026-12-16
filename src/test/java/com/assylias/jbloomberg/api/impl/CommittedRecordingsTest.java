@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -42,6 +43,22 @@ public class CommittedRecordingsTest {
                     ? recording.operation()
                     : recording.kind().name().toLowerCase(Locale.ROOT);
             if (!relative.getName(0).toString().equals(folder)) wrong.add(relative + " belongs in " + folder);
+        }
+        assertEquals(List.of(), wrong);
+    }
+
+    /**
+     * Jackson wrote the committed recordings, and the reader and the writer of the format were written to replace it:
+     * each recording read and written again must give back its bytes, so nothing is lost or changed on the way.
+     */
+    @Test
+    public void everyRecordingWritesBackToItsOwnBytes() throws IOException {
+        List<String> wrong = new ArrayList<>();
+        for (Path file : files()) {
+            String json = Files.readString(file, StandardCharsets.UTF_8);
+            if (!RecordingWriter.toJson(RecordingReader.read(json)).equals(json)) {
+                wrong.add(Recordings.RECORDED.relativize(file) + " is not written back the same");
+            }
         }
         assertEquals(List.of(), wrong);
     }

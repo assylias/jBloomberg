@@ -1,8 +1,6 @@
 package com.assylias.jbloomberg.api.impl;
 
 import com.bloomberglp.blpapi.Datetime;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.node.JsonNodeFactory;
 import org.jspecify.annotations.Nullable;
 
 import java.time.LocalDate;
@@ -60,7 +58,6 @@ final class Substitution {
     private static final String BAR_TICK_DATA = "barTickData";
     private static final String TICK_DATA = "tickData";
 
-    private static final JsonNodeFactory NODES = JsonNodeFactory.instance;
     private static final Map<Class<?>, Set<String>> DATATYPES_BY_TYPE = Map.of(
             Double.class, Set.of("FLOAT64"),
             Integer.class, Set.of("INT32", "INT64"),
@@ -437,13 +434,14 @@ final class Substitution {
     private static @Nullable LocalDate dateOf(Recording.Element row) {
         Recording.Element date = child(row, DATE);
         if (date == null || date.value() == null) return null;
-        JsonNode value = date.value();
-        if (value.isTextual()) return Values.parseDate(value.textValue());
-        JsonNode year = value.get("year");
-        JsonNode month = value.get("month");
-        JsonNode day = value.get("day");
+        Recording.Value value = date.value();
+        if (value instanceof Recording.Text text) return Values.parseDate(text.text());
+        if (!(value instanceof Recording.Datetime datetime)) return null;
+        Integer year = datetime.year();
+        Integer month = datetime.month();
+        Integer day = datetime.day();
         if (year == null || month == null || day == null) return null;
-        return LocalDate.of(year.intValue(), month.intValue(), day.intValue());
+        return LocalDate.of(year, month, day);
     }
 
     private Position rowPosition(int row) {
@@ -568,13 +566,11 @@ final class Substitution {
                 null, null);
     }
 
-    private static JsonNode node(Object value) {
-        if (value instanceof Double d) {
-            return d.isNaN() || d.isInfinite() ? NODES.textNode(String.valueOf(d)) : NODES.numberNode(d);
-        }
-        if (value instanceof Integer i) return NODES.numberNode(i);
-        if (value instanceof Long l) return NODES.numberNode(l);
-        if (value instanceof Boolean b) return NODES.booleanNode(b);
+    private static Recording.Value node(Object value) {
+        if (value instanceof Double d) return Recordings.floatingPoint(d);
+        if (value instanceof Integer i) return Recording.Numeral.of(i);
+        if (value instanceof Long l) return Recording.Numeral.of(l);
+        if (value instanceof Boolean b) return new Recording.Bool(b);
         if (value instanceof Datetime datetime) return Recordings.datetime(datetime);
         if (value instanceof LocalDate date) {
             Datetime datetime = new Datetime();
@@ -583,7 +579,7 @@ final class Substitution {
             datetime.setDayOfMonth(date.getDayOfMonth());
             return Recordings.datetime(datetime);
         }
-        return NODES.textNode(String.valueOf(value));
+        return new Recording.Text(String.valueOf(value));
     }
 
     private static String article(String word) {
@@ -626,8 +622,9 @@ final class Substitution {
 
     private static @Nullable String text(Recording.Element element, String name) {
         Recording.Element child = child(element, name);
-        JsonNode value = child == null ? null : child.value();
-        return value == null ? null : value.asText();
+        Recording.Value value = child == null ? null : child.value();
+        if (value == null) return null;
+        return value instanceof Recording.Text text ? text.text() : value.toString();
     }
 
     private static int indexOf(List<Recording.Element> elements, String name) {
